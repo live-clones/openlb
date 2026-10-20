@@ -1,3 +1,31 @@
-### nozzle2d
+# example nozzle2d
 
-TODO
+## Abstract 
+This app contains the bare minimum code to execute the nozzle benchmark case with OpenLB. This example is suited to grasp the basic structure of OpenLB example cases.
+
+## PDE 
+
+Continuity Equation (Mass Conservation)
+$$\nabla \cdot \mathbf{u} = 0$$
+
+Momentum Equation
+ (Navier-Stokes)$$\partial_t \mathbf{u} + (\mathbf{u} \cdot \nabla)\mathbf{u} = -\frac{1}{\rho}\nabla p + \nu \nabla^2 \mathbf{u}$$
+ 
+ Where:
+ $\mathbf{u}$ represents the fluid velocity vector.
+ $\rho$ is the fluid density.
+ $p$ is the static pressure.
+ $\nu$ is the kinematic viscosity of the fluid.
+
+ ##Simulation/results
+
+ <p align="center">
+  <img src="nozzle2d.png" width="500" alt="Cylinder Simulation">
+</p>
+
+##References 
+
+**Krüger, T., et al. (2017):** *The Lattice Boltzmann Method: Principles and Practice.* Springer International Publishing.
+**Succi, S. (2001):** *The Lattice Boltzmann Equation: For Fluid Dynamics and Beyond.* Oxford University Press.
+* **White, F. M. (2011):** *Fluid Mechanics.* McGraw-Hill.
+> * **Schlichting, H., & Gersten, K. (2016):** *Boundary-Layer Theory.* Springer. 
