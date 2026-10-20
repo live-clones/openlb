@@ -63,15 +63,26 @@ def main():
         if isinstance(value, dict):
             subgroup_rows.extend(flatten(value, key))
         else:
-            top_rows.append({"key": key, "value": value})
+            top_rows.append({"Parameter": key, "Value": value})
 
-    top_rows.sort(key=lambda r: r["key"])
-    subgroup_rows.sort(key=lambda r: r["key"])
+    top_rows.sort(key=lambda r: r["Parameter"])
+    subgroup_rows.sort(key=lambda r: r["Parameter"])
 
     rows = top_rows + subgroup_rows
     markdown = markdown_table(rows).get_markdown()
     print(markdown)
+    #writeToFile(markdown, filePath)
+    
 
+def writeToFile(markdown, origFilePath):
+    parent = origFilePath.parent
+    filename = origFilePath.stem + "ParameterTable"
+    docDir = parent/"docs"
+    docDir.mkdir(parents=True, exist_ok=True)
+    outPath = docDir/Path(filename).with_suffix(".qmd")
+    with open(outPath, "w", encoding="utf-8") as f:
+        f.write(markdown + "\n")
+    print(f"Wrote table to {outPath}")
 
 def flatten(data, prefix=""):
     rows = []
@@ -80,7 +91,7 @@ def flatten(data, prefix=""):
         if isinstance(value, dict):
             rows.extend(flatten(value, full_key))
         else:
-            rows.append({"key": full_key, "value": value})
+            rows.append({"Parameter": full_key, "Value": value})
     return rows
 
 
