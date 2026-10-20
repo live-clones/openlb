@@ -69,22 +69,33 @@ def main():
     subgroup_rows.sort(key=lambda r: r["Parameter"])
 
     rows = top_rows + subgroup_rows
+
+    # exit early if no parameters are found
+    if(not rows):
+        print("No parameters found in:", filePath)
+        exit()
     markdown = markdown_table(rows).set_params(padding_width = 3, 
                                                padding_weight = 'right').get_markdown()
     print(markdown)
     #writeToFile(markdown, filePath)
     
 
-def writeToFile(markdown, origFilePath):
+'''
+Writes generated table into the doc directory of the example
+'''
+def writeToFile(markdown, origFilePath: Path):
     parent = origFilePath.parent
     filename = origFilePath.stem + "ParameterTable"
-    docDir = parent/"docs"
+    docDir = parent/"doc"
     docDir.mkdir(parents=True, exist_ok=True)
     outPath = docDir/Path(filename).with_suffix(".qmd")
     with open(outPath, "w", encoding="utf-8") as f:
         f.write(markdown + "\n")
     print(f"Wrote table to {outPath}")
 
+'''
+Flattens the nested dict
+'''
 def flatten(data, prefix=""):
     rows = []
     for key, value in data.items():
