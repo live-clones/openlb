@@ -1,11 +1,10 @@
 #!/usr/bin/env nix-shell
-#! nix-shell -i python3 -p "python3.withPackages (p: [ p.py-markdown-table ])"
+#! nix-shell -i python3 -p python3
 
 import sys
 import re
 from pathlib import Path
 from pprint import pprint 
-from py_markdown_table.markdown_table import markdown_table
 
 reSimple   = r'myCaseParameters\.set<\w+\s*>\(\s*(?:[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?|"(?:[^"\\]|\\.)*"|\{[\s\S]*?\})\s*\)\s*;'
 reSubgroup = r'myCaseParameters\["[^"]*"\]\s*\["[^"]*"\]\s*\.set<\w+\s*>\(\s*(?:[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?|"(?:[^"\\]|\\.)*"|\{[\s\S]*?\})\s*\)\s*;'
@@ -70,27 +69,42 @@ def main():
 
     rows = top_rows + subgroup_rows
 
+
     # exit early if no parameters are found
     if(not rows):
         print("No parameters found in:", filePath)
         exit()
-    markdown = markdown_table(rows).set_params(padding_width = 3, 
-                                               padding_weight = 'right').get_markdown()
-    print(markdown)
-    #writeToFile(markdown, filePath)
+
+    #pprint(rows)
+    table = renderTable(rows)
+    print(table)
+    writeToFile(table, filePath)
     
+def renderTable(rows):
+    table = ""
+    header = "|Parameter|Value|\n"
+    seperator = "|-----|-----|\n"
+    table += header
+    table += seperator
+    for row in rows:
+        r = f"|{row["Parameter"]}|{row["Value"]}|\n"
+        table += r
+    table+=seperator
+    return table
+    
+
 
 '''
 Writes generated table into the doc directory of the example
 '''
-def writeToFile(markdown, origFilePath: Path):
+def writeToFile(table, origFilePath: Path):
     parent = origFilePath.parent
-    filename = origFilePath.stem + "ParameterTable"
+    filename = "ParameterTable.qmd"
     docDir = parent/"doc"
     docDir.mkdir(parents=True, exist_ok=True)
-    outPath = docDir/Path(filename).with_suffix(".qmd")
+    outPath = docDir/filename
     with open(outPath, "w", encoding="utf-8") as f:
-        f.write(markdown + "\n")
+        f.write(table + "\n")
     print(f"Wrote table to {outPath}")
 
 '''
