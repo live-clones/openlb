@@ -1,11 +1,11 @@
 #!/usr/bin/env nix-shell
-#! nix-shell -p python3
-#! nix-shell -i python3
+#! nix-shell -i python3 -p "python3.withPackages (p: [ p.py-markdown-table ])"
 
 import sys
 import re
 from pathlib import Path
-from pprint import pprint
+from pprint import pprint 
+from py_markdown_table.markdown_table import markdown_table
 
 reSimple   = r'myCaseParameters\.set<\w+\s*>\(\s*(?:[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?|"(?:[^"\\]|\\.)*"|\{[\s\S]*?\})\s*\)\s*;'
 reSubgroup = r'myCaseParameters\["[^"]*"\]\s*\["[^"]*"\]\s*\.set<\w+\s*>\(\s*(?:[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?|"(?:[^"\\]|\\.)*"|\{[\s\S]*?\})\s*\)\s*;'
@@ -55,7 +55,34 @@ def main():
         parameter = m[1]
         parameters[parameter] = "λ"
 
-    pprint(parameters)
+    #pprint(parameters)
+    # Flatten into rows, split into top-level and subgroups
+    top_rows = []
+    subgroup_rows = []
+    for key, value in parameters.items():
+        if isinstance(value, dict):
+            subgroup_rows.extend(flatten(value, key))
+        else:
+            top_rows.append({"key": key, "value": value})
+
+    top_rows.sort(key=lambda r: r["key"])
+    subgroup_rows.sort(key=lambda r: r["key"])
+
+    rows = top_rows + subgroup_rows
+    markdown = markdown_table(rows).get_markdown()
+    print(markdown)
+
+
+def flatten(data, prefix=""):
+    rows = []
+    for key, value in data.items():
+        full_key = f"{prefix}.{key}" if prefix else key
+        if isinstance(value, dict):
+            rows.extend(flatten(value, full_key))
+        else:
+            rows.append({"key": full_key, "value": value})
+    return rows
+
 
 if __name__ == "__main__":
     main()
