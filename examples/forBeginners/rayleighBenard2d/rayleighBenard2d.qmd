@@ -1,3 +1,59 @@
-### rayleighBenard2d
+# Example Rayleigh-Bénard Convection (`rayleighBenard2d.cpp`)
 
-<!-- TODO: describe this example. -->
+This document describes the setup, structure, and execution of the **Rayleigh-Bénard Convection** sample using the **OpenLB** library, formatted following standard OpenLB example documentation (comparable to standard configurations like `cylinder2d`).
+
+---
+
+## 1. Abstract 
+
+Rayleigh-Bénard convection describes thermal fluid flow driven by buoyancy forces in a fluid layer heated from below and cooled from above. When the temperature gradient exceeds a critical threshold, buoyant hot fluid rises while colder, denser fluid sinks, forming characteristic convection rolls.
+
+## 2. Governing Equations (PDEs)
+The physical system is governed by the incompressible Navier-Stokes equations under the **Boussinesq approximation**, coupled with the thermal energy transport equation.
+
+### Mass Conservation (Continuity Equation)
+$$\nabla \cdot \mathbf{u} = 0$$
+
+### Momentum Conservation (Navier-Stokes with Buoyancy)
+$$\frac{\partial \mathbf{u}}{\partial t} + (\mathbf{u} \cdot \nabla)\mathbf{u} = -\frac{1}{\rho_0} \nabla p + \nu \nabla^2 \mathbf{u} + \mathbf{g} \beta (T - T_0)$$
+
+Where:
+* $\mathbf{u}$ is the fluid velocity vector.
+* $p$ is the pressure.
+* $\nu$ is the kinematic viscosity.
+* $\rho_0$ is the reference density.
+* $\mathbf{g}$ is the gravitational acceleration.
+* $\beta$ is the thermal expansion coefficient.
+* $T$ is the temperature, and $T_0$ is the reference temperature.
+
+### Thermal Energy Conservation (Advection-Diffusion)
+$$\frac{\partial T}{\partial t} + \mathbf{u} \cdot \nabla T = \alpha \nabla^2 T$$
+
+Where $\alpha$ is the thermal diffusivity of the fluid.
+
+### Key Dimensionless Numbers
+* **Rayleigh Number ($Ra$)**: Quantifies the driving buoyancy forces relative to viscous and thermal diffusion:
+  $$Ra = \frac{g \beta \Delta T L^3}{\nu \alpha}$$
+* **Prandtl Number ($Pr$)**: The ratio of momentum diffusivity to thermal diffusivity:
+  $$Pr = \frac{\nu}{\alpha}$$
+---
+
+## 3. Key Simulation Parameters
+
+| Parameter | Symbol / Variable | Value / Configuration | Description |
+| :--- | :--- | :--- | :--- |
+| **Rayleigh Number** | $Ra$ | $10^4$ | Ratio of buoyancy to viscous/thermal forces |
+| **Prandtl Number** | $Pr$ | $0.71$ | Ratio of momentum diffusivity to thermal diffusivity |
+| **Domain Extent** | $[Lx, Ly]$ | $2.0 \times 1.0$ | Physical dimensions of the 2D rectangular channel |
+| **Grid Resolution** | $N$ | $10$ | Resolution defining lattice spacing ($\Delta x = Lx / N$) |
+| **Temperature Hot** | $T_{hot}$ | $274.15\text{ K}$ | Dirichlet boundary condition at the bottom wall |
+| **Temperature Cold** | $T_{cold}$ | $273.15\text{ K}$ | Dirichlet boundary condition at the top wall |
+| **Periodicity** | — | Periodic ($X$), Wall ($Y$) | Periodic along horizontal axis, bounded vertically |
+
+---
+## 4. Result 
+
+<p align="center">
+  <img src="todo.png" width="500" alt="Cylinder Simulation">
+</p>
+
