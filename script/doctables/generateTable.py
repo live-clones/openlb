@@ -22,7 +22,7 @@ def main():
     parameters = {}
     for m in simpleMatch:
         #print(m)
-        m = m.replace("<",",").replace(">",",").split(",")
+        m = m.replace("<","!").replace(">","!").split("!")
         m = [x.strip() for x in m]
         parameter = m[1]
         value = m[2].strip(" \"();")
@@ -69,7 +69,8 @@ def main():
     subgroup_rows.sort(key=lambda r: r["Parameter"])
 
     rows = top_rows + subgroup_rows
-    markdown = markdown_table(rows).get_markdown()
+    markdown = markdown_table(rows).set_params(padding_width = 3, 
+                                               padding_weight = 'right').get_markdown()
     print(markdown)
     #writeToFile(markdown, filePath)
     
