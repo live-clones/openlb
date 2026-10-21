@@ -1,3 +1,77 @@
 ### ellipsoidShape3d
 
-<!-- TODO: describe this example. -->
+This example examines a steady flow past an ellipsoid placed inside a rectangular channel.
+The half-axes are alligned along the x, y and z coordinate directions and periodic boundary treatment
+is applied in y and z directions.
+For given in- and outlets at the left and at the right side of a free space in x direction, the shape
+of an optimal ellipsoid has to be found, s.t. dissipation is minimized.
+General PDEs-constrained gradient-based optimization problem:
+
+$$
+\min_{\ctr} \J(f, \ctr) \quad \text{s.t.} \quad \G(f, \ctr) = 0
+$$
+
+where $f$ referres to the $state$ and $\ctr$ to the $controls$.
+
+#### Primal flow simulation (physical constraint)
+
+---
+
+The primal flow is governed by homogenized Navier–Stokes equations (HNSE):
+
+$$
+\G(f,\ctr)=
+\begin{cases}
+\nabla \cdot \vel \\
+\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel + K(\alpha)^{-1} \cdot \vel +\frac{1}{\rho} \nabla p - \boldsymbol{F} \\
+\end{cases}
+$$
+
+where $state$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^2$ and pressure $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
+, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^2$ is external force. The radius of the
+ellipsoid along the y- and z-axes $(r_y, r_z) \in [0.01,0.19]^{2}$ will be used as control variables, i.e., $\alpha = \alpha(\boldsymbol{x},r_y,r_z)$. 
+Specifically, the porosity $d$ within the ellipsoidal region is set to zero, meaning that the region is treated as solid.
+The physical constraint should fulfill the equation $\G(f,\ctr) = 0$.
+
+##### Geometry and boundary conditions
+
+---
+
+In this section, the free flow around an obstacle is simulated for the 2D cases in the steady laminar
+regime, as illustrated in @fig-ellipsoidShape-opti, is investigated.
+
+![The domain and boundary conditions](/examples/optimization/ellipsoidShape3d/doc/fig/ellipsoidShape.jpg){#fig-ellipsoidShape-opti width="60%"}
+
+| Parameter | Type | Default | Meaning |
+|---|---|---|---|
+| `DOMAIN_EXTENT` | `double` | `{1.2, 0.4, 0.4}` | physical length of $\Omega$ in x,y and z direction |
+| objective domain extent | `double` | `{1.0, 0.4, 0.4}` | physical width of $\Omega_\text{obj}$ in x,y and z direction |
+| `ELLIPSOID_VOLUME` | `double` | `0.001` | physical volume of the ellipsoid |
+| `ELLIPSOID_POS` | `double` | `{0.5, 0.2, 0.2}` | position of the ellipsoid center |
+| `CONTROLS` | `double` | `{0.08, 0.08}` | initial radius of the ellipsoid along the y-axis and z-axis |
+| `SMOOTH_LAYER_THICKNESS` | `double` | `5.0` | A smooth transition layer is required outside the ellipsoid to prevent abrupt changes in the porosity field at the ellipsoid boundary. This parameter defines the thickness of the transition layer by multiplier $\Delta x$ to the ellipsoid's radii along the x-, y-, and z-directions, respectively |
+
+The radius of the ellipsoid along the x-axis can be calculated from its volume and the control variables.
+At the inflow, a Dirichlet velocity boundary condition and at the outlet a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied. 
+In y and z directions, periodic boundary conditions are applied.
+
+#### Optimization problem setup
+
+---
+
+This topology optimization problem is a classic gradient-based optimization problem constrained by PDEs.
+It consists of the following key components.
+
+| Components | Setting | Description |
+|---|---|---|
+| physical constraint | HLBM | The homogenized Navier–Stokes equations discretized by LBM |
+| control variables | $(r_y, r_z)$ | The radius of the ellipsoid along the y- and z-axes |
+| objective | dissipation $\varepsilon$ | $\J$, which includes viscos dissipation and porous dissipation |
+| gradient computation | AD | Automatic differentiation (AD), a differentiation method based on symbolic computation |
+| optimizer | optimizerLBFGS | L-BFGS is a quasi-Newton optimization method that is well suited for high-dimensional, smooth, unconstrained optimization problems |
+
+where $\J$ is:
+
+$$
+\J = \sum_{\boldsymbol{x}_i \in \Omega_\text{obj}} (\varepsilon^{viscos}_i+\varepsilon^{porous}_i) \Delta x^2
+$$

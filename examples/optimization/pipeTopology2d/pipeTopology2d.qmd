@@ -4,11 +4,115 @@ In this example, the pipe bend optimization benchmark case is implemented, cf. e
 This is a classical benchmark case for topology optimization.
 The values of simulation- and optimization-related parameters are set in the corresponding file `parameters.xml`.
 For given in- and outlets at the left and at the bottom side of a cavity, the (curved) shape of a pipe has to be found such that either the overall pressure drop or the overall dissipation is minimized.
-
 Adjoint optimization is used for this application where the primal simulation case is based on the HLBM model to incorporate the solid/fluid cells for topology optimization.
 There are two objective class implementations in the app where one is based on the total dissipation (sum of viscous and porous dissipation) or simply the pressure drop between the inlet and outlet.
 Since, for low Reynolds numbers, leaving the complete design domain open leads to a low dissipation, the volume of the pipe is penalized in order to prevent this.
 This way, a geometrically meaningful geometry can be established.
-@fig-pipeBendOpti shows thresholded pipe topologies regarding the lattice porosity corresponding to fluid cells where the adaptation of the geometry over the optimization steps is visualized.
+General PDEs-constrained gradient-based optimization problem:
+
+$$
+\min_{\ctr} \J(f, \ctr) \quad \text{s.t.} \quad \G(f, \ctr) = 0
+$$
+
+where $f$ referres to the $state$ and $\ctr$ to the $controls$.
+
+#### Primal flow simulation (physical constraint)
+
+---
+
+The primal flow is governed by homogenized Navier–Stokes equations (HNSE):
+
+$$
+\G(f,\ctr)=
+\begin{cases}
+\nabla \cdot \vel \\
+\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel + K(\alpha)^{-1} \cdot \vel +\frac{1}{\rho} \nabla p - \boldsymbol{F} \\
+\end{cases}
+$$
+
+where $state$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^2$ and pressure $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
+, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^2$ is external force. The control variable $\alpha \colon \Omega_6 \rightarrow (-\infty, \infty)$ 
+is applied, and here the porosity $d$ and the permeability $K$ is calculated used a grid-independence projection:
+
+$$
+d = 1-\frac{G_\text{h}}{K} \quad \text{with} \quad G_\text{h} = \tau \nu \Delta x^2
+$$
+
+$$
+K = \frac{G_\text{h}}{e^{\alpha} + 1}
+$$
+
+where $\tau \in \mathbb{R}_{>0}$ is relaxation time and $\nu \in \mathbb{R}_{>0}$ is viscosity. The physical constraint should fulfill the equation $\G(f,\ctr) = 0$.
+
+##### Geometry and boundary conditions
+
+---
+
+In this section, the flow in pipe is simulated for the 2D cases in the steady laminar
+regime, as illustrated in @fig-pipe-opti, is investigated.
+
+![The domain with material number](/examples/optimization/pipeTopology2d/doc/fig/domain.jpg){#fig-pipe-opti width="60%"}
+
+| Parameter | Type | Default | Meaning |
+|---|---|---|---|
+| `PHYS_CHAR_LENGTH` | `double` | `0.5` | half the physical length of $\Omega_6$ |
+
+Besides that, $\Omega_7$ represents the pressure-in domain and $\Omega_8$ respresents the pressure-out domain.
+At the inflow, a Poiseuille velocity boundary condition and at the outlet a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied.
+On the lateral walls, periodic boundary conditions are applied.
+
+#### Optimization problem setup
+
+---
+
+This topology optimization problem is a classic gradient-based optimization problem constrained by PDEs.
+It consists of the following key components.
+
+| Components | Setting | Description |
+|---|---|---|
+| physical constraint | HLBM | The homogenized Navier–Stokes equations discretized by LBM |
+| control variables | $\ctr$ | $\ctr \in (-\infty, \infty)^n$, $n \in 	\mathbb{N}^+$ is the total number of lattices |
+| objective 1 | pressure drop $\Delta p$ | $\J_1$ |
+| objective 2 | dissipation $\varepsilon$ | $\J_2$, which includes viscos dissipation and porous dissipation |
+| gradient computation | AHLBM | The adjoint homogenized LBM, which is commonly used to compute objective gradients with respect to a large number of control variables |
+| optimizer | optimizerLBFGS | L-BFGS is a quasi-Newton optimization method that is well suited for high-dimensional, smooth, unconstrained optimization problems |
+
+where $R(\alpha_i) = \frac{\alpha_\text{reg}}{V_\text{ref}} \| \alpha_i \|$ is regularization, in which $\alpha_\text{reg}$ is regularization factor and $V_\text{ref}$ is reference volume.
+
+$\J_1$ is:
+
+$$
+\J_1 = \sum_{\boldsymbol{x}_i \in \Omega_7} p_i \Delta x^2 - \sum_{\boldsymbol{x}_i \in \Omega_8} p_i \Delta x^2 + \sum_{\boldsymbol{x}_i \in \Omega_6} R(\alpha_i) \Delta x^2
+$$
+
+$\J_2$ is:
+
+$$
+\J_2 = \sum_{\boldsymbol{x}_i \in \Omega_6} (\varepsilon^{viscos}_i+\varepsilon^{porous}_i+R(\alpha_i)) \Delta x^2
+$$
+
+#### Results demonstration
+
+---
+
+##### Simulation setting
+
+| Parameter | Default | Unit | Meaning |
+|---|---|---|---|
+| `PHYS_CHAR_LENGTH` | `0.5` | $\text{m}$ |  |
+| `REYNOLDS` | `50` |  |  |
+| `RESOLUTION` | `25` |  |  |
+| `LATTICE_RELAXATION_TIME` | `0.51` | $\text{s}$ |  |
+| `PHYS_CHAR_VELOCITY` | `0.1` | $\text{m/s}$ | Poiseuille inflow max velocity |
+| `PHYS_CHAR_DENSITY` | `1.0` | $\text{kg} / \text{m}^3$ |  |
+| `PHYS_CHAR_VISCOSITY` | `0.001` | $\text{m}^2 / \text{s}$ |  |
+| `INITIAL_CONTROL_SCALAR` | `1.5e-5` |  | initial permeability |
+| `ALPHA_REG` | `0.003` |  | regularization factor |
+| `OBJECTIVE_TYPE` | `DISSIPATION` |  | pressure drop as the objective function |
+
+##### Simulation result
+
+@fig-pipeBendOpti shows thresholded pipe topologies regarding the lattice porosity corresponding to fluid cells
+where the adaptation of the geometry over the optimization steps is visualized.
 
 ![Pipe topology optimized regarding the energy dissipation inside the pipe. Starting from the left, the development of the geometry over the optimization steps is shown.](/examples/optimization/pipeTopology2d/doc/fig/pipeBendOpti.png){#fig-pipeBendOpti width="100%"}
