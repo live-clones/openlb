@@ -82,7 +82,7 @@ $$
 $\J_2$ is:
 
 $$
-\J_2 = \sum_{\boldsymbol{x}_i \in \Omega_5} (\varepsilon^{viscos}_i+\varepsilon^{porous}_i) \Delta x^2
+\J_2 = \sum_{\boldsymbol{x}_i \in \Omega_5} (\varepsilon^\text{viscos}_i+\varepsilon^\text{porous}_i) \Delta x^2
 $$
 
 $\G_{\text{vol}}$ is:

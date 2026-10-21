@@ -88,7 +88,7 @@ $$
 $\J_2$ is:
 
 $$
-\J_2 = \sum_{\boldsymbol{x}_i \in \Omega_6} (\varepsilon^{viscos}_i+\varepsilon^{porous}_i+R(\alpha_i)) \Delta x^2
+\J_2 = \sum_{\boldsymbol{x}_i \in \Omega_6} (\varepsilon^\text{viscos}_i+\varepsilon^\text{porous}_i+R(\alpha_i)) \Delta x^2
 $$
 
 #### Results demonstration

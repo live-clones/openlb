@@ -37,7 +37,7 @@ The physical constraint should fulfill the equation $\G(f,\ctr) = 0$.
 
 ---
 
-In this section, the free flow around an obstacle is simulated for the 2D cases in the steady laminar
+In this section, the free flow around an obstacle is simulated for the 3D cases in the steady laminar
 regime, as illustrated in @fig-ellipsoidShape-opti, is investigated.
 
 ![The domain and boundary conditions](/examples/optimization/ellipsoidShape3d/doc/fig/ellipsoidShape.jpg){#fig-ellipsoidShape-opti width="60%"}
@@ -73,5 +73,5 @@ It consists of the following key components.
 where $\J$ is:
 
 $$
-\J = \sum_{\boldsymbol{x}_i \in \Omega_\text{obj}} (\varepsilon^{viscos}_i+\varepsilon^{porous}_i) \Delta x^2
+\J = \sum_{\boldsymbol{x}_i \in \Omega_\text{obj}} (\varepsilon^\text{viscos}_i+\varepsilon^\text{porous}_i) \Delta x^2
 $$
