@@ -67,29 +67,29 @@ It consists of the following key components.
 |---|---|---|
 | physical constraint | HLBM | The homogenized Navier–Stokes equations discretized by LBM |
 | control variables | porosity $\boldsymbol{d}$ | $\boldsymbol{d} \in (0,1]^n$, $n \in 	\mathbb{N}^+$ is the total number of lattices |
-| objective 1 | pressure drop $\Delta p$ | $\J_1$ |
-| objective 2 | dissipation $\varepsilon$ | $\J_2$, which includes viscos dissipation and porous dissipation |
+| objective 1 | pressure drop $\Delta p$ | @eq-J1 |
+| objective 2 | dissipation $\varepsilon$ (include viscos dissipation $\varepsilon^\text{viscos}$ and porous dissipation $\varepsilon^\text{porous}$) | @eq-J2 |
 | gradient computation | AHLBM | The adjoint homogenized LBM, which is commonly used to compute objective gradients with respect to a large number of control variables |
 | optimizer | optimizerOC | optimizer based on the optimality criteria (OC) method, which supports only a single linear constraint |
-| control constraint | volume constraint | $\G_{\text{vol}}$ |
+| control constraint | volume constraint | @eq-G |
 
 where $\J_1$ is:
 
 $$
 \J_1 = \sum_{\boldsymbol{x}_i \in \Omega_7} p_i \Delta x^2 - \sum_{\boldsymbol{x}_i \in \Omega_8} p_i \Delta x^2
-$$
+$$ {#eq-J1}
 
 $\J_2$ is:
 
 $$
 \J_2 = \sum_{\boldsymbol{x}_i \in \Omega_5} (\varepsilon^\text{viscos}_i+\varepsilon^\text{porous}_i) \Delta x^2
-$$
+$$ {#eq-J2}
 
 $\G_{\text{vol}}$ is:
 
 $$
 \G_{\text{vol}} = \sum_{\boldsymbol{x}_i \in \Omega_6} (d_i-\bar{d}_{\text{target}}) \Delta x^2
-$$
+$$ {#eq-G}
 
 ##### Gradient computation
 
@@ -176,9 +176,9 @@ arithmetic mean.
 The porosity field over optimization steps is shown in @fig-result.
 
 ::: {.content-visible when-format="html"}
-![The porosity field over the optimization steps.](/examples/optimization/ellipsoidTopology2d/doc/fig/result.gif){#fig-result width="80%"}
+![The porosity field over the optimization steps](/examples/optimization/ellipsoidTopology2d/doc/fig/result.gif){#fig-result width="80%"}
 :::
 
 ::: {.content-visible when-format="pdf"}
-![The porosity field at the optimum.](/examples/optimization/ellipsoidTopology2d/doc/fig/result_final.png){#fig-result width="60%"}
+![The porosity field at the optimum](/examples/optimization/ellipsoidTopology2d/doc/fig/result_final.png){#fig-result width="60%"}
 :::

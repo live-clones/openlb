@@ -45,7 +45,7 @@ regime, as illustrated in @fig-ellipsoidShape-opti, is investigated.
 | Parameter | Type | Default | Meaning |
 |---|---|---|---|
 | `DOMAIN_EXTENT` | `double` | `{1.2, 0.4, 0.4}` | physical length of $\Omega$ in x,y and z direction |
-| objective domain extent | `double` | `{1.0, 0.4, 0.4}` | physical width of $\Omega_\text{obj}$ in x,y and z direction |
+| objective domain extent | `double` | `{1.0, 0.4, 0.4}` | physical length of $\Omega_\text{obj}$ in x,y and z direction |
 | `ELLIPSOID_VOLUME` | `double` | `0.001` | physical volume of the ellipsoid |
 | `ELLIPSOID_POS` | `double` | `{0.5, 0.2, 0.2}` | position of the ellipsoid center |
 | `CONTROLS` | `double` | `{0.08, 0.08}` | initial radius of the ellipsoid along the y-axis and z-axis |
@@ -66,7 +66,7 @@ It consists of the following key components.
 |---|---|---|
 | physical constraint | HLBM | The homogenized Navier–Stokes equations discretized by LBM |
 | control variables | $(r_y, r_z)$ | The radius of the ellipsoid along the y- and z-axes |
-| objective | dissipation $\varepsilon$ | $\J$, which includes viscos dissipation and porous dissipation |
+| objective | dissipation $\varepsilon$ (include viscos dissipation $\varepsilon^\text{viscos}$ and porous dissipation $\varepsilon^\text{porous}$) | @eq-J |
 | gradient computation | AD | Automatic differentiation (AD), a differentiation method based on symbolic computation |
 | optimizer | optimizerLBFGS | L-BFGS is a quasi-Newton optimization method that is well suited for high-dimensional, smooth, unconstrained optimization problems |
 
@@ -74,4 +74,4 @@ where $\J$ is:
 
 $$
 \J = \sum_{\boldsymbol{x}_i \in \Omega_\text{obj}} (\varepsilon^\text{viscos}_i+\varepsilon^\text{porous}_i) \Delta x^2
-$$
+$$ {#eq-J}

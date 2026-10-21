@@ -72,8 +72,8 @@ It consists of the following key components.
 |---|---|---|
 | physical constraint | HLBM | The homogenized Navier–Stokes equations discretized by LBM |
 | control variables | $\ctr$ | $\ctr \in (-\infty, \infty)^n$, $n \in 	\mathbb{N}^+$ is the total number of lattices |
-| objective 1 | pressure drop $\Delta p$ | $\J_1$ |
-| objective 2 | dissipation $\varepsilon$ | $\J_2$, which includes viscos dissipation and porous dissipation |
+| objective 1 | pressure drop $\Delta p$ | @eq-J1 |
+| objective 2 | dissipation $\varepsilon$ (include viscos dissipation $\varepsilon^\text{viscos}$ and porous dissipation $\varepsilon^\text{porous}$) | @eq-J2 |
 | gradient computation | AHLBM | The adjoint homogenized LBM, which is commonly used to compute objective gradients with respect to a large number of control variables |
 | optimizer | optimizerLBFGS | L-BFGS is a quasi-Newton optimization method that is well suited for high-dimensional, smooth, unconstrained optimization problems |
 
@@ -83,13 +83,13 @@ $\J_1$ is:
 
 $$
 \J_1 = \sum_{\boldsymbol{x}_i \in \Omega_7} p_i \Delta x^2 - \sum_{\boldsymbol{x}_i \in \Omega_8} p_i \Delta x^2 + \sum_{\boldsymbol{x}_i \in \Omega_6} R(\alpha_i) \Delta x^2
-$$
+$$ {#eq-J1}
 
 $\J_2$ is:
 
 $$
 \J_2 = \sum_{\boldsymbol{x}_i \in \Omega_6} (\varepsilon^\text{viscos}_i+\varepsilon^\text{porous}_i+R(\alpha_i)) \Delta x^2
-$$
+$$ {#eq-J2}
 
 #### Results demonstration
 
@@ -112,7 +112,12 @@ $$
 
 ##### Simulation result
 
-@fig-pipeBendOpti shows thresholded pipe topologies regarding the lattice porosity corresponding to fluid cells
-where the adaptation of the geometry over the optimization steps is visualized.
+The porosity field over optimization steps is shown in @fig-result.
 
-![Pipe topology optimized regarding the energy dissipation inside the pipe. Starting from the left, the development of the geometry over the optimization steps is shown.](/examples/optimization/pipeTopology2d/doc/fig/pipeBendOpti.png){#fig-pipeBendOpti width="100%"}
+::: {.content-visible when-format="html"}
+![The porosity field over the optimization steps](/examples/optimization/pipeTopology2d/doc/fig/result.gif){#fig-result width="60%"}
+:::
+
+::: {.content-visible when-format="pdf"}
+![The porosity field at the optimum](/examples/optimization/pipeTopology2d/doc/fig/result_final.jpeg){#fig-result width="60%"}
+:::
