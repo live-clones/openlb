@@ -11,10 +11,10 @@ This way, a geometrically meaningful geometry can be established.
 General PDEs-constrained gradient-based optimization problem:
 
 $$
-\min_{\ctr} \J(f, \ctr) \quad \text{s.t.} \quad \G(f, \ctr) = 0
+\min_{\ctr} \J(\f, \ctr) \quad \text{s.t.} \quad \G(\f, \ctr) = 0
 $$
 
-where $f$ referres to the $state$ and $\ctr$ to the $controls$.
+where $\f$ referres to the $states$ and $\ctr$ to the $controls$.
 
 #### Primal flow simulation (physical constraint)
 
@@ -23,14 +23,14 @@ where $f$ referres to the $state$ and $\ctr$ to the $controls$.
 The primal flow is governed by homogenized Navier–Stokes equations (HNSE):
 
 $$
-\G(f,\ctr)=
+\G(\f,\ctr)=
 \begin{cases}
-\nabla \cdot \vel \quad \text{in} \quad \Omega(\ctr) \times I \\
-\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel + K(\alpha)^{-1} \cdot \vel +\frac{1}{\rho} \nabla p - \boldsymbol{F} \quad \text{in} \quad \Omega(\ctr) \times I \\
+\nabla \cdot \vel \quad \text{in} \quad \Omega \times I \\
+\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel + K(\alpha)^{-1} \cdot \vel +\frac{1}{\rho} \nabla p - \boldsymbol{F} \quad \text{in} \quad \Omega \times I \\
 \end{cases}
 $$
 
-where $state$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^2$ and pressure $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
+where $states$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^2$ and pressure $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
 , $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^2$ is external force. The control variable $\alpha \colon \Omega_6 \rightarrow (-\infty, \infty)$ 
 is applied, and here the porosity $d$ and the permeability $K$ is calculated used a grid-independence projection:
 
@@ -42,7 +42,7 @@ $$
 K = \frac{G_\text{h}}{e^{\alpha} + 1}
 $$
 
-where $\tau \in \mathbb{R}_{>0}$ is relaxation time and $\nu \in \mathbb{R}_{>0}$ is viscosity. The physical constraint should fulfill the equation $\G(f,\ctr) = 0$.
+where $\tau \in \mathbb{R}_{>0}$ is relaxation time and $\nu \in \mathbb{R}_{>0}$ is viscosity. The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
 
 ##### Geometry and boundary conditions
 
