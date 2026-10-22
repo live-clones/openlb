@@ -1,3 +1,133 @@
 ### airfoilOpti2d
 
-<!-- TODO: describe this example. -->
+This optimization example examines laminar flow past a NACA0012 airfoil placed in a
+large domain. The drag coefficient $C_D$ and lift coefficient $C_L$ are accurate upto
+$Re = 1000$ for angles of attack upto 10 degrees. Pressure coefficient $C_p$
+and skin friction coefficient $C_f$ have also
+been validated for $Re = 1000$ at 10 degrees angle of attack.
+The objective function contains the mean of force coefficients in a
+specified averaging intervall $[t_0, t_max]$. The averaged Drag coefficient is minimized
+or the Lift-to-Drag ratio is maximized according to the angle of attack.
+General PDEs-constrained gradient-based optimization problem:
+
+$$
+\min_{\ctr} \J(f, \ctr) \quad \text{s.t.} \quad \G(f, \ctr) = 0
+$$
+
+where $f$ referres to the $state$ and $\ctr$ to the $controls$.
+
+#### Primal flow simulation (physical constraint)
+
+---
+
+The primal flow is governed by Navier–Stokes equations (NSE):
+
+$$
+\G(f,\ctr)=
+\begin{cases}
+\nabla \cdot \vel \quad \text{in} \quad \Omega(\ctr) \times I \\
+\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel +\frac{1}{\rho} \nabla p - \boldsymbol{F} \quad \text{in} \quad \Omega(\ctr) \times I \\
+\end{cases}
+$$
+
+where $state$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^2$ and pressure $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
+, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^2$ is external force.
+The Class-Shape Transformation (CST) coefficients, camber, and angle of attack (AOA) collectively determine the geometric configuration of the airfoil.
+The CST coefficients are prescribed, the angle of attack $\alpha_\text{AOA}$ and maximum camber $m$ will be used as control variables, i.e., $\alpha = \alpha(\boldsymbol{x},\alpha_\text{AOA},m)$.
+In another scenario, the camber is also fixed, leaving the AOA as the sole optimization variable.
+Specifically, the porosity $d$ within the airfoil region is set to zero, meaning that the region is treated as solid.
+The physical constraint should fulfill the equation $\G(f,\ctr) = 0$.
+
+##### Geometry and boundary conditions
+
+---
+
+In this section, the examines laminar flow past a NACA0012 airfoil, which placed in a
+large domain is simulated for the 2D cases in the unsteady laminar
+regime, as illustrated in @fig-airfoil-opti, is investigated.
+
+![The domain with material number](/examples/optimization/airfoilOpti2d/doc/fig/domain.jpg){#fig-airfoil-opti width="80%"}
+
+| Parameter | Type | Default | Meaning |
+|---|---|---|---|
+| `DOMAIN_EXTENT` | `double` | `{16.0, 4.0}` | physical length of $\Omega$ in x and y direction |
+| `CHORD_LENGTH` | `double` | `1.0` | length of airfoil chord |
+| `CENTER_AIRFOI` | `double` | `{6.0, 2.0}` | posotion of airfoil chord center in x and y direction |
+| `CST_COEFFICIENTS_TOP` | `double` | consists of eight coefficients |  |
+| `CST_COEFFICIENTS_BOTTOM` | `double` | - `{CST_COEFFICIENTS_BOTTOM}` |  |
+
+At the inflow, a smooth Dirichlet velocity boundary condition and at the outlet a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied.
+On the lateral walls, full slip boundary conditions are applied. Within the airfoil domain $\Omega_5$, the Bouzidi boundary condition is applied.
+
+#### Optimization problem setup
+
+---
+
+This shape optimization problem is a classic gradient-based optimization problem constrained by PDEs.
+It consists of the following key components.
+
+| Components | Setting | Description |
+|---|---|---|
+| physical constraint | NSE | The Navier–Stokes equations discretized by LBM |
+| control variables 1 | $\{ \alpha_\text{AOA}\}$ | $\alpha_1 \in \mathbb{R}$ consists of angle of attack $\alpha_\text{AOA}$ |
+| control variables 2 | $\{ \alpha_\text{AOA}, m \}$ | $\alpha_2 \in \mathbb{R}^2$ consists of angle of attack $\alpha_\text{AOA}$ and maximum camber $m$ |
+| objective 1 | time averaged lift-to-drag ratio $C_L / C_D$ | @eq-J1 |
+| objective 2 | time averaged drag $C_D$ | @eq-J2 |
+| gradient computation | FDQ | forward finite differences (FDQ) is a gradient approximation method, in which the gradient is approximated by perturbing each design variable individually |
+| optimizer | optimizerLBFGS | L-BFGS is a quasi-Newton optimization method that is well suited for high-dimensional, smooth, unconstrained optimization problems |
+
+$\J_1$ is:
+
+$$
+\J_1 = - \sum_{\boldsymbol{x}_i \in \Omega_5} \frac{C_L(\boldsymbol{x}_i, t_n)}{C_D(\boldsymbol{x}_i, t_n)} \Delta x^2
+$$ {#eq-J1}
+
+$\J_2$ is:
+
+$$
+\J_2 = \sum_{\boldsymbol{x}_i \in \Omega_5} C_D(\boldsymbol{x}_i, t_n) \Delta x^2
+$$ {#eq-J2}
+
+time averaged process is:
+
+$$
+\bar{\J}_k(\boldsymbol{x}_i, t_n) = \bar{\J}_k(\boldsymbol{x}_i, t_{n-1}) + \frac{1}{k}(\J(\boldsymbol{x}_i, t_{n}) - \J(\boldsymbol{x}_i, t_{n-1})), \quad k \in \{ 1, 2\} \quad \text{and} \quad n \in \{n \in \mathbb{Z}_{>0} : (\frac{t_\text{startAverage}}{\Delta t}, \frac{t_\text{end}}{\Delta t}]\}
+$$
+
+where $N \in \mathbb{Z}_{>0}$ is sum of time steps.
+
+#### Results demonstration
+
+---
+
+##### Simulation setting
+
+| Parameter | Default | Unit | Meaning |
+|---|---|---|---|
+| `PHYS_CHAR_LENGTH` | `0.5` | $\text{m}$ |  |
+| `REYNOLDS` | `1000` |  |  |
+| `MACH` | `0.069` |  |  |
+| `RESOLUTION` | `60` |  |  |
+| `MAX_PHYS_T` | `200` | $\text{s}$ | primal simulation final time $t_\text{end}$ |
+| `PHYS_START_PERIOD` | `MAX_PHYS_T` * 0.4 | $\text{s}$ | the end time of the smooth inflow period |
+| `PHYS_START_AVERAGE_T` | `MAX_PHYS_T` * 0.5 | $\text{s}$ | the starting time for temporal averaging of the objective function. $t_\text{startAverage}$ |
+| `PHYS_CHAR_VELOCITY` | `0.2` | $\text{m/s}$ | inflow velocity |
+| `PHYS_CHAR_DENSITY` | `1.0` | $\text{kg} / \text{m}^3$ |  |
+| `PHYS_CHAR_VISCOSITY` | `0.0002` | $\text{m}^2 / \text{s}$ |  |
+| `ANGLE_OF_ATTACK` | $\frac{5 \pi}{36}$ |  | initial AOA |
+| `MAX_CAMBER` | `0.0` |  | initial camber |
+| `CONTROL_TYPE` | `AOA_WITH_CHAMBER` |  | AOA and camber as control variables |
+| `OBJECTIVE_TYPE` | `LIFT_DRAG_RATIO` |  | lift to drag objective |
+
+##### Simulation result
+
+The velocity field over optimization steps is shown in @fig-result.
+
+::: {.content-visible when-format="html"}
+![The velocity field over the optimization steps](/examples/optimization/airfoilOpti2d/doc/fig/result.gif){#fig-result width="80%"}
+:::
+
+::: {.content-visible when-format="pdf"}
+![The velocity field at the optimum](/examples/optimization/airfoilOpti2d/doc/fig/result_final.jpeg){#fig-result width="80%"}
+:::
+

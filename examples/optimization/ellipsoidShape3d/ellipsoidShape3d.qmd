@@ -22,13 +22,13 @@ The primal flow is governed by homogenized Navier–Stokes equations (HNSE):
 $$
 \G(f,\ctr)=
 \begin{cases}
-\nabla \cdot \vel \\
-\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel + K(\alpha)^{-1} \cdot \vel +\frac{1}{\rho} \nabla p - \boldsymbol{F} \\
+\nabla \cdot \vel \quad \text{in} \quad \Omega(\ctr) \times I \\
+\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel + K(\alpha)^{-1} \cdot \vel +\frac{1}{\rho} \nabla p - \boldsymbol{F} \quad \text{in} \quad \Omega(\ctr) \times I \\
 \end{cases}
 $$
 
-where $state$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^2$ and pressure $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
-, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^2$ is external force. The radius of the
+where $state$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^3$ and pressure $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
+, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^3$ is external force. The radius of the
 ellipsoid along the y- and z-axes $(r_y, r_z) \in [0.01,0.19]^{2}$ will be used as control variables, i.e., $\alpha = \alpha(\boldsymbol{x},r_y,r_z)$. 
 Specifically, the porosity $d$ within the ellipsoidal region is set to zero, meaning that the region is treated as solid.
 The physical constraint should fulfill the equation $\G(f,\ctr) = 0$.
@@ -59,12 +59,12 @@ In y and z directions, periodic boundary conditions are applied.
 
 ---
 
-This topology optimization problem is a classic gradient-based optimization problem constrained by PDEs.
+This shape optimization problem is a classic gradient-based optimization problem constrained by PDEs.
 It consists of the following key components.
 
 | Components | Setting | Description |
 |---|---|---|
-| physical constraint | HLBM | The homogenized Navier–Stokes equations discretized by LBM |
+| physical constraint | HNSE | The homogenized Navier–Stokes equations discretized by HLBM |
 | control variables | $(r_y, r_z)$ | The radius of the ellipsoid along the y- and z-axes |
 | objective | dissipation $\varepsilon$ (include viscos dissipation $\varepsilon^\text{viscos}$ and porous dissipation $\varepsilon^\text{porous}$) | @eq-J |
 | gradient computation | AD | Automatic differentiation (AD), a differentiation method based on symbolic computation |
@@ -73,5 +73,5 @@ It consists of the following key components.
 where $\J$ is:
 
 $$
-\J = \sum_{\boldsymbol{x}_i \in \Omega_\text{obj}} (\varepsilon^\text{viscos}_i+\varepsilon^\text{porous}_i) \Delta x^2
+\J = \sum_{\boldsymbol{x}_i \in \Omega_\text{obj}} (\varepsilon_\text{viscos}(\boldsymbol{x}_i)+\varepsilon_\text{porous}(\boldsymbol{x}_i)) \Delta x^2
 $$ {#eq-J}

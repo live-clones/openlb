@@ -25,8 +25,8 @@ The primal flow is governed by homogenized Navier–Stokes equations (HNSE):
 $$
 \G(f,\ctr)=
 \begin{cases}
-\nabla \cdot \vel \\
-\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel + K(\alpha)^{-1} \cdot \vel +\frac{1}{\rho} \nabla p - \boldsymbol{F} \\
+\nabla \cdot \vel \quad \text{in} \quad \Omega(\ctr) \times I \\
+\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel + K(\alpha)^{-1} \cdot \vel +\frac{1}{\rho} \nabla p - \boldsymbol{F} \quad \text{in} \quad \Omega(\ctr) \times I \\
 \end{cases}
 $$
 
@@ -70,10 +70,10 @@ It consists of the following key components.
 
 | Components | Setting | Description |
 |---|---|---|
-| physical constraint | HLBM | The homogenized Navier–Stokes equations discretized by LBM |
+| physical constraint | HNSE | The homogenized Navier–Stokes equations discretized by HLBM |
 | control variables | $\ctr$ | $\ctr \in (-\infty, \infty)^n$, $n \in 	\mathbb{N}^+$ is the total number of lattices |
 | objective 1 | pressure drop $\Delta p$ | @eq-J1 |
-| objective 2 | dissipation $\varepsilon$ (include viscos dissipation $\varepsilon^\text{viscos}$ and porous dissipation $\varepsilon^\text{porous}$) | @eq-J2 |
+| objective 2 | dissipation $\varepsilon$ (include viscos dissipation $\varepsilon_\text{viscos}$ and porous dissipation $\varepsilon_\text{porous}$) | @eq-J2 |
 | gradient computation | AHLBM | The adjoint homogenized LBM, which is commonly used to compute objective gradients with respect to a large number of control variables |
 | optimizer | optimizerLBFGS | L-BFGS is a quasi-Newton optimization method that is well suited for high-dimensional, smooth, unconstrained optimization problems |
 
@@ -82,13 +82,13 @@ where $R(\alpha_i) = \frac{\alpha_\text{reg}}{V_\text{ref}} \| \alpha_i \|$ is r
 $\J_1$ is:
 
 $$
-\J_1 = \sum_{\boldsymbol{x}_i \in \Omega_7} p_i \Delta x^2 - \sum_{\boldsymbol{x}_i \in \Omega_8} p_i \Delta x^2 + \sum_{\boldsymbol{x}_i \in \Omega_6} R(\alpha_i) \Delta x^2
+\J_1 = \sum_{\boldsymbol{x}_i \in \Omega_7} p(\boldsymbol{x}_i) \Delta x^2 - \sum_{\boldsymbol{x}_i \in \Omega_8} p(\boldsymbol{x}_i) \Delta x^2 + \sum_{\boldsymbol{x}_i \in \Omega_6} R(\alpha_i) \Delta x^2
 $$ {#eq-J1}
 
 $\J_2$ is:
 
 $$
-\J_2 = \sum_{\boldsymbol{x}_i \in \Omega_6} (\varepsilon^\text{viscos}_i+\varepsilon^\text{porous}_i+R(\alpha_i)) \Delta x^2
+\J_2 = \sum_{\boldsymbol{x}_i \in \Omega_6} (\varepsilon_\text{viscos}(\boldsymbol{x}_i)+\varepsilon_\text{porous}(\boldsymbol{x}_i)+R(\alpha_i)) \Delta x^2
 $$ {#eq-J2}
 
 #### Results demonstration

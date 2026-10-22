@@ -23,8 +23,8 @@ The primal flow is governed by homogenized Navier–Stokes equations (HNSE):
 $$
 \G(f,\ctr)=
 \begin{cases}
-\nabla \cdot \vel \\
-\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel + K(\alpha)^{-1} \cdot \vel +\frac{1}{\rho} \nabla p - \boldsymbol{F} \\
+\nabla \cdot \vel \quad \text{in} \quad \Omega(\ctr) \times I \\
+\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel + K(\alpha)^{-1} \cdot \vel +\frac{1}{\rho} \nabla p - \boldsymbol{F} \quad \text{in} \quad \Omega(\ctr) \times I \\
 \end{cases}
 $$
 
@@ -65,7 +65,7 @@ It consists of the following key components.
 
 | Components | Setting | Description |
 |---|---|---|
-| physical constraint | HLBM | The homogenized Navier–Stokes equations discretized by LBM |
+| physical constraint | HNSE | The homogenized Navier–Stokes equations discretized by HLBM |
 | control variables | porosity $\boldsymbol{d}$ | $\boldsymbol{d} \in (0,1]^n$, $n \in 	\mathbb{N}^+$ is the total number of lattices |
 | objective 1 | pressure drop $\Delta p$ | @eq-J1 |
 | objective 2 | dissipation $\varepsilon$ (include viscos dissipation $\varepsilon^\text{viscos}$ and porous dissipation $\varepsilon^\text{porous}$) | @eq-J2 |
@@ -76,26 +76,26 @@ It consists of the following key components.
 where $\J_1$ is:
 
 $$
-\J_1 = \sum_{\boldsymbol{x}_i \in \Omega_7} p_i \Delta x^2 - \sum_{\boldsymbol{x}_i \in \Omega_8} p_i \Delta x^2
+\J_1 = \sum_{\boldsymbol{x}_i \in \Omega_7} p(\boldsymbol{x}_i) \Delta x^2 - \sum_{\boldsymbol{x} \in \Omega_8} p(\boldsymbol{x}_i) \Delta x^2
 $$ {#eq-J1}
 
 $\J_2$ is:
 
 $$
-\J_2 = \sum_{\boldsymbol{x}_i \in \Omega_5} (\varepsilon^\text{viscos}_i+\varepsilon^\text{porous}_i) \Delta x^2
+\J_2 = \sum_{\boldsymbol{x}_i \in \Omega_5} (\varepsilon_\text{viscos}(\boldsymbol{x}_i)+\varepsilon_\text{porous}(\boldsymbol{x}_i)) \Delta x^2
 $$ {#eq-J2}
 
 $\G_{\text{vol}}$ is:
 
 $$
-\G_{\text{vol}} = \sum_{\boldsymbol{x}_i \in \Omega_6} (d_i-\bar{d}_{\text{target}}) \Delta x^2
+\G_{\text{vol}} = \sum_{\boldsymbol{x}_i \in \Omega_6} (d(\boldsymbol{x}_i)-\bar{d}_{\text{target}}) \Delta x^2
 $$ {#eq-G}
 
 ##### Gradient computation
 
 ---
 
-The gradient of the original objective gradient $\frac{\mathrm{d} \J}{\mathrm{d} d_i}$ is 
+The gradient of the original objective gradient $\frac{\mathrm{d} \J}{\mathrm{d} d(\boldsymbol{x}_i)}$ is 
 computed using the AHLBM. But pointwise sensitivities computed on a regular lattice are prone to numerical instabilities that manifest as
 checkerboard density patterns [@sigmund1998numerical]. To regularize the problem, we apply the porosity-weighted sensitivity
 filter of Sigmund and Bruns and Tortorelli [@sigmund200199line] [@bruns2001topology].
@@ -119,7 +119,7 @@ volume constraint requires, at an optimum:
 
 $$
   \widehat{\frac{\mathrm{d} \J_k}{\mathrm{d} \mathbf{d}}} = \lambda \cdot
-  \frac{\partial}{\partial \mathbf{d}}\left(\frac{1}{N}\sum_i d_i\right)
+  \frac{\partial}{\partial \mathbf{d}}\left(\frac{1}{N}\sum_i d(\boldsymbol{x}_i)\right)
   = \frac{\lambda}{N} \quad \text{with} \quad k = \{1,2 \}
 $$
 
@@ -141,7 +141,7 @@ both standard stabilization devices in the OC [@sigmund200199line] [@andreassen2
 method:
 
 $$
-  \overline{d}(\lambda) = \frac{1}{N}\sum_i d_i^{k+1}(\lambda)
+  \overline{d}(\lambda) = \frac{1}{N}\sum_i d(\boldsymbol{x}_i)^{k+1}(\lambda)
 $$
 
 The resulting average porosity is monotonically decreasing in $\lambda$, the constraint
