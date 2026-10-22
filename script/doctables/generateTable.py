@@ -503,8 +503,8 @@ def formatValue(value):
 Evaluates the lambdas like ParametersD does: on demand, with the final values
 of the parameters they read. The values come from the arguments of the set
 calls, overridden by the values of the table (e.g. those read from XML), and
-by the lambdas. Returns the values to show in the table, marked with λ; a
-lambda that cannot be evaluated is shown as λ only. The parameters in others
+by the lambdas. Returns the values to show in the table; a lambda that
+cannot be evaluated is shown as λ. The parameters in others
 are set with an expression, which is shown as written if it cannot be
 evaluated, e.g. an enum such as RayMode::FastRayZ.
 '''
@@ -534,7 +534,7 @@ def evaluateLambdas(parameters, lambdas, expressions, types, invCs2=None, others
     shown = {}
     for name in lambdas:
         try:
-            shown[name] = f"{formatValue(get(name))} (λ)"
+            shown[name] = formatValue(get(name))
         except Exception as err:
             print(f"Warning: could not evaluate {err}", file=sys.stderr)
             shown[name] = "λ"
