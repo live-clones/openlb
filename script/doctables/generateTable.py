@@ -4,7 +4,10 @@
 import sys
 import re
 from pathlib import Path
-from pprint import pprint 
+from pprint import pprint
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import parameterMap
 
 reSimple   = r'myCaseParameters\.set<\w+\s*>\(\s*(?:[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?|"(?:[^"\\]|\\.)*"|\{[\s\S]*?\})\s*\)\s*;'
 reSubgroup = r'myCaseParameters\["[^"]*"\]\s*\["[^"]*"\]\s*\.set<\w+\s*>\(\s*(?:[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?|"(?:[^"\\]|\\.)*"|\{[\s\S]*?\})\s*\)\s*;'
@@ -75,6 +78,11 @@ def main():
         print("No parameters found in:", filePath)
         exit()
 
+    # warn about parameters without an entry in parameterMap.py
+    for row in rows:
+        if parameterMap.lookup(row["Parameter"]) is None:
+            print(f"Warning: {row['Parameter']} has no entry in parameterMap.py", file=sys.stderr)
+
     #pprint(rows)
     table = renderTable(rows)
     print(table)
@@ -82,12 +90,16 @@ def main():
     
 def renderTable(rows):
     table = ""
-    header = "|Parameter|Value|\n"
-    seperator = "|-----|-----|\n"
+    header = "|Parameter|Symbol|Value|Unit|Description|\n"
+    seperator = "|-----|-----|-----|-----|-----|\n"
     table += header
     table += seperator
     for row in rows:
-        r = f"|{row["Parameter"]}|{row["Value"]}|\n"
+        param = parameterMap.lookup(row["Parameter"])
+        symbol = parameterMap.formatSymbol(param)
+        unit = parameterMap.formatUnit(param)
+        description = param.description if param else ""
+        r = f"|{row["Parameter"]}|{symbol}|{row["Value"]}|{unit}|{description}|\n"
         table += r
     table+=seperator
     return table
