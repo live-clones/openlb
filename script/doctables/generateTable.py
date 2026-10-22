@@ -3,6 +3,7 @@
 
 import sys
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from pprint import pprint
 
@@ -12,6 +13,8 @@ import parameterMap
 reSimple   = r'myCaseParameters\.set<\w+\s*>\(\s*(?:[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?|"(?:[^"\\]|\\.)*"|\{[\s\S]*?\})\s*\)\s*;'
 reSubgroup = r'myCaseParameters\["[^"]*"\]\s*\["[^"]*"\]\s*\.set<\w+\s*>\(\s*(?:[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?|"(?:[^"\\]|\\.)*"|\{[\s\S]*?\})\s*\)\s*;'
 reLambda   = r'myCaseParameters\.set<\w+\s*>\(\[\]\s*\([^)]*\)\s*\{[\s\S]*?\}\s*\)\s*;'
+reXmlFile  = r'"([^"]+\.xml)"'
+reXmlName  = r'XMLreader\s+(\w+)'
 
 
 def main():
@@ -48,6 +51,9 @@ def main():
             d = d.setdefault(g, {})
         d[groups[-1]] = {parameter: value}
 
+
+    # Get parameters read from the XML file of the example
+    parameters.update(readXmlParameters(content, filePath))
 
     # Get lambda calculated
     lambdaMatch = re.findall(reLambda, content)
@@ -101,7 +107,6 @@ def renderTable(rows):
         description = param.description if param else ""
         r = f"|{row["Parameter"]}|{symbol}|{row["Value"]}|{unit}|{description}|\n"
         table += r
-    table+=seperator
     return table
     
 
@@ -111,13 +116,41 @@ Writes generated table into the doc directory of the example
 '''
 def writeToFile(table, origFilePath: Path):
     parent = origFilePath.parent
-    filename = "ParameterTable.qmd"
+    # leading underscore keeps quarto from rendering the table as a page
+    filename = "_ParameterTable.qmd"
     docDir = parent/"doc"
     docDir.mkdir(parents=True, exist_ok=True)
     outPath = docDir/filename
     with open(outPath, "w", encoding="utf-8") as f:
         f.write(table + "\n")
     print(f"Wrote table to {outPath}")
+
+'''
+Resolves parameters set via config["A"]["B"].get<T>() with the values
+of the XML file read by the XMLreader of the example
+'''
+def readXmlParameters(content, cppPath: Path):
+    xmlFile = re.search(reXmlFile, content)
+    xmlName = re.search(reXmlName, content)
+    if not xmlFile or not xmlName:
+        return {}
+    xmlPath = cppPath.parent/xmlFile.group(1)
+    if not xmlPath.exists():
+        print(f"Warning: {xmlPath} not found", file=sys.stderr)
+        return {}
+    root = ET.parse(xmlPath).getroot()
+
+    reXml = (r'myCaseParameters\.set<(\w+)\s*>\(\s*' + xmlName.group(1)
+             + r'((?:\s*\["[^"]*"\])+)\s*\.get<[\w:]+\s*>\(\)\s*\)\s*;')
+    parameters = {}
+    for parameter, groups in re.findall(reXml, content):
+        groups = re.findall(r'\["([^"]*)"\]', groups)
+        node = root.find("/".join(groups))
+        if node is None or node.text is None:
+            print(f"Warning: {'/'.join(groups)} not found in {xmlPath}", file=sys.stderr)
+            continue
+        parameters[parameter] = node.text.strip()
+    return parameters
 
 '''
 Flattens the nested dict
