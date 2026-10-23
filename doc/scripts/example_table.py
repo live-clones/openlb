@@ -42,11 +42,12 @@
 # also be run by hand.
 
 import html
+import os
 import re
 import sys
 from pathlib import Path
 
-doc_dir = Path(__file__).resolve().parent
+doc_dir = Path(__file__).resolve().parent.parent
 examples_dir = doc_dir / "examples"
 includes = examples_dir / "_includes.qmd"
 web_table = examples_dir / "_table.qmd"
@@ -431,6 +432,11 @@ def write_pdf(examples, features, states):
 
 
 def main():
+    # `make` runs this script in its prepare target before Quarto; the variable
+    # tells the pre-render step of that same build not to run it again.
+    if os.environ.get("OLB_DOC_PREPARED"):
+        log("already run by make prepare")
+        return
     examples = read_examples()
     features = read_features(examples)
     states = read_doc_states(examples)

@@ -1,8 +1,9 @@
 project:
   type: book 
   pre-render:
-    - ./link_examples.sh
-    - ./example_table.py
+    - ./scripts/link_examples.sh
+    - ./scripts/example_table.py
+    - ./scripts/parameter_tables.py
   output-dir: ug_pdf
 
 book:

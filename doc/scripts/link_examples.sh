@@ -36,7 +36,14 @@
 
 set -euo pipefail
 
-doc_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# `make` runs this script in its prepare target before Quarto; the variable
+# tells the pre-render step of that same build not to run it again.
+if [ -n "${OLB_DOC_PREPARED:-}" ]; then
+  echo "link_examples: already run by make prepare" >&2
+  exit 0
+fi
+
+doc_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 examples_dir="$doc_dir/examples"
 src_dir="$(cd "$doc_dir/.." && pwd)/examples"
 includes="$examples_dir/_includes.qmd"

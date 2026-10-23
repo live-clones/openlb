@@ -31,19 +31,21 @@ all: pdf website
 # Quarto builds its list of inputs -- for the book, the chapters and the
 # example include list they pull in -- before it runs its own pre-render
 # script, so on a fresh checkout the generated example files have to be in
-# place beforehand. link_examples.sh is idempotent and Quarto runs it again
-# as its pre-render step.
+# place beforehand. The scripts are idempotent and also Quarto's pre-render
+# steps, so a plain `quarto render` keeps them up to date; the renders below
+# set OLB_DOC_PREPARED so that they skip them instead of running them twice.
 prepare:
-	./link_examples.sh
-	./example_table.py
+	./scripts/link_examples.sh
+	./scripts/example_table.py
+	./scripts/parameter_tables.py
 
 # doc/ug_pdf/<name>.pdf
 pdf: prepare
-	$(QUARTO) render --profile book --to pdf -M "subtitle=Associated with Release $(OLB_SERIES) of the Code"
+	OLB_DOC_PREPARED=1 $(QUARTO) render --profile book --to pdf -M "subtitle=Associated with Release $(OLB_SERIES) of the Code"
 
 # doc/ug/index.html -- picks up a PDF rendered beforehand
 website: prepare
-	$(QUARTO) render
+	OLB_DOC_PREPARED=1 $(QUARTO) render
 
 clean:
 	rm -rf ug ug_pdf .quarto

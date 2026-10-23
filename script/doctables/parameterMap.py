@@ -226,7 +226,7 @@ parameterMap = {
     "PHYS_STEP_ORIGIN":        Parameter("", r"\mathrm{m}", "origin of the step"),
     "RADIUS_CYLINDER":         Parameter(r"D/2", r"\mathrm{m}", "radius of the cylinder"),
     "DIAMETER":                Parameter(r"D", r"\mathrm{m}", "diameter of the pipe"),
-    "RADIUS":                  Parameter(r"D/2", r"\mathrm{m}", "radius of the pipe"),
+    "RADIUS":                  Parameter(r"R", "", "radius, e.g. of the droplet"),
     "AXIS":                    Parameter("", "", "axis of the pipe"),
     "CENTER_CYLINDER":         Parameter("", r"\mathrm{m}", "centre of the cylinder"),
     "CENTER_CYLINDER_X":       Parameter("", r"\mathrm{m}", "$x$-coordinate of the centre of the cylinder"),
@@ -573,6 +573,7 @@ exampleParameterMap = {
         "DOMAIN_EXTENT":       Parameter(r"L \times H \times W", r"\mathrm{m}", "size of the channel"),
     },
     "laminar/nonNewtonianPoiseuille3d": {
+        "RADIUS":              Parameter(r"D/2", r"\mathrm{m}", "radius of the pipe"),
         "DYNAMIC_VISCOSITY":   Parameter(r"\mu_0", r"\mathrm{Pa\,s}", "viscosity of the Newtonian model"),
         "PRESSURE_DROP":       Parameter(r"G", r"\mathrm{Pa/m}", "pressure gradient"),
         "DOMAIN_EXTENT":       Parameter(r"L \times D \times D", r"\mathrm{m}", "size of the pipe"),

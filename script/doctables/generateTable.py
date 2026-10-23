@@ -23,7 +23,7 @@ reLambda   = r'myCaseParametersD?\s*\.\s*(?:template\s+)?set\s*<\s*(?:\w+::)*\w+
 reSetCall  = r'myCaseParametersD?\s*\.\s*(?:template\s+)?set\s*<\s*(?:\w+::)*(\w+)\s*>\s*\('
 reXmlFile  = r'"([^"]+\.xml)"'
 reXmlName  = r'XMLreader\s+(\w+)'
-reStruct   = r'struct\s+(\w+)\s*:\s*(?:public\s+)?(?:descriptors::|fields::)?(?:TYPED_FIELD_BASE\s*<\s*([\w:]+)|TYPED_SCALAR\s*<\s*([\w:]+)|FIELD_BASE|SCALAR)'
+reStruct   = r'struct\s+(\w+)\s*:\s*(?:public\s+)?(?:descriptors::|fields::)?(?:TYPED_FIELD_BASE\s*<\s*([\w:]+)|TYPED_SCALAR\s*<\s*([\w:]+)|FIELD_BASE\s*<([^<>]*)>|SCALAR)'
 
 # physical constants as defined in src/utilities/physHelpers.h
 physConstants = {
@@ -38,6 +38,19 @@ physConstants = {
 def main():
     filePath = Path(sys.argv[1]).resolve()
     outPath = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else None
+    table = generateTable(filePath)
+    if table is None:
+        print("No parameters found in:", filePath)
+        exit()
+    print(table)
+    writeToFile(table, filePath, outPath)
+
+'''
+Returns the parameter table of the example program filePath as markdown, or
+None if it sets no parameters. Warnings are printed to stderr. Other scripts,
+such as doc/scripts/parameter_tables.py, import this module and call it.
+'''
+def generateTable(filePath: Path):
     # directory of the example below examples/, for its entries in parameterMap.py
     examplesDir = Path(__file__).resolve().parents[2]/"examples"
     example = filePath.parent.relative_to(examplesDir).as_posix() if examplesDir in filePath.parents else ""
@@ -104,10 +117,9 @@ def main():
     rows = top_rows + subgroup_rows
 
 
-    # exit early if no parameters are found
+    # return early if no parameters are found
     if(not rows):
-        print("No parameters found in:", filePath)
-        exit()
+        return None
 
     # warn about parameters without an entry in parameterMap.py
     for row in rows:
@@ -115,9 +127,7 @@ def main():
             print(f"Warning: {row['Parameter']} has no entry in parameterMap.py", file=sys.stderr)
 
     #pprint(rows)
-    table = renderTable(rows, attributeLattices(content), example)
-    print(table)
-    writeToFile(table, filePath, outPath)
+    return renderTable(rows, attributeLattices(content), example)
 
 '''
 Renders the rows as a markdown table, with the symbols, units and descriptions
@@ -308,16 +318,28 @@ def readXmlParameters(content, cppPath: Path):
 '''
 Reads the value types of the parameters from their declarations in
 src/case/parameters.h and in the files of the example, which take
-precedence. Returns "int", "double", or the declared type name.
+precedence. Returns "int", "double", "vector:<size>", or the declared type
+name. The size of FIELD_BASE<C,U,Q> is C + U*d + Q*q; it is only known for
+Q = 0 and, for U > 0, if the example has lattices of a single dimension d.
 '''
 def readParameterTypes(exampleDir: Path):
     files = [libraryParameters] + sorted(exampleDir.glob("*.h")) + sorted(exampleDir.glob("*.cpp"))
+    dimensions = set()
+    for f in files[1:]:
+        dimensions |= {int(d) for d in re.findall(r'\bD(\d)Q\d+\b', f.read_text(encoding="utf-8", errors="ignore"))}
     types = {}
     for f in files:
         if not f.exists():
             continue
-        for name, typed, scalar in re.findall(reStruct, f.read_text(encoding="utf-8", errors="ignore")):
+        for name, typed, scalar, sizes in re.findall(reStruct, f.read_text(encoding="utf-8", errors="ignore")):
             t = typed or scalar or "double"
+            sizes = [x.strip() for x in sizes.split(",")] if sizes else []
+            if all(x.isdigit() for x in sizes) and sizes[2:3] in ([], ["0"]):
+                c, u = int(sizes[0]) if sizes else 1, int(sizes[1]) if len(sizes) > 1 else 0
+                if u and len(dimensions) == 1:
+                    t = f"vector:{c + u * next(iter(dimensions))}"
+                elif not u and c > 1:
+                    t = f"vector:{c}"
             types[name] = "int" if re.search(r'int|size_t|unsigned|long', t) else t
     return types
 
@@ -503,6 +525,11 @@ def evaluateLambda(body, get, invCs2=None):
     return env["_result"]
 
 def convertValue(value, type):
+    if type.startswith("vector:"):
+        # a scalar set into a vector is assigned to all its components, as in C++
+        if not isinstance(value, list):
+            value = [value] * int(type.split(":")[1])
+        type = "double"
     if isinstance(value, list):
         return Vec(convertValue(v, type) for v in value)
     if type == "int":

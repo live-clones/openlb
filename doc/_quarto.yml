@@ -6,11 +6,12 @@ profile:
 project:
   type: website
   pre-render:
-    - ./link_examples.sh
-    - ./example_table.py
-    - ./ug_pdf_download.sh
+    - ./scripts/link_examples.sh
+    - ./scripts/example_table.py
+    - ./scripts/parameter_tables.py
+    - ./scripts/ug_pdf_download.sh
   # Copies the user guide PDF into the rendered site once it exists.
-  post-render: ./ug_pdf_download.sh
+  post-render: ./scripts/ug_pdf_download.sh
   output-dir: ug
   render:
     - "*.qmd"
