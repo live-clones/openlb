@@ -31,7 +31,8 @@ $$
 $$
 
 where $states$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^2$ and pressure $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
-, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^2$ is external force.
+, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^2$ is external force,
+$\nu$ is viscosity.
 The Class-Shape Transformation (CST) coefficients, camber, and angle of attack (AOA) collectively determine the geometric configuration of the airfoil.
 The CST coefficients are prescribed, the angle of attack $\alpha_\text{AOA}$ and maximum camber $m$ will be used as control variables, i.e., $\alpha = \alpha(\boldsymbol{x},\alpha_\text{AOA},m)$.
 In another scenario, the camber is also fixed, leaving the AOA as the sole optimization variable.
@@ -42,7 +43,7 @@ The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
 
 ---
 
-In this section, the examines laminar flow past a NACA0012 airfoil, which placed in a
+The examines laminar flow past a NACA0012 airfoil, which placed in a
 large domain is simulated for the 2D cases in the unsteady laminar
 regime, as illustrated in @fig-airfoil-opti, is investigated.
 
@@ -69,7 +70,7 @@ It consists of the following key components.
 
 | Components | Setting | Description |
 |---|---|---|
-| physical constraint | NSE | The Navier–Stokes equations discretized by LBM |
+| physical constraint | NSE | the Navier–Stokes equations discretized by LBM |
 | control variables 1 | $\{ \alpha_\text{AOA}\}$ | $\alpha_1 \in \mathbb{R}$ consists of angle of attack $\alpha_\text{AOA}$ |
 | control variables 2 | $\{ \alpha_\text{AOA}, m \}$ | $\alpha_2 \in \mathbb{R}^2$ consists of angle of attack $\alpha_\text{AOA}$ and maximum camber $m$ |
 | objective 1 | time averaged lift-to-drag ratio $C_L / C_D$ | @eq-J1 |

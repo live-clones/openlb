@@ -31,7 +31,7 @@ $$
 $$
 
 where $states$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^2$ and pressure $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
-, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^2$ is external force. The control variable $\alpha \colon \Omega_6 \rightarrow (-\infty, \infty)$ 
+, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^2$ is external force, $\nu$ is viscosity. The control variable $\alpha \colon \Omega_6 \rightarrow (-\infty, \infty)$ 
 is applied, and here the porosity $d$ and the permeability $K$ is calculated used a grid-independence projection:
 
 $$
@@ -48,7 +48,7 @@ where $\tau \in \mathbb{R}_{>0}$ is relaxation time and $\nu \in \mathbb{R}_{>0}
 
 ---
 
-In this section, the flow in pipe is simulated for the 2D cases in the steady laminar
+The flow in pipe is simulated for the 2D cases in the steady laminar
 regime, as illustrated in @fig-pipe-opti, is investigated.
 
 ![The domain with material number](/examples/optimization/pipeTopology2d/doc/fig/domain.jpg){#fig-pipe-opti width="60%"}
@@ -72,11 +72,11 @@ It consists of the following key components.
 
 | Components | Setting | Description |
 |---|---|---|
-| physical constraint | HNSE | The homogenized Navier–Stokes equations discretized by HLBM |
+| physical constraint | HNSE | the homogenized Navier–Stokes equations discretized by HLBM |
 | control variables | $\ctr$ | $\ctr \in (-\infty, \infty)^n$, $n \in 	\mathbb{N}^+$ is the total number of lattices |
 | objective 1 | pressure drop $\Delta p$ | @eq-J1 |
 | objective 2 | dissipation $\varepsilon$ (include viscos dissipation $\varepsilon_\text{viscos}$ and porous dissipation $\varepsilon_\text{porous}$) | @eq-J2 |
-| gradient computation | AHLBM | The adjoint homogenized LBM, which is commonly used to compute objective gradients with respect to a large number of control variables |
+| gradient computation | AHLBM | the adjoint homogenized LBM, which is commonly used to compute objective gradients with respect to a large number of control variables |
 | optimizer | optimizerLBFGS | L-BFGS is a quasi-Newton optimization method that is well suited for high-dimensional, smooth, unconstrained optimization problems |
 
 where $R(\alpha_i) = \frac{\alpha_\text{reg}}{V_\text{ref}} \| \alpha_i \|$ is regularization, in which $\alpha_\text{reg}$ is regularization factor and $V_\text{ref}$ is reference volume.

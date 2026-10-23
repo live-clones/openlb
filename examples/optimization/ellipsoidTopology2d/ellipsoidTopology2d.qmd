@@ -1,6 +1,6 @@
 ### ellipsoidTopology2d
 
-Ellipsoid obstacle topology optimization with a volume constraint, using gradients computed by
+This case is about an ellipsoid obstacle topology optimization problem with a volume constraint, using gradients computed by
 the adjoint HLBM and the OC optimizer based on the optimality criteria method. The primal flow is computed using HLBM, and porosity
 is used as the control variable.
 For given in- and outlets at the left and at the right side of a free space and periodic boundary
@@ -29,14 +29,14 @@ $$
 $$
 
 where $states$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^2$ and pressure $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
-, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^2$ is external force. The porosity $d \colon \Omega_6 \rightarrow (0,1]$ 
+, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^2$ is external force, $\nu$ is viscosity. The porosity $d \colon \Omega_6 \rightarrow (0,1]$ 
 is applied for control variables. The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
 
 ##### Geometry and boundary conditions
 
 ---
 
-In this section, the free flow around an obstacle is simulated for the 2D cases in the steady laminar
+The free flow around an obstacle is simulated for the 2D cases in the steady laminar
 regime, as illustrated in @fig-domain-opti, is investigated.
 
 ![The domain with material number](/examples/optimization/ellipsoidTopology2d/doc/fig/domain.jpg){#fig-domain-opti width="60%"}
@@ -67,11 +67,11 @@ It consists of the following key components.
 
 | Components | Setting | Description |
 |---|---|---|
-| physical constraint | HNSE | The homogenized Navier–Stokes equations discretized by HLBM |
+| physical constraint | HNSE | the homogenized Navier–Stokes equations discretized by HLBM |
 | control variables | porosity $\boldsymbol{d}$ | $\boldsymbol{d} \in (0,1]^n$, $n \in 	\mathbb{N}^+$ is the total number of lattices |
 | objective 1 | pressure drop $\Delta p$ | @eq-J1 |
 | objective 2 | dissipation $\varepsilon$ (include viscos dissipation $\varepsilon^\text{viscos}$ and porous dissipation $\varepsilon^\text{porous}$) | @eq-J2 |
-| gradient computation | AHLBM | The adjoint homogenized LBM, which is commonly used to compute objective gradients with respect to a large number of control variables |
+| gradient computation | AHLBM | the adjoint homogenized LBM, which is commonly used to compute objective gradients with respect to a large number of control variables |
 | optimizer | optimizerOC | optimizer based on the optimality criteria (OC) method, which supports only a single linear constraint |
 | control constraint | volume constraint | @eq-G |
 
