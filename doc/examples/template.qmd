@@ -2,8 +2,8 @@
 # Template and guide for the documentation page of an example.
 #
 # Copy this file to examples/<category>/<name>/<name>.qmd in the source tree,
-# next to the code of the example, and replace its contents. Figures and the
-# parameter table go into examples/<category>/<name>/doc/. Nothing has to be
+# next to the code of the example, and replace its contents. Figures go into
+# examples/<category>/<name>/doc/fig/. Nothing has to be
 # registered anywhere: link_examples.sh finds the page and its doc/ directory,
 # adds them to the user guide, the PDF and the sidebar, and example_table.py
 # adds a row for the example to the overview table on the Examples page.
@@ -31,6 +31,14 @@ features:
 # point for beginners; they are highlighted in green in the table. Mostly left
 # out.
 recommended-for-beginners: [primitives]
+# The state of the documentation, shown in the first column of the table:
+#   updated  written along this template (green)
+#   old      the documentation from before, still to be rewritten (dark yellow)
+#   todo     not documented yet, only a TODO note (black)
+# Set it to updated once the page has the sections below. Without the key the
+# state is listed as not classified yet; example_table.py warns about missing
+# and unknown values.
+documentation-state: updated
 ---
 
 ### myExample {#sec-example-laminar-myExample}
@@ -273,6 +281,38 @@ carry the same label, so references work in either format:
 :::
 ```
 
+Larger GIFs and videos are not committed to the repository. Upload them to
+the [OpenLB YouTube channel](https://www.youtube.com/@openlb) instead and embed
+them with the `video` shortcode. Inside a labelled div with a caption, the
+video becomes a figure that can be referred to like any other. The PDF cannot
+play it, so it gets a still image and the link to the video:
+
+```markdown
+::: {.content-visible when-format="html"}
+::: {#fig-myExample-video}
+{{{< video https://www.youtube.com/watch?v=0YE1e_CJXfw >}}}
+
+Wake of a blade-resolved wall-modelled LES of a model wind turbine rotor.
+:::
+:::
+
+::: {.content-visible when-format="pdf"}
+![Wake of a blade-resolved wall-modelled LES of a model wind turbine rotor, see the [video](https://www.youtube.com/watch?v=0YE1e_CJXfw).](/examples/<category>/<name>/doc/fig/rotorWake.png){width="100%" #fig-myExample-video}
+:::
+```
+
+::: {.content-visible when-format="html"}
+::: {#fig-myExample-video}
+{{< video https://www.youtube.com/watch?v=0YE1e_CJXfw >}}
+
+Wake of a blade-resolved wall-modelled LES of a model wind turbine rotor.
+:::
+:::
+
+@fig-myExample-video, written `@fig-myExample-video`, refers to the video.
+The embedded video only plays when the page is served over HTTP, see
+*Checking the page* below.
+
 Links to another example need the same treatment, since a link to a page means
 nothing in the PDF, where the label of the example takes its place:
 
@@ -307,8 +347,12 @@ The results are written to `tmp/` in the directory the example is run from.
 #### Checking the page
 
 This section belongs to the template only. Run `make website` in `doc/` and
-open `doc/ug/index.html`: the example appears in the sidebar under its
-category and in the table on the Examples page. The build reports examples
+serve the result with `python3 -m http.server --directory ug`, then open
+<http://localhost:8000>: the example appears in the sidebar under its
+category and in the table on the Examples page. Opening `doc/ug/index.html`
+directly from disk works for most of the page, but embedded YouTube videos
+then fail with error 153, because the browser sends no referrer to YouTube
+from a `file://` page. The build reports examples
 without a `features` list and unknown feature keys. Build the PDF with
 `make pdf` as well when you add figures, equations or labels, because
 duplicate labels and LaTeX-only problems only show up there.
