@@ -57,9 +57,11 @@ regime, as illustrated in @fig-pipe-opti, is investigated.
 |---|---|---|---|
 | `PHYS_CHAR_LENGTH` | `double` | `0.5` | half the physical length of $\Omega_6$ |
 
-Besides that, $\Omega_7$ represents the pressure-in domain and $\Omega_8$ respresents the pressure-out domain.
-At the inflow, a Poiseuille velocity boundary condition and at the outlet a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied.
+The flow domain is $\Omega_1$, the wall $\Gamma_2$ is around it.
+Besides that, $\Omega_7$ represents the pressure-in domain and $\Omega_8$ respresents the pressure-out domain. $\Omega_6$ represents design domain and dissipation domain.
+At the inflow $\Gamma_3$, a Poiseuille velocity boundary condition and at the outlet $\Gamma_4$ a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied.
 On the lateral walls, periodic boundary conditions are applied.
+All the aforementioned subdomains and boundaries together constitute the computational domain $\Omega$.
 
 #### Optimization problem setup
 

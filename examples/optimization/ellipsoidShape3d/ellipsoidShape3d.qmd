@@ -38,22 +38,23 @@ The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
 ---
 
 In this section, the free flow around an obstacle is simulated for the 3D cases in the steady laminar
-regime, as illustrated in @fig-ellipsoidShape-opti, is investigated.
+regime, as illustrated in @fig-domain-opti, is investigated.
 
-![The domain and boundary conditions](/examples/optimization/ellipsoidShape3d/doc/fig/ellipsoidShape.jpg){#fig-ellipsoidShape-opti width="60%"}
+![The domain and boundary conditions](/examples/optimization/ellipsoidShape3d/doc/fig/domain.jpg){#fig-domain-opti width="60%"}
 
 | Parameter | Type | Default | Meaning |
 |---|---|---|---|
 | `DOMAIN_EXTENT` | `double` | `{1.2, 0.4, 0.4}` | physical length of $\Omega$ in x,y and z direction |
-| objective domain extent | `double` | `{1.0, 0.4, 0.4}` | physical length of $\Omega_\text{obj}$ in x,y and z direction |
+| objective domain extent | `double` | `{1.0, 0.4, 0.4}` | physical length of $\Omega_5$ in x,y and z direction |
 | `ELLIPSOID_VOLUME` | `double` | `0.001` | physical volume of the ellipsoid |
 | `ELLIPSOID_POS` | `double` | `{0.5, 0.2, 0.2}` | position of the ellipsoid center |
 | `CONTROLS` | `double` | `{0.08, 0.08}` | initial radius of the ellipsoid along the y-axis and z-axis |
 | `SMOOTH_LAYER_THICKNESS` | `double` | `5.0` | A smooth transition layer is required outside the ellipsoid to prevent abrupt changes in the porosity field at the ellipsoid boundary. This parameter defines the thickness of the transition layer by multiplier $\Delta x$ to the ellipsoid's radii along the x-, y-, and z-directions, respectively |
 
 The radius of the ellipsoid along the x-axis can be calculated from its volume and the control variables.
-At the inflow, a Dirichlet velocity boundary condition and at the outlet a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied. 
+The flow domain is $\Omega_1$. At the inflow $\Gamma_3$, a Dirichlet velocity boundary condition and at the outlet $\Gamma_4$ a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied. 
 In y and z directions, periodic boundary conditions are applied.
+All the aforementioned subdomains and boundaries together constitute the computational domain $\Omega$.
 
 #### Optimization problem setup
 
@@ -73,5 +74,5 @@ It consists of the following key components.
 where $\J$ is:
 
 $$
-\J = \sum_{\boldsymbol{x}_i \in \Omega_\text{obj}} (\varepsilon_\text{viscos}(\boldsymbol{x}_i)+\varepsilon_\text{porous}(\boldsymbol{x}_i)) \Delta x^2
+\J = \sum_{\boldsymbol{x}_i \in \Omega_5} (\varepsilon_\text{viscos}(\boldsymbol{x}_i)+\varepsilon_\text{porous}(\boldsymbol{x}_i)) \Delta x^2
 $$ {#eq-J}

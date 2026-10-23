@@ -37,9 +37,9 @@ is applied for control variables. The physical constraint should fulfill the equ
 ---
 
 In this section, the free flow around an obstacle is simulated for the 2D cases in the steady laminar
-regime, as illustrated in @fig-ellipsoid-opti, is investigated.
+regime, as illustrated in @fig-domain-opti, is investigated.
 
-![The domain with material number](/examples/optimization/ellipsoidTopology2d/doc/fig/ellipsoidOpti.jpg){#fig-ellipsoid-opti width="60%"}
+![The domain with material number](/examples/optimization/ellipsoidTopology2d/doc/fig/domain.jpg){#fig-domain-opti width="60%"}
 
 | Parameter | Type | Default | Meaning |
 |---|---|---|---|
@@ -52,9 +52,11 @@ regime, as illustrated in @fig-ellipsoid-opti, is investigated.
 | `OBJECTIVE_DOMAIN_X` | `double` | `0.8` | physical length of the dissipation objective domain $\Omega_5$ |
 | `OBJECTIVE_DOMAIN_Y` | `double` | `0.4` | physical width of $\Omega_5$ |
 
+The flow domain is $\Omega_1$.
 Besides that, $\Omega_7$ represents the pressure-in domain and $\Omega_8$ respresents the pressure-out domain.
-At the inflow, a Dirichlet velocity boundary condition and at the outlet a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied. On 
+At the inflow $\Gamma_3$, a Dirichlet velocity boundary condition and at the outlet $\Gamma_4$ a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied. On 
 the lateral walls, periodic boundary conditions are applied.
+All the aforementioned subdomains and boundaries together constitute the computational domain $\Omega$.
 
 #### Optimization problem setup
 

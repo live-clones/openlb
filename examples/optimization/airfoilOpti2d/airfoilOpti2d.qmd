@@ -56,8 +56,9 @@ regime, as illustrated in @fig-airfoil-opti, is investigated.
 | `CST_COEFFICIENTS_TOP` | `double` | consists of eight coefficients |  |
 | `CST_COEFFICIENTS_BOTTOM` | `double` | - `CST_COEFFICIENTS_BOTTOM` |  |
 
-At the inflow, a smooth Dirichlet velocity boundary condition and at the outlet a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied.
-On the lateral walls, full slip boundary conditions are applied. Within the airfoil domain $\Omega_5$, the Bouzidi boundary condition is applied.
+The flow domain is $\Omega_1$. At the inflow $\Gamma_3$, a Dirichlet velocity boundary condition with smooth start up and at the outlet $\Gamma_4$ a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied.
+On the lateral walls $\Gamma_2$, full slip boundary conditions are applied. Within the airfoil domain $\Omega_5$, the Bouzidi boundary condition is applied.
+All the aforementioned subdomains and boundaries together constitute the computational domain $\Omega$.
 
 #### Optimization problem setup
 
