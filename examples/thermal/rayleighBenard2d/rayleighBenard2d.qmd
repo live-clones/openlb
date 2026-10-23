@@ -1,5 +1,6 @@
 ---
 features: [turbulent, thermal, transient, benchmark, showcase, primitives]
+documentation-state: updated
 ---
 
 ### rayleighBenard2d {#sec-example-thermal-rayleighBenard2d}
@@ -53,7 +54,7 @@ which is well above the critical value of about $1708$, so the convection is vig
 To simulate the convection at $Ra = 10^4$, the domain has to be scaled with $L$, `DOMAIN_EXTENT` $= (0.2, 0.1)\,\mathrm{m}$.
 
 The momentum equation is solved with the BGK operator with a forcing term, `ForcedBGKdynamics`, on the D2Q9 velocity set, and the temperature with `AdvectionDiffusionBGKdynamics` on the D2Q5 velocity set ([Lattice Structures](/content/01_introduction.qmd#sec-lattice-structures)), both in double precision.
-For the fluid, the plates (MN 2, MN 3) are treated with `BounceBack`; for the temperature, they are Dirichlet boundaries, `AdvectionDiffusionDirichlet`, with the temperatures of @tbl-rayleighBenard2d-params ([Define Boundary Method](/content/06_initial_boundary.qmd#sec-defineBoundaryMethod)).
+For the fluid, the plates (MN 2, MN 3) are treated with `BounceBack`; for the temperature, they are Dirichlet boundaries, `AdvectionDiffusionDirichlet`, with the temperatures $T_\text{hot}$ and $T_\text{cold}$ ([Define Boundary Method](/content/06_initial_boundary.qmd#sec-defineBoundaryMethod)).
 The coupling operator `NavierStokesAdvectionDiffusionCoupling`, registered as `Boussinesq` in `prepareLattice()`, adds the buoyancy force to the fluid and passes the velocity to the temperature lattice ([Coupling Between Momentum and Energy Equations](/content/05_simulation_models.qmd)). `simulate()` applies it after the collision and streaming of both lattices in every time step.
 
 The corresponding lattices are defined inside the case definition in `rayleighBenard2d.cpp` as in @lst-rayleighBenard2d-case.
@@ -89,28 +90,6 @@ coupling.setParameter<NavierStokesAdvectionDiffusionCoupling::FORCE_PREFACTOR>(
 ```
 Coupling of the fluid and the temperature lattice in `prepareLattice()`.
 :::
-
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `DOMAIN_EXTENT` | $L_x \times H$ | $2\,\mathrm{m} \times 1\,\mathrm{m}$ | size of the domain |
-| `RESOLUTION` | $N$ | $10$ | cells per characteristic length $L$ |
-| `PHYS_CHAR_LENGTH` | $L$ | $0.1\,\mathrm{m}$ | characteristic length of $Ra$ |
-| `RAYLEIGH` | $Ra$ | $10^4$ | Rayleigh number with respect to $L$ |
-| `PRANDTL` | $Pr$ | $0.71$ | Prandtl number |
-| `PHYS_CHAR_VISCOSITY` | $\nu$ | $10^{-5}\,\mathrm{m^2/s}$ | kinematic viscosity |
-| `PHYS_CHAR_DENSITY` | $\rho$ | $1\,\mathrm{kg/m^3}$ | density |
-| `PHYS_THERMAL_CONDUCTIVITY` | $k$ | $0.03\,\mathrm{W/(m\,K)}$ | thermal conductivity |
-| `PHYS_HEAT_CAPACITY` | $c_p$ | $Pr\, k / (\nu \rho) = 2130\,\mathrm{J/(kg\,K)}$ | specific heat capacity, sets $\kappa = k / (\rho c_p) = 1.41 \cdot 10^{-5}\,\mathrm{m^2/s}$ |
-| `PHYS_THERMAL_EXPANSION` | $\beta$ | $1.44 \cdot 10^{-4}\,\mathrm{1/K}$ | thermal expansion coefficient, from $Ra$ |
-| `PHYS_CHAR_HIGH_TEMPERATURE` | $T_\text{hot}$ | $274.15\,\mathrm{K}$ | temperature of the bottom plate |
-| `PHYS_CHAR_LOW_TEMPERATURE` | $T_\text{cold}$ | $273.15\,\mathrm{K}$ | temperature of the top plate and initial temperature |
-| `T_PERTURB` | | $273.95\,\mathrm{K}$ | initial temperature of the perturbation cell |
-| `LATTICE_CHAR_VELOCITY` | | $0.1$ | lattice velocity of $U$, sets $\Delta t$ |
-| `MAX_PHYS_T` | $T$ | $1000\,\mathrm{s}$ | simulated time |
-| `PHYS_VTK_ITER_T` | | $10\,\mathrm{s}$ | interval of the VTK output |
-| `reporter` `PHYS_ITER_T` | | $10\,\mathrm{s}$ | interval of the console statistics and the timer |
-
-: Parameters of `rayleighBenard2d`, as set in `main()`. {#tbl-rayleighBenard2d-params}
 
 #### Validation
 

@@ -1,5 +1,6 @@
 ---
 features: [multiComponent, multiPhase, transient, showcase, primitives]
+documentation-state: old
 ---
 
 ### bubbleChannel2d

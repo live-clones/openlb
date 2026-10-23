@@ -1,3 +1,7 @@
+---
+documentation-state: old
+---
+
 #### periodicPlate (quasistationary)
 
 Quasistationary deformation of a periodic square plate under a static body

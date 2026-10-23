@@ -1,5 +1,6 @@
 ---
 features: [multiComponent, multiPhase, transient, primitives]
+documentation-state: updated
 ---
 
 ### risingBubble2d {#sec-example-multiComponent-risingBubble2d}
@@ -69,31 +70,6 @@ using Coupling = CorrectedLiangPostProcessor<MixtureRules>;
 ```
 Case definition, dynamics and coupling of the `risingBubble2d` example.
 :::
-
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `PHYS_CHAR_LENGTH` | $D$ | $40\,\mathrm{\mu m}$ | bubble diameter |
-| `RESOLUTION` | $N$ | $40$ | cells per bubble diameter |
-| `DOMAIN_EXTENT` | | $4D \times 8D$ | width and height of the domain |
-| `C_RHO` | | $100\,\mathrm{kg/m^3}$ | conversion factor of the density |
-| `RHO_LIQUID` | $\rho_l$ | $1000\,\mathrm{kg/m^3}$ | density of the liquid |
-| `RHO_VAPOR` | $\rho_g$ | $1\,\mathrm{kg/m^3}$ | density of the gas |
-| `NU_LIQUID` | $\nu_l$ | $10^{-6}\,\mathrm{m^2/s}$ | kinematic viscosity of the liquid |
-| `REYNOLDS` | $Re$ | $35$ | Reynolds number $\sqrt{g D} D / \nu_l$ |
-| `BOND` | $Bo$ | $10$ | Bond number $\rho_l g D^2 / \sigma$ |
-| `RISING_VELOCITY` | $u_r$ | $0.02$ | velocity scale $\sqrt{g D}$ in lattice units |
-| `G_CONST` | $g$ | $u_r^2 / N = 10^{-5}$ | gravitational acceleration in lattice units |
-| `LATTICE_RELAXATION_TIME` | $\tau_l$ | $3 u_r N / Re + 0.5$ | relaxation time of the liquid |
-| `TAU_VAPOR` | $\tau_g$ | $10 (\tau_l - 0.5) + 0.5$ | relaxation time of the gas |
-| `SURFACE_TENSION` | $\sigma$ | $\rho_l g N^2 / Bo = 0.016$ | surface tension in lattice units |
-| `PF_LATTICE_RELAXATION_TIME` | | $0.8$ | relaxation time of the phase field, sets the mobility |
-| `INTERFACE_WIDTH` | $W$ | $5$ | interface width in cells |
-| `THETA` | $\theta$ | $90^\circ$ | contact angle at the walls |
-| `MAX_PHYS_T` | $T$ | $1.2\,\mathrm{ms}$ | simulated time |
-| `PHYS_VTK_ITER_T` | | $T / 30$ | interval of the VTK output |
-| `PHYS_STAT_ITER_T` | | $T / 30$ | interval of the console statistics |
-
-: Parameters of `risingBubble2d`, as set in `main()`. {#tbl-risingBubble2d-params}
 
 #### Results
 

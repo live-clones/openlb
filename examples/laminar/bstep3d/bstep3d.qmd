@@ -1,5 +1,6 @@
 ---
 features: [transient, benchmark, primitives, checkpointing]
+documentation-state: updated
 ---
 
 ### bstep3d {#sec-example-laminar-bstep3d}
@@ -58,30 +59,6 @@ Case definition for the `bstep3d` example.
 :::
 
 The unit converter is built from $\Delta x$ and $\Delta t$.
-The parameters are given in @tbl-bstep3d-params.
-
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `RESOLUTION` | $N$ | $20$ | cells per characteristic length |
-| `TIME_RESOLUTION` | | $25$ | time steps per $\Delta x / U$ |
-| `PHYS_CHAR_LENGTH` | | $1\,\mathrm{m}$ | characteristic length |
-| `PHYS_DELTA_X` | $\Delta x$ | $1\,\mathrm{m} / N = 0.05\,\mathrm{m}$ | lattice spacing |
-| `PHYS_DELTA_T` | $\Delta t$ | $\Delta x / 25 = 0.002\,\mathrm{s}$ | time step size |
-| `MAX_PHYS_T` | $T$ | $40\,\mathrm{s}$ | simulated time, $20\,000$ time steps |
-| `PHYS_CHAR_VELOCITY` | $U$ | $1\,\mathrm{m/s}$ | mean velocity of the fully developed inflow |
-| `PHYS_CHAR_VISCOSITY` | $\nu$ | $0.01\,\mathrm{m^2/s}$ | kinematic viscosity |
-| `PHYS_CHAR_DENSITY` | $\rho$ | $1\,\mathrm{kg/m^3}$ | density |
-| `LATTICE_RELAXATION_TIME` | | $0.518$ | set, but not used by the unit converter |
-| `PHYS_START_T` | | $0.2\,T = 8\,\mathrm{s}$ | duration of the ramp-up of the inflow |
-| `PHYS_BOUNDARY_VALUE_UPDATE_T` | | $0.01\,\mathrm{s}$ | interval at which the inflow is updated during the ramp-up |
-| `DOMAIN_EXTENT` | $L \times H \times W$ | $18 \times 1.5 \times 1.5\,\mathrm{m}$ | size of the channel |
-| `ORIGIN` | | $(0, 0, 0)$ | origin of the channel |
-| `PHYS_STEP_EXTENT` | | $5 \times 0.75 \times 1.5\,\mathrm{m}$ | size of the step |
-| `PHYS_STEP_ORIGIN` | | $(0, 0, 0)$ | origin of the step |
-| `PHYS_STAT_ITER_T` | | $0.2\,\mathrm{s}$ | interval of the console statistics |
-| `PHYS_VTK_ITER_T` | | $0.2\,\mathrm{s}$ | interval of the VTK output and the heat maps |
-
-: Parameters of `bstep3d`, as set in `main()`. {#tbl-bstep3d-params}
 
 #### Results
 

@@ -1,3 +1,7 @@
+---
+documentation-state: old
+---
+
 ### linearElasticity
 
 Solving the equations of linear elasticity with lattice Boltzmann methods. Two

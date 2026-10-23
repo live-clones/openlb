@@ -1,6 +1,7 @@
 ---
 features: [turbulent, transient, benchmark, showcase, primitives]
 recommended-for-beginners: [primitives]
+documentation-state: old
 ---
 
 ### airfoil2d

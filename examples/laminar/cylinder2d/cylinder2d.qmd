@@ -1,6 +1,7 @@
 ---
 features: [transient, benchmark, primitives]
 recommended-for-beginners: [primitives]
+documentation-state: updated
 ---
 
 ### cylinder2d {#sec-example-laminar-cylinder2d}
@@ -67,28 +68,8 @@ using MyCase = Case<
 Case definition for the `cylinder2d` example.
 :::
 
-The parameters for the simulation are set in `main()` and given in @tbl-cylinder2d-params.
+The parameters for the simulation are set in `main()`.
 The unit converter is built from them and derives the time step size from the resolution and the lattice relaxation time.
-
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `RESOLUTION` | $N$ | $10$ | cells per cylinder diameter $D$ |
-| `REYNOLDS` | $Re$ | $20$ | Reynolds number $U D / \nu$ |
-| `MAX_PHYS_T` | $T$ | $16\,\mathrm{s}$ | simulated time, $8\,000$ time steps |
-| `DOMAIN_EXTENT` | $L \times H$ | $2.2\,\mathrm{m} \times 0.41\,\mathrm{m}$ | length and height of the channel |
-| `PHYS_CHAR_VELOCITY` | $U$ | $0.2\,\mathrm{m/s}$ | mean velocity of the fully developed inflow |
-| `LATTICE_RELAXATION_TIME` | $\tau$ | $0.56$ | lattice relaxation time |
-| `PHYS_CHAR_DENSITY` | $\rho$ | $1\,\mathrm{kg/m^3}$ | density |
-| `RADIUS_CYLINDER` | $D/2$ | $0.05\,\mathrm{m}$ | radius of the cylinder |
-| `CENTER_CYLINDER` | | $(0.2\,\mathrm{m}, 0.2\,\mathrm{m})$ | centre of the cylinder |
-| `PHYS_CHAR_LENGTH` | $D$ | $0.1\,\mathrm{m}$ | characteristic length, derived as $2 \cdot$ `RADIUS_CYLINDER` |
-| `PHYS_CHAR_VISCOSITY` | $\nu$ | $10^{-3}\,\mathrm{m^2/s}$ | kinematic viscosity, derived as $D U / Re$ |
-| `PHYS_VTK_ITER_T` | | $0.3\,\mathrm{s}$ | interval of the VTK output and the heat maps |
-| `PHYS_STAT_ITER_T` | | $0.1\,\mathrm{s}$ | interval of the console statistics and of drag, lift and pressure drop |
-| `RAMP_UP_UPDATE` | | $0.01\,\mathrm{s}$ | interval at which the inflow is updated during the ramp-up |
-| `RAMP_UP_END_FRACTION` | | $0.4$ | fraction of $T$ after which the inflow is fully developed |
-
-: Parameters of `cylinder2d`, as set in `main()`. Each of them can be overridden on the command line, e.g. `./cylinder2d --RESOLUTION 20`. {#tbl-cylinder2d-params}
 
 #### Validation
 

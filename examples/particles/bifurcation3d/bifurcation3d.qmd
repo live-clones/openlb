@@ -1,5 +1,6 @@
 ---
 features: [particles, transient, showcase, stl, primitives]
+documentation-state: updated
 ---
 
 ### bifurcation3d {#sec-example-particles-bifurcation3d}
@@ -51,25 +52,6 @@ The parent pipe of radius $R_\text{in} = 10.0\,\mathrm{mm}$ runs downwards along
 In all variants, the domain is discretized with a uniform grid with the lattice spacing $\Delta x = D / N$, where $N = 19$ cells resolve the inlet diameter, so $\Delta x = 1.05\,\mathrm{mm}$ and the mesh has about $62\,000$ cells.
 The fluid is solved with the BGK operator (`BGKdynamics`) on the D3Q19 velocity set, with `InterpolatedPressure` at the inlet (MN 3) and `InterpolatedVelocity` at the outlets (MN 4, MN 5) ([Define Boundary Method](/content/06_initial_boundary.qmd#sec-defineBoundaryMethod)).
 
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `REYNOLDS` | $Re$ | $50$ | Reynolds number $U D / \nu$ |
-| `RESOLUTION` | $N$ | $19$ | cells per inlet diameter $D$ |
-| `PART_RADIUS` | $r_p$ | $1.5 \cdot 10^{-4}\,\mathrm{m}$ | particle radius |
-| `PART_RHO` | $\rho_p$ | $998.2\,\mathrm{kg/m^3}$ | particle density |
-| `INLET_CENTER`, `INLET_NORMAL`, `INLET_RADIUS` | | $(0, 0, 0.0786)\,\mathrm{m}$, $(0, 0, -1)$, $0.0100\,\mathrm{m}$ | circle of the inlet |
-| `OUTLET_CENTER0`, `OUTLET_NORMAL0`, `OUTLET_RADIUS0` | | $(-0.0236, 0, -0.0214)\,\mathrm{m}$, $(0.505, -0.042, 0.862)$, $0.00793\,\mathrm{m}$ | circle of outlet 0 |
-| `OUTLET_CENTER1`, `OUTLET_NORMAL1`, `OUTLET_RADIUS1` | | $(0.0234, 0, -0.0212)\,\mathrm{m}$, $(-0.483, -0.010, 0.875)$, $0.00787\,\mathrm{m}$ | circle of outlet 1 |
-| `IT_PERIOD` | | $0.1419\,\mathrm{s}$ (Euler--Euler), $0.2\,\mathrm{s}$ (Euler--Lagrange) | interval of the boundary updates and the output; Euler--Lagrange uses half of it |
-| `MAX_PHYS_T` | $T_f$ | $10\,\mathrm{s}$ | simulated time (Euler--Euler) |
-| `DIFFUSION` | | $10^{-6}\,\mathrm{m^2/s}$ | diffusion coefficient of the particle concentration (Euler--Euler) |
-| `FLUID_MAX_PHYS_T` | $T_f$ | $5\,\mathrm{s}$ ($1\,\mathrm{s}$ for `nonSphericals`) | simulated time of the fluid (Euler--Lagrange) |
-| `PARTICLE_MAX_PHYS_T` | | $20\,\mathrm{s}$ | maximum simulated time of the particles (Euler--Lagrange) |
-| `NO_OF_PARTICLES` | | $1000$ ($100$ for `nonSphericals`) | number of particles (Euler--Lagrange) |
-| `PARTICLE_DYNAMICS_SETUP` | | $1$ | wall capture from the STL surface instead of the material numbers (Euler--Lagrange) |
-| `BOUZIDI` | | `true` | Bouzidi boundary at the wall, otherwise `BounceBack` (Euler--Lagrange) |
-
-: Parameters of `bifurcation3d`, as set in `main()` of the variants. {#tbl-bifurcation3d-params}
 
 #### Euler--Euler
 

@@ -1,3 +1,7 @@
+---
+documentation-state: old
+---
+
 #### combinedPlate (elastodynamics)
 
 Combination of the two boundary treatments on one plate: the bottom edge

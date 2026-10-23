@@ -1,6 +1,7 @@
 ---
 features: [thermal, transient, primitives]
 recommended-for-beginners: [thermal, primitives]
+documentation-state: updated
 ---
 
 ### rayleighBenard2d {#sec-example-forBeginners-rayleighBenard2d}

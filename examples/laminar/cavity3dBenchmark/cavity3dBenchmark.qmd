@@ -1,5 +1,6 @@
 ---
 features: [benchmark, primitives]
+documentation-state: updated
 ---
 
 ### cavity3dBenchmark
@@ -47,19 +48,7 @@ Case definition for the `cavity3dBenchmark` example, without the `FP16` feature.
 
 The unit converter `UnitConverterFromResolutionAndLatticeVelocity` uses the lattice velocity $0.01$, so the time step size is $\Delta t = 0.01\, \Delta x / u_\text{lid}$.
 Lattice statistics are switched off, as they cost time in every step.
-The parameters are given in @tbl-cavity3dBenchmark-params. The physical values are fixed in `prepareLattice()`.
-
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `RESOLUTION` | $N$ | $100$ | cells per side length $L$ |
-| `TIME_STEPS` | | $1\,000$ | number of time steps |
-| `reporter/timer/LATTICE_ITER_T` | | $100$ | interval of the timer output in time steps |
-| `PHYS_CHAR_LENGTH` | $L$ | $1\,\mathrm{m}$ | side length of the cavity |
-| `VTK_ENABLED` | | `false` | write the VTK output before and after the time loop |
-| `CUBOIDS_PER_PROCESS` | | $1$ | number of cuboids per process |
-| `PHYS_DELTA_X` | $\Delta x$ | $L / N$ | lattice spacing, derived from the resolution |
-
-: Parameters of `cavity3dBenchmark`, as set in `main()`. {#tbl-cavity3dBenchmark-params}
+The physical values are fixed in `prepareLattice()`.
 
 
 #### Results

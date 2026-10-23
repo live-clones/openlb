@@ -1,3 +1,7 @@
+---
+documentation-state: old
+---
+
 #### periodicPlate (elastodynamics)
 
 Wave propagation in a fully periodic square plate, solved with the vectorial

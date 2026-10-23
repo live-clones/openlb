@@ -1,5 +1,6 @@
 ---
 features: [benchmark, primitives]
+documentation-state: updated
 ---
 
 ### powerLaw2d {#sec-example-laminar-powerLaw2d}
@@ -67,27 +68,6 @@ Case definition for the `powerLaw2d` example.
 :::
 
 The unit converter `PowerLawUnitConverterFrom_Resolution_RelaxationTime_Reynolds_PLindex` derives the time step size from the resolution, the lattice relaxation time, the Reynolds number and the power-law index.
-The parameters are given in @tbl-powerLaw2d-params.
-
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `geometry/N` | $N$ | $40$ | cells per channel height $H$ |
-| `geometry/lx` | $L$ | $2\,\mathrm{m}$ | length of the channel |
-| `geometry/ly` | $H$ | $1\,\mathrm{m}$ | height of the channel |
-| `dynamics/maxU` | $u_\text{max}$ | $0.1\,\mathrm{m/s}$ | maximum velocity |
-| `dynamics/Re` | $Re$ | $10$ | Reynolds number |
-| `dynamics/tau` | $\tau$ | $0.8$ | lattice relaxation time |
-| `dynamics/n` | $n$ | $0.5$ | power-law index |
-| `time/Tmax` | $T$ | $200\,\mathrm{s}$ | upper limit of the simulated time |
-| `time/Tprint` | | $5\,\mathrm{s}$ | interval of the output; a tenth of it is the time window of the convergence check |
-| `PHYS_CHAR_DENSITY` | $\rho$ | $1\,\mathrm{kg/m^3}$ | density |
-| `NU_MIN` | $\nu_\text{min}$ | $2.9686 \cdot 10^{-3}\,\mathrm{m^2/s}$ | lower limit of the viscosity |
-| `NU_MAX` | $\nu_\text{max}$ | $3.1667\,\mathrm{m^2/s}$ | upper limit of the viscosity |
-| `SMAGORINSKY` | | $0.15$ | Smagorinsky constant |
-| `PERIODIC_BC` | | `true` | periodic channel instead of inlet and outlet |
-| `CONVERGENCE_PRECISION` | | $10^{-6}$ | bound for the relative standard deviation of the average energy |
-
-: Parameters of `powerLaw2d`. The first nine are read from `input.xml` (below `Param`), the others are set in `main()`. {#tbl-powerLaw2d-params}
 
 #### Validation
 

@@ -1,5 +1,6 @@
 ---
 features: [transient, stl]
+documentation-state: updated
 ---
 
 ### aneurysm3d {#sec-example-laminar-aneurysm3d}
@@ -41,7 +42,7 @@ The fluid is initially at rest.
 #### Domain
 
 The geometry is read from `aneurysm3d.stl`, given in metres, and spans about $62 \times 39 \times 54\,\mathrm{mm}$ (@fig-aneurysm3d-geometry).
-`Mesh::fromSTL()` builds the mesh around the STL surface from the parameters of @tbl-aneurysm3d-params, with a padding of two cells and a decomposition by volume.
+`Mesh::fromSTL()` builds the mesh around the STL surface from the parameters set in `main()`, with a padding of two cells and a decomposition by volume.
 `prepareGeometry()` marks the cells inside the surface as fluid (MN 1) and a layer around it as wall (MN 2), and renames the wall cells in thin cylinders at the five openings to MN 3 and MN 4.
 
 ![Geometry of `aneurysm3d`, the surface of `aneurysm3d.stl` seen along the $y$-axis: the vessels with the aneurysm at the branching in the middle. The spheres mark the centres of the circles that `prepareGeometry()` uses to find the inlet (blue) and the four outlets (green).](/examples/laminar/aneurysm3d/doc/fig/aneurysm3dGeometry.png){width="70%" #fig-aneurysm3d-geometry .lightbox}
@@ -66,22 +67,6 @@ Case definition for the `aneurysm3d` example.
 
 `prepareLattice()` sets up the unit converter directly from the lattice spacing and the time step size $\Delta t = \mathrm{CFL}\, \Delta x / U$, with the characteristic velocity $U = 0.2\,\mathrm{m/s}$, the characteristic length $0.007\,\mathrm{m}$, the density $1080\,\mathrm{kg/m^3}$ and the viscosity $\nu = U \cdot 0.05\,\mathrm{m} / Re = 1.41 \cdot 10^{-5}\,\mathrm{m^2/s}$ with $Re$ = `REYNOLDS`.
 The Reynolds number that the converter reports with respect to the characteristic length is $Re = U \cdot 0.007\,\mathrm{m} / \nu \approx 99$, whereas the parameter `REYNOLDS`, $708$, refers to the length $0.05\,\mathrm{m}$ used for the viscosity.
-
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `STL_PATH` | | `aneurysm3d.stl` | file with the surface of the vessels |
-| `STL_SCALING` | | $1$ | scaling of the STL coordinates to metres |
-| `STL_RAY_MODE` | | `Robust` | method of the inside test of the STL reader |
-| `DECOMPOSITION_STRATEGY` | | `volume` | strategy of the decomposition into cuboids |
-| `MESH_PADDING` | | $2$ | cells around the STL surface |
-| `DECOMPOSITION_MULTIPLIER` | | $4$ | multiplier for the number of cuboids of the decomposition |
-| `RESOLUTION` | $N$ | $120$ | cells per $0.05\,\mathrm{m}$ |
-| `REYNOLDS` | | $708$ | sets the viscosity as $0.2\,\mathrm{m/s} \cdot 0.05\,\mathrm{m} / 708$ |
-| `MAX_PHYS_T` | $T$ | $16\,\mathrm{s}$ | simulated time |
-| `CFL` | | $0.02$ | lattice velocity, which sets the time step size |
-| `PHYS_DELTA_X` | $\Delta x$ | $0.05\,\mathrm{m} / N$ | lattice spacing, derived from the resolution |
-
-: Parameters of `aneurysm3d`, as set in `main()`. {#tbl-aneurysm3d-params}
 
 #### Results
 
