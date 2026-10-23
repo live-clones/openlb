@@ -39,3 +39,13 @@ python3 advectionDiffusion3dPlot.py
 ```
 
 an error plot is produced, which numerically validates the second order convergence for both initializations, under the constraints on the grid Péclet number derived in [@dapelo:21].
+
+#### Parameters
+
+{{< include /examples/advectionDiffusionReaction/advectionDiffusion3d/_ParameterTable.qmd >}}
+
+: Parameters of `advectionDiffusion3d.cpp`. {#tbl-advectionDiffusion3d-params}
+
+{{< include /examples/advectionDiffusionReaction/advectionDiffusion3d/_ParameterTableEoc.qmd >}}
+
+: Parameters of `eoc/advectionDiffusion3d.cpp`. {#tbl-advectionDiffusion3d-params-eoc}

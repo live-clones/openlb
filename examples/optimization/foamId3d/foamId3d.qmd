@@ -5,3 +5,9 @@ documentation-state: todo
 ### foamId3d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/optimization/foamId3d/_ParameterTable.qmd >}}
+
+: Parameters of `foamId3d`. {#tbl-foamId3d-params}

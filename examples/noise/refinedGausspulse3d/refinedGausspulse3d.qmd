@@ -5,3 +5,9 @@ documentation-state: todo
 ### refinedGausspulse3d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/noise/refinedGausspulse3d/_ParameterTable.qmd >}}
+
+: Parameters of `refinedGausspulse3d`. {#tbl-refinedGausspulse3d-params}

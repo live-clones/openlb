@@ -5,3 +5,13 @@ documentation-state: todo
 ### poissonNernstPlanckSphere3d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/electroChemistry/poissonNernstPlanckSphere3d/_ParameterTable.qmd >}}
+
+: Parameters of `poissonNernstPlanckSphere3d.cpp`. {#tbl-poissonNernstPlanckSphere3d-params}
+
+{{< include /examples/electroChemistry/poissonNernstPlanckSphere3d/_ParameterTableEOC.qmd >}}
+
+: Parameters of `EOC/poissonNernstPlanckSphere3dEOC.cpp`. {#tbl-poissonNernstPlanckSphere3d-params-eOC}

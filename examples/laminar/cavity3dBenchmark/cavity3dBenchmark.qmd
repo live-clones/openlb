@@ -50,6 +50,10 @@ The unit converter `UnitConverterFromResolutionAndLatticeVelocity` uses the latt
 Lattice statistics are switched off, as they cost time in every step.
 The physical values are fixed in `prepareLattice()`.
 
+{{< include /examples/laminar/cavity3dBenchmark/_ParameterTable.qmd >}}
+
+: Parameters of `cavity3dBenchmark`. {#tbl-cavity3dBenchmark-params}
+
 
 #### Results
 

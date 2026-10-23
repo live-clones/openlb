@@ -14,3 +14,9 @@ with the lattice.
 
 The `run.sh` script performs the same resolution sweep and order of convergence
 study as `quasistationary/periodicPlate`.
+
+#### Parameters
+
+{{< include /examples/structuralmechanics/linearElasticity/quasistationary/dirichletEllipse/_ParameterTable.qmd >}}
+
+: Parameters of `dirichletEllipse`. {#tbl-dirichletEllipse-params}

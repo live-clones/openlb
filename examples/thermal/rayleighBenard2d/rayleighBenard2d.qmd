@@ -91,25 +91,7 @@ coupling.setParameter<NavierStokesAdvectionDiffusionCoupling::FORCE_PREFACTOR>(
 Coupling of the fluid and the temperature lattice in `prepareLattice()`.
 :::
 
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `DOMAIN_EXTENT` | $L_x \times H$ | $2\,\mathrm{m} \times 1\,\mathrm{m}$ | size of the domain |
-| `RESOLUTION` | $N$ | $10$ | cells per characteristic length $L$ |
-| `PHYS_CHAR_LENGTH` | $L$ | $0.1\,\mathrm{m}$ | characteristic length of $Ra$ |
-| `RAYLEIGH` | $Ra$ | $10^4$ | Rayleigh number with respect to $L$ |
-| `PRANDTL` | $Pr$ | $0.71$ | Prandtl number |
-| `PHYS_CHAR_VISCOSITY` | $\nu$ | $10^{-5}\,\mathrm{m^2/s}$ | kinematic viscosity |
-| `PHYS_CHAR_DENSITY` | $\rho$ | $1\,\mathrm{kg/m^3}$ | density |
-| `PHYS_THERMAL_CONDUCTIVITY` | $k$ | $0.03\,\mathrm{W/(m\,K)}$ | thermal conductivity |
-| `PHYS_HEAT_CAPACITY` | $c_p$ | $Pr\, k / (\nu \rho) = 2130\,\mathrm{J/(kg\,K)}$ | specific heat capacity, sets $\kappa = k / (\rho c_p) = 1.41 \cdot 10^{-5}\,\mathrm{m^2/s}$ |
-| `PHYS_THERMAL_EXPANSION` | $\beta$ | $1.44 \cdot 10^{-4}\,\mathrm{1/K}$ | thermal expansion coefficient, from $Ra$ |
-| `PHYS_CHAR_HIGH_TEMPERATURE` | $T_\text{hot}$ | $274.15\,\mathrm{K}$ | temperature of the bottom plate |
-| `PHYS_CHAR_LOW_TEMPERATURE` | $T_\text{cold}$ | $273.15\,\mathrm{K}$ | temperature of the top plate and initial temperature |
-| `T_PERTURB` | | $273.95\,\mathrm{K}$ | initial temperature of the perturbation cell |
-| `LATTICE_CHAR_VELOCITY` | | $0.1$ | lattice velocity of $U$, sets $\Delta t$ |
-| `PHYS_MAX_T` | $T$ | $1000\,\mathrm{s}$ | simulated time |
-| `PHYS_VTK_ITER_T` | | $10\,\mathrm{s}$ | interval of the VTK output |
-| `reporter` `PHYS_ITER_T` | | $10\,\mathrm{s}$ | interval of the console statistics and the timer |
+{{< include /examples/thermal/rayleighBenard2d/_ParameterTable.qmd >}}
 
 : Parameters of `rayleighBenard2d`, as set in `main()`. {#tbl-rayleighBenard2d-params}
 

@@ -30,3 +30,9 @@ The radius of the sphere is $R$ and the radiative source is placed at radius $r_
 Similarly, the outgoing Dirichlet boundary is placed at radius $r_\mathrm{1} = R$.
 
 ![Cross section of the spherical benchmark with cell size $\triangle x$. Yellow indicates the radiative source, blue the participating volume and gray the outgoing boundary.](/examples/radiativeTransport/sphere3d/doc/fig/sphericalDomain_radiation.png){#fig-domain-radiation width="60%"}
+
+#### Parameters
+
+{{< include /examples/radiativeTransport/sphere3d/_ParameterTable.qmd >}}
+
+: Parameters of `sphere3d`. {#tbl-sphere3d-params}

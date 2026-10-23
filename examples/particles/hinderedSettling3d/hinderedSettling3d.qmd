@@ -5,3 +5,9 @@ documentation-state: todo
 ### hinderedSettling3d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/particles/hinderedSettling3d/_ParameterTable.qmd >}}
+
+: Parameters of `hinderedSettling3d`. {#tbl-hinderedSettling3d-params}

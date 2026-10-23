@@ -36,3 +36,9 @@ mpirun -np 6 ./resolvedRock3d rock.vti "Tiff Scalars" 2.5e-6 1.0 200 1.0
 
 Note that `-np 6` specifies the number of processors, or cores, that will be used to run the simulation; hence, it may differ depending on the available resources.
 Ensure you replace the filename `rock.vti` with the name of your VTI file, the array name `"Tiff Scalars"` with the name of the array you exported from ParaView, and adjust the values for the scaling factor, resolution, and pressure drop according to your specific setup requirements.
+
+#### Parameters
+
+{{< include /examples/porousMedia/resolvedRock3d/_ParameterTable.qmd >}}
+
+: Parameters of `resolvedRock3d`. {#tbl-resolvedRock3d-params}

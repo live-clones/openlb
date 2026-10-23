@@ -68,19 +68,7 @@ Case definition for the `aneurysm3d` example.
 `prepareLattice()` sets up the unit converter directly from the lattice spacing and the time step size $\Delta t = \mathrm{CFL}\, \Delta x / U$, with the characteristic velocity $U = 0.2\,\mathrm{m/s}$, the characteristic length $0.007\,\mathrm{m}$, the density $1080\,\mathrm{kg/m^3}$ and the viscosity $\nu = U \cdot 0.05\,\mathrm{m} / Re = 1.41 \cdot 10^{-5}\,\mathrm{m^2/s}$ with $Re$ = `REYNOLDS`.
 The Reynolds number that the converter reports with respect to the characteristic length is $Re = U \cdot 0.007\,\mathrm{m} / \nu \approx 99$, whereas the parameter `REYNOLDS`, $708$, refers to the length $0.05\,\mathrm{m}$ used for the viscosity.
 
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `STL_PATH` | | `aneurysm3d.stl` | file with the surface of the vessels |
-| `STL_SCALING` | | $1$ | scaling of the STL coordinates to metres |
-| `STL_RAY_MODE` | | `Robust` | method of the inside test of the STL reader |
-| `DECOMPOSITION_STRATEGY` | | `volume` | strategy of the decomposition into cuboids |
-| `MESH_PADDING` | | $2$ | cells around the STL surface |
-| `DECOMPOSITION_MULTIPLIER` | | $4$ | multiplier for the number of cuboids of the decomposition |
-| `RESOLUTION` | $N$ | $120$ | cells per $0.05\,\mathrm{m}$ |
-| `REYNOLDS` | | $708$ | sets the viscosity as $0.2\,\mathrm{m/s} \cdot 0.05\,\mathrm{m} / 708$ |
-| `PHYS_MAX_T` | $T$ | $16\,\mathrm{s}$ | simulated time |
-| `CFL` | | $0.02$ | lattice velocity, which sets the time step size |
-| `PHYS_DELTA_X` | $\Delta x$ | $0.05\,\mathrm{m} / N$ | lattice spacing, derived from the resolution |
+{{< include /examples/laminar/aneurysm3d/_ParameterTable.qmd >}}
 
 : Parameters of `aneurysm3d`, as set in `main()`. {#tbl-aneurysm3d-params}
 

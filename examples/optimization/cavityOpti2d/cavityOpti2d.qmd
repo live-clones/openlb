@@ -5,3 +5,9 @@ documentation-state: todo
 ### cavityOpti2d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/optimization/cavityOpti2d/_ParameterTable.qmd >}}
+
+: Parameters of `cavityOpti2d`. {#tbl-cavityOpti2d-params}

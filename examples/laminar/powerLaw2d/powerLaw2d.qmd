@@ -69,6 +69,10 @@ Case definition for the `powerLaw2d` example.
 
 The unit converter `PowerLawUnitConverterFrom_Resolution_RelaxationTime_Reynolds_PLindex` derives the time step size from the resolution, the lattice relaxation time, the Reynolds number and the power-law index.
 
+{{< include /examples/laminar/powerLaw2d/_ParameterTable.qmd >}}
+
+: Parameters of `powerLaw2d`. {#tbl-powerLaw2d-params}
+
 #### Validation
 
 The simulation stops as soon as the relative standard deviation of the average energy over the last $0.5\,\mathrm{s}$ falls below $10^{-6}$, which happens after $4\,575$ time steps at $t = 28.6\,\mathrm{s}$.

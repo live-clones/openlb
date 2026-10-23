@@ -15,3 +15,9 @@ validated in the same way as the single boundary ones.
 
 The `run.sh` script performs the same resolution sweep and order of convergence
 study as `elastodynamics/vectorLBM/periodicPlate`.
+
+#### Parameters
+
+{{< include /examples/structuralmechanics/linearElasticity/elastodynamics/vectorLBM/combinedPlate/_ParameterTable.qmd >}}
+
+: Parameters of `combinedPlate`. {#tbl-combinedPlate-params}

@@ -69,31 +69,13 @@ Case definition for the `nonNewtonianPoiseuille3d` example.
 The unit converter `UnitConverterFromResolutionAndRelaxationTime` derives the time step size from the resolution, the lattice relaxation time and the characteristic velocity of the selected model, the maximum of its analytical profile.
 The parameters are given in @tbl-nonNewtonianPoiseuille3d-params.
 
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `EOC` | | `false` | not used by the simulation itself; the convergence study is a program of its own, see below |
-| `VISCOSITY_MODEL` | | `NEWTONIAN` | viscosity model: `NEWTONIAN` (0), `POWER_LAW` (1), `CASSON` (2), `CARREAU_YASUDA` (3) |
-| `RESOLUTION` | $N$ | $31$ | cells per pipe diameter $D$ |
-| `EOC_RESOLUTIONS` | | $41, 61, 81, 101$ | resolutions of the convergence study |
-| `DOMAIN_EXTENT` | $L \times D \times D$ | $3 \times 1 \times 1\,\mathrm{mm}$ | size of the pipe |
-| `LATTICE_RELAXATION_TIME` | $\tau$ | $0.64265$ | lattice relaxation time |
-| `PHYS_CHAR_DENSITY` | $\rho$ | $1060\,\mathrm{kg/m^3}$ | density |
-| `PHYS_MAX_T` | $T$ | $0.3\,\mathrm{s}$ | simulated time |
-| `REYNOLDS` | $Re$ | $100$ | Reynolds number of the Newtonian flow, which sets $G$ |
-| `DYNAMIC_VISCOSITY` | $\mu_0$ | $4.0755 \cdot 10^{-3}\,\mathrm{Pa\,s}$ | viscosity of the Newtonian model |
-| `PRESSURE_DROP` | $G$ | $16 \mu_0^2 Re / (\rho D^3)$ | pressure gradient |
-| `POWER_LAW_EXPONENT` | $n$ | $0.65$ | power-law index |
-| `CONSISTENCY_INDEX` | $K$ | derived from $\mu_0$ and $G$ | consistency index of the power law |
-| `K0` | $k_0$ | $0.07\,\mathrm{Pa^{1/2}}$ | Casson constant, $k_0^2$ is the yield stress |
-| `K1` | $k_1$ | $\sqrt{\mu_0}$ | Casson constant, $k_1^2$ is the Casson viscosity |
-| `N_CY` | $n$ | $0.9$ | index of the Carreau–Yasuda model |
-| `MODEL_CONSTANT_A` | $a$ | $1.5$ | constant of the Carreau–Yasuda model |
-| `CHAR_TIME_CONSTANT` | $\lambda$ | $3.313\,\mathrm{s}$ | time constant of the Carreau–Yasuda model |
-| `MU_ZERO` | $\mu_\text{zero}$ | $1.45\, \mu_0$ | zero shear viscosity of the Carreau–Yasuda model |
-| `MU_INF` | $\mu_\infty$ | $\mu_0 / 10$ | infinite shear viscosity of the Carreau–Yasuda model |
-| `N_PL` | | $0.708$ | power-law index of the reference profile for the Carreau–Yasuda model |
+{{< include /examples/laminar/nonNewtonianPoiseuille3d/_ParameterTable.qmd >}}
 
 : Parameters of `nonNewtonianPoiseuille3d`, as set in `setGetParameters()` in `case.h`. They can be overridden on the command line, e.g. `./nonNewtonianPoiseuille3d --VISCOSITY_MODEL 1`. {#tbl-nonNewtonianPoiseuille3d-params}
+
+{{< include /examples/laminar/nonNewtonianPoiseuille3d/_ParameterTableEoc.qmd >}}
+
+: Parameters of `eoc/nonNewtonianPoiseuille3d.cpp`. {#tbl-nonNewtonianPoiseuille3d-params-eoc}
 
 #### Validation
 

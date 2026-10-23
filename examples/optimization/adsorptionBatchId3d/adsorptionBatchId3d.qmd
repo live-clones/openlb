@@ -5,3 +5,9 @@ documentation-state: todo
 ### adsorptionBatchId3d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/optimization/adsorptionBatchId3d/_ParameterTable.qmd >}}
+
+: Parameters of `adsorptionBatchId3d`. {#tbl-adsorptionBatchId3d-params}

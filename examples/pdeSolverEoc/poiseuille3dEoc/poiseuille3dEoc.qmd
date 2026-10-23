@@ -61,3 +61,9 @@ The results of the EOC tests are plotted in @fig-eocPoiseuille3d-interpol, @fig-
 ![EOC study for pipe flow simulations with *velocity inlet*, *pressure outlet* and *bouzidi* boundary walls. The absolute and relative error of the velocity and the strain-rate (SR) are plotted.](/examples/pdeSolverEoc/poiseuille3dEoc/doc/fig/eoc_poiseuille3d_inout_bouzidi.png){#fig-eocPoiseuille3d-inout-bouzidi width="100%"}
 
 ![EOC study for pipe flow simulations with *velocity inlet*, *pressure outlet* and *bouzidi* boundary walls. The absolute and relative error of the pressure are plotted.](/examples/pdeSolverEoc/poiseuille3dEoc/doc/fig/eoc_poiseuille3d_pressure.png){#fig-eocPoiseuille3d-pressure width="100%"}
+
+#### Parameters
+
+{{< include /examples/pdeSolverEoc/poiseuille3dEoc/_ParameterTable.qmd >}}
+
+: Parameters of `poiseuille3dEoc`. {#tbl-poiseuille3dEoc-params}

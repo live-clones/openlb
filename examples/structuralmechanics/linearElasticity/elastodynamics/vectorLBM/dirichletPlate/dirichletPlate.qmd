@@ -14,3 +14,9 @@ Dirichlet treatment costs compared to the periodic case.
 
 The `run.sh` script performs the same resolution sweep and order of convergence
 study as `elastodynamics/vectorLBM/periodicPlate`.
+
+#### Parameters
+
+{{< include /examples/structuralmechanics/linearElasticity/elastodynamics/vectorLBM/dirichletPlate/_ParameterTable.qmd >}}
+
+: Parameters of `dirichletPlate`. {#tbl-dirichletPlate-params}

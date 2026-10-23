@@ -27,3 +27,13 @@ u(y) = \frac{h^2}{2\mu} \frac{dP}{dx} \left[ \frac{y^2}{h^2} - \frac{y}{h} - \fr
 $$
 
 The example leads to a convergence order of 2.03 by $Kn=0.45$ and a relaxation time of 1.13.
+
+#### Parameters
+
+{{< include /examples/microfluidics/microChannel2d/_ParameterTable.qmd >}}
+
+: Parameters of `microChannel2d.cpp`. {#tbl-microChannel2d-params}
+
+{{< include /examples/microfluidics/microChannel2d/_ParameterTableEOC.qmd >}}
+
+: Parameters of `EOC/microChannel2dEOC.cpp`. {#tbl-microChannel2d-params-eOC}

@@ -7,3 +7,9 @@ documentation-state: old
 
 A variation of the `fallingDrop2d` example type with a deeper pool of liquid that a drop will fall into.
 This adapted pool depth allows changes to the droplet properties, such as size, density, or velocity, to be more apparent in the simulation.
+
+#### Parameters
+
+{{< include /examples/freeSurface/deepFallingDrop2d/_ParameterTable.qmd >}}
+
+: Parameters of `deepFallingDrop2d`. {#tbl-deepFallingDrop2d-params}

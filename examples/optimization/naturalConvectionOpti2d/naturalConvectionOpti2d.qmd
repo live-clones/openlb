@@ -5,3 +5,9 @@ documentation-state: todo
 ### naturalConvectionOpti2d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/optimization/naturalConvectionOpti2d/_ParameterTable.qmd >}}
+
+: Parameters of `naturalConvectionOpti2d`. {#tbl-naturalConvectionOpti2d-params}

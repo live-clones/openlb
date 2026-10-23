@@ -13,3 +13,13 @@ The grid refinement can be performed with either a constant or a decreasing Cahn
 Multiple different error norms can then be written into an output `EOC.dat` file.
 
 This example shows the simplest application of the hybrid (and local) phase field Allen--Cahn model with periodic boundaries, based on Liu *et al.* [@liu2023] and the well-balanced Cahn--Hilliard from Ju *et al.* [@ju2023].
+
+#### Parameters
+
+{{< include /examples/multiComponent/flatInterfaceEOC2d/_ParameterTableEOC.qmd >}}
+
+: Parameters of `EOC/flatInterfaceEOC2d.cpp`. {#tbl-flatInterfaceEOC2d-params-eOC}
+
+{{< include /examples/multiComponent/flatInterfaceEOC2d/_ParameterTableFlatInterface2d.qmd >}}
+
+: Parameters of `flatInterface2d/flatInterface2d.cpp`. {#tbl-flatInterfaceEOC2d-params-flatInterface2d}

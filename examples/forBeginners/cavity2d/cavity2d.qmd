@@ -9,3 +9,8 @@ documentation-state: updated
 This app is the simplified version of [[`laminar/cavity2d`](/examples/laminar/cavity2d/cavity2d.qmd)]{.content-visible when-format="html"}[`laminar/cavity2d` (@sec-example-laminar-cavity2d)]{.content-visible when-format="pdf"}. It contains the bare minimum code to execute the cavity benchmark case with $\OpenLB$. This example is suited to grasp the basic structure of $\OpenLB$ example cases.
 This case is also used for the tutorial exercises at the $\OpenLB$ spring school.
 
+#### Parameters
+
+{{< include /examples/forBeginners/cavity2d/_ParameterTable.qmd >}}
+
+: Parameters of `cavity2d`. {#tbl-forBeginners-cavity2d-params}

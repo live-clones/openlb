@@ -5,3 +5,9 @@ documentation-state: todo
 ### freeCylinderTurbulent3d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/optimization/freeCylinderTurbulent3d/_ParameterTable.qmd >}}
+
+: Parameters of `freeCylinderTurbulent3d`. {#tbl-freeCylinderTurbulent3d-params}

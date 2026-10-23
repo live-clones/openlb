@@ -58,21 +58,7 @@ The parameters are set in `main()` and given in @tbl-breakingDam2d-params.
 The unit converter `UnitConverterFromResolutionAndRelaxationTime` derives the time step $\Delta t = (\tau - 1/2)\,\Delta x^2 / (3 \nu) = 7.12 \cdot 10^{-4}\,\mathrm{s}$ from the resolution, the lattice relaxation time and the viscosity, so the $30\,\mathrm{s}$ take $42\,106$ time steps.
 For a fixed $\tau$, $\Delta t$ is inversely proportional to $\nu$; the viscosity, a hundred times that of water, therefore keeps the time step and the lattice velocities small.
 
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `DOMAIN_EXTENT` | $L,\ H$ | $7.31\,\mathrm{m},\ 0.42\,\mathrm{m}$ | length and height of the tank |
-| `RESOLUTION` | $N$ | $500$ | cells per tank length $L$ |
-| `LATTICE_RELAXATION_TIME` | $\tau$ | $0.501$ | lattice relaxation time |
-| `PHYS_CHAR_VELOCITY` | $U$ | $0.1\,\mathrm{m/s}$ | characteristic velocity of the unit converter |
-| `PHYS_CHAR_VISCOSITY` | $\nu$ | $10^{-4}\,\mathrm{m^2/s}$ | kinematic viscosity |
-| `PHYS_CHAR_DENSITY` | $\rho$ | $10^{3}\,\mathrm{kg/m^3}$ | density of the liquid |
-| `GRAVITY` | $\mathbf{g}$ | $(0, -9.81)\,\mathrm{m/s^2}$ | gravitational acceleration |
-| `MAX_PHYS_T` | $T$ | $30\,\mathrm{s}$ | simulated time |
-| `FreeSurface::SURFACE_TENSION_PARAMETER` | $\sigma$ | $0.05\,\mathrm{N/m}$ | surface tension |
-| `FreeSurface::HAS_SURFACE_TENSION` | | `true` | surface tension switched on |
-| `FreeSurface::DROP_ISOLATED_CELLS` | | `true` | remove interface cells without interface neighbours |
-| `FreeSurface::TRANSITION` | | $10^{-3}$ | threshold for the conversion of interface cells |
-| `FreeSurface::LONELY_THRESHOLD` | | $1$ | threshold for interface cells without liquid or gas neighbours |
+{{< include /examples/freeSurface/breakingDam2d/_ParameterTable.qmd >}}
 
 : Parameters of `breakingDam2d`, set in `main()`. {#tbl-breakingDam2d-params}
 

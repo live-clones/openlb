@@ -5,3 +5,13 @@ documentation-state: todo
 ### cellCentered
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/gridRefinement/cellCentered/_ParameterTableCylinder2d.qmd >}}
+
+: Parameters of `cylinder2d/cylinder2d.cpp`. {#tbl-cellCentered-params-cylinder2d}
+
+{{< include /examples/gridRefinement/cellCentered/_ParameterTableSphere3d.qmd >}}
+
+: Parameters of `sphere3d/sphere3d.cpp`. {#tbl-cellCentered-params-sphere3d}

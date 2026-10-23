@@ -6,3 +6,9 @@ documentation-state: todo
 ### basicRisingBubble3d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/freeSurface/basicRisingBubble3d/_ParameterTable.qmd >}}
+
+: Parameters of `basicRisingBubble3d`. {#tbl-basicRisingBubble3d-params}

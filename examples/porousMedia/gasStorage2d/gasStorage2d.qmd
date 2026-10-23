@@ -12,3 +12,9 @@ To run this example, download the appropriate vti file with
 curl https://openlb.net/data/gas_storage/gasStorage2d.vti -o storage.vti
 ./gasStorage2d storage.vti "Tiff Scalars"
 ```
+
+#### Parameters
+
+{{< include /examples/porousMedia/gasStorage2d/_ParameterTable.qmd >}}
+
+: Parameters of `gasStorage2d`. {#tbl-gasStorage2d-params}

@@ -27,3 +27,9 @@ $$
 The nitrogen by $Kn=0.05$ in the given Knudsen pump by 4 K temperature difference leads to the pressure development shown in @fig-knudsenPumpPlot.
 
 ![Pressure difference in the Knudsen pump. Numerical and analytical results.](/examples/microfluidics/knudsenPump3d/doc/fig/knudsenPumpPlot.png){#fig-knudsenPumpPlot width="60%"}
+
+#### Parameters
+
+{{< include /examples/microfluidics/knudsenPump3d/_ParameterTable.qmd >}}
+
+: Parameters of `knudsenPump3d`. {#tbl-knudsenPump3d-params}

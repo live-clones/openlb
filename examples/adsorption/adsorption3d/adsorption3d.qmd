@@ -9,3 +9,9 @@ This example shows the adsorption in a batch reactor using an Euler--Euler appro
 The model is based on the linear driving force model and uses advection diffusion reaction lattices for particles, solute, and particle loading.
 Different isotherms and mass transfer models can be used.
 An analytical solution is implemented when using the linear isotherm and surface diffusion.
+
+#### Parameters
+
+{{< include /examples/adsorption/adsorption3d/_ParameterTable.qmd >}}
+
+: Parameters of `adsorption3d`. {#tbl-adsorption3d-params}

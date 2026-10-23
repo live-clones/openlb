@@ -73,3 +73,9 @@ Generally, if the constant's value is chosen too small, the simulation results w
 If the value is too large, the model will introduce too much artificial viscosity and smooth the results.
 
 ![Increasing Smagorinsky constant smoothens results and straightens the appearing turbulence.](/examples/turbulence/nozzle3d/doc/fig/nozzle3d_physVelocity_Smag015.png){#fig-nozzle3d-smag015 width="80%"}
+
+#### Parameters
+
+{{< include /examples/turbulence/nozzle3d/_ParameterTable.qmd >}}
+
+: Parameters of `nozzle3d`. {#tbl-nozzle3d-params}

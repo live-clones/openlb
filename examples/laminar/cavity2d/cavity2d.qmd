@@ -56,6 +56,10 @@ Case definition for the `cavity2d` example.
 The parameters for the simulation are read from `cavity2d.xml`.
 The unit converter `UnitConverterFromResolutionAndRelaxationTime` derives the time step size from the resolution and the lattice relaxation time.
 
+{{< include /examples/laminar/cavity2d/_ParameterTable.qmd >}}
+
+: Parameters of `cavity2d`. {#tbl-laminar-cavity2d-params}
+
 #### Validation
 
 The velocity and the pressure are written in physical units every second (@fig-example-cavity).

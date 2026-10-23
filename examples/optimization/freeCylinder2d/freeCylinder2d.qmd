@@ -5,3 +5,9 @@ documentation-state: todo
 ### freeCylinder2d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/optimization/freeCylinder2d/_ParameterTable.qmd >}}
+
+: Parameters of `freeCylinder2d`. {#tbl-freeCylinder2d-params}

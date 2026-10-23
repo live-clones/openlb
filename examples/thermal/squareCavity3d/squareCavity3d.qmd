@@ -37,3 +37,13 @@ A second formulation [@liu2015double] is selected, which shows much closer resul
 No special treatment is required to make use of the available boundary conditions.
 The number of iterations required to achieve the desired precision, that is, the number of time steps until the steady-state solution is reached, is found to be usually higher for the MRT simulations.
 Furthermore, the execution time is between 4 and 8 times longer when compared to the BGK simulations.
+
+#### Parameters
+
+{{< include /examples/thermal/squareCavity3d/_ParameterTableLaminar.qmd >}}
+
+: Parameters of `laminar/squareCavity3dLaminar.cpp`. {#tbl-squareCavity3d-params-laminar}
+
+{{< include /examples/thermal/squareCavity3d/_ParameterTableTurbulent.qmd >}}
+
+: Parameters of `turbulent/squareCavity3dTurbulent.cpp`. {#tbl-squareCavity3d-params-turbulent}

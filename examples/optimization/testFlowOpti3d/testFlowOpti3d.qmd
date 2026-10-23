@@ -40,3 +40,9 @@ Decrease of the objective for increasing optimization steps for different resolu
 :::
 
 This app design omits the implementation of a solver class and uses operator-based functors for optimization-related operations.
+
+#### Parameters
+
+{{< include /examples/optimization/testFlowOpti3d/_ParameterTable.qmd >}}
+
+: Parameters of `testFlowOpti3d`. {#tbl-testFlowOpti3d-params}

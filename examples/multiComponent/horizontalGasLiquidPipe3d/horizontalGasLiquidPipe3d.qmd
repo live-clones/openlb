@@ -5,3 +5,9 @@ documentation-state: todo
 ### horizontalGasLiquidPipe3d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/multiComponent/horizontalGasLiquidPipe3d/_ParameterTable.qmd >}}
+
+: Parameters of `horizontalGasLiquidPipe3d`. {#tbl-horizontalGasLiquidPipe3d-params}

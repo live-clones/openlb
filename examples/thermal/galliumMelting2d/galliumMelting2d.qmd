@@ -10,3 +10,9 @@ The equilibrium distribution function for the temperature is modified in order t
 That way, iteration steps or solving a group of linear equations is avoided, which results in enhanced efficiency.
 The phase interface is located by the current total enthalpy, and its movement is considered by the immersed moving boundary scheme after Noble and Torczynski [@nobletorczynski:1998].
 This method was validated by comparison with experimental values (e.g. Gau and Viskanta [@gauviskanta:1986]).
+
+#### Parameters
+
+{{< include /examples/thermal/galliumMelting2d/_ParameterTable.qmd >}}
+
+: Parameters of `galliumMelting2d`. {#tbl-galliumMelting2d-params}

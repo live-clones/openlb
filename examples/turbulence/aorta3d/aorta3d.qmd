@@ -75,22 +75,7 @@ Case definition for the `aorta3d` example.
 
 `prepareLattice()` sets up the `UnitConverter` directly from the lattice spacing, the time step size and the physical parameters in @tbl-aorta3d-params.
 
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `STL_PATH` | | `aorta3d.stl` | file with the surface of the vessels |
-| `STL_SCALING` | | $0.001$ | scaling of the STL coordinates from millimetres to metres |
-| `STL_RAY_MODE` | | `FastRayZ` | method of the inside test of the STL reader |
-| `DECOMPOSITION_STRATEGY` | | `volume` | strategy of the decomposition into cuboids |
-| `DECOMPOSITION_MULTIPLIER` | | $3$ | multiplier for the number of cuboids of the decomposition |
-| `RESOLUTION` | $N$ | $40$ | cells per inlet diameter $L$ |
-| `TIME_RESOLUTION` | $N_t$ | $20$ | sets the time step size $\Delta t = L / (N_t N)$ |
-| `PHYS_CHAR_LENGTH` | $L$ | $0.02246\,\mathrm{m}$ | inlet diameter |
-| `PHYS_CHAR_VELOCITY` | $U$ | $0.45\,\mathrm{m/s}$ | peak velocity of the inflow profile |
-| `PHYS_CHAR_VISCOSITY` | $\nu$ | $0.003 / 1055\,\mathrm{m^2/s}$ | kinematic viscosity of blood |
-| `PHYS_CHAR_DENSITY` | $\rho$ | $1055\,\mathrm{kg/m^3}$ | density of blood |
-| `PHYS_MAX_T` | $T$ | $2\,\mathrm{s}$ | simulated time, two periods of the inflow |
-| `BOUZIDI_ENABLED` | | `true` | Bouzidi boundary at the wall and the inlet, otherwise `BounceBack` and `InterpolatedVelocity` |
-| `PHYS_DELTA_X` | $\Delta x$ | $L / N$ | lattice spacing, derived from the resolution |
+{{< include /examples/turbulence/aorta3d/_ParameterTable.qmd >}}
 
 : Parameters of `aorta3d`, as set in `main()`. {#tbl-aorta3d-params}
 

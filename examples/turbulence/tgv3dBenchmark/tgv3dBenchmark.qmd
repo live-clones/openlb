@@ -5,3 +5,9 @@ documentation-state: todo
 ### tgv3dBenchmark
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/turbulence/tgv3dBenchmark/_ParameterTable.qmd >}}
+
+: Parameters of `tgv3dBenchmark`. {#tbl-tgv3dBenchmark-params}

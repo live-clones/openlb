@@ -5,3 +5,9 @@ documentation-state: todo
 ### microMixer3d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/optimization/microMixer3d/_ParameterTable.qmd >}}
+
+: Parameters of `microMixer3d`. {#tbl-optimization-microMixer3d-params}

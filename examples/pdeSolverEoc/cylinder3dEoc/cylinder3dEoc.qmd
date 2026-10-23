@@ -6,3 +6,9 @@ documentation-state: old
 ### cylinder3dEoc
 
 The examples `cylinder2dEoc` and `cylinder3dEoc` are extensions of the `cylinder2d` and `cylinder3d` examples, respectively, focusing on the experimental order of convergence (EOC) of the simulation.
+
+#### Parameters
+
+{{< include /examples/pdeSolverEoc/cylinder3dEoc/_ParameterTable.qmd >}}
+
+: Parameters of `cylinder3dEoc`. {#tbl-cylinder3dEoc-params}

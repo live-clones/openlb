@@ -11,3 +11,9 @@ The bottom left and top right cylinders begin to spin in a counter-clockwise dir
 A velocity field of extensional type deforms the initial droplet accordingly.
 Dependent on the non-dimensional parameter setting in the example header, the droplet reaches steady state or breaks up.
 Reference simulations are provided in [@simonis:23a].
+
+#### Parameters
+
+{{< include /examples/multiComponent/fourRollMill2d/_ParameterTable.qmd >}}
+
+: Parameters of `fourRollMill2d`. {#tbl-fourRollMill2d-params}

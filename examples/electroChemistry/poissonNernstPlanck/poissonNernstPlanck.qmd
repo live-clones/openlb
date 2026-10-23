@@ -95,3 +95,13 @@ struct PNPCoupling {
 The convergence order of the system is displayed in @fig-poissonnernstplanck-convergence.
 
 ![EOC study for PNPE simulations (`poissonNernstPlanck`).](/examples/electroChemistry/poissonNernstPlanck/doc/fig/poissonnernstplanck_convergence.png){#fig-poissonnernstplanck-convergence width="60%"}
+
+#### Parameters
+
+{{< include /examples/electroChemistry/poissonNernstPlanck/_ParameterTable.qmd >}}
+
+: Parameters of `poissonNernstPlanck.cpp`. {#tbl-poissonNernstPlanck-params}
+
+{{< include /examples/electroChemistry/poissonNernstPlanck/_ParameterTableEOC.qmd >}}
+
+: Parameters of `EOC/poissonNernstPlanckEOC.cpp`. {#tbl-poissonNernstPlanck-params-eOC}
