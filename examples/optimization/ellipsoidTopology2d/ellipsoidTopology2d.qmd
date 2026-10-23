@@ -13,10 +13,10 @@ dissipation is minimized.
 General PDEs-constrained gradient-based optimization problem:
 
 $$
-\min_{\boldsymbol{\alpha}} \mathcal{J}(f, \boldsymbol{\alpha}) \quad \text{s.t.} \quad \mathcal{G}(f, \boldsymbol{\alpha}) = 0
+\min_{\ctr} \J(\f, \ctr) \quad \text{s.t.} \quad \G(\f, \ctr) = 0
 $$
 
-where $f$ referres to the $state$ and $\boldsymbol{\alpha}$ to the $controls$.
+where $\f$ referres to the $states$ and $\ctr$ to the $controls$.
 
 #### Primal flow simulation (physical constraint)
 
@@ -25,31 +25,29 @@ where $f$ referres to the $state$ and $\boldsymbol{\alpha}$ to the $controls$.
 The primal flow is governed by homogenized Navier–Stokes equations (HNSE):
 
 $$
-\mathcal{G}(f,\boldsymbol{\alpha})=
+\G(\f,\ctr)=
 \begin{cases}
-\nabla \cdot \mathbf{u} \\
-\partial_t \mathbf{u} -\nu \Delta \mathbf{u} + (\mathbf{u} \cdot \nabla) \mathbf{u} + K(\alpha)^{-1} \cdot \mathbf{u} +\frac{1}{\rho} \nabla p - \boldsymbol{F} \\
+\nabla \cdot \vel \quad \text{in} \quad \Omega \times I \\
+\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel + K(\alpha)^{-1} \cdot \vel +\frac{1}{\rho} \nabla p - \boldsymbol{F} \quad \text{in} \quad \Omega \times I \\
 \end{cases}
 $$
 
-where $state$ consists of $\mathbf{u}$ and $p$ and $\mathbf{u} \colon \Omega \times I \rightarrow \mathbb{R}^2$ is velocity, $\nu \in \mathbb{R}^+$ is the kinematic viscosity
-, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
-is the pressure, $\boldsymbol{F} \in \mathbb{R}^2$ is external force, control variables is porosity $\alpha \colon = d$
-and porosity $d \colon \Omega_6 \rightarrow (0,1]$. The physical constraint should fulfill the equation $\mathcal{G}(f,\boldsymbol{\alpha}) = 0$.
+where $states$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^2$ and pressure $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
+, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^2$ is external force. The porosity $d \colon \Omega_6 \rightarrow (0,1]$ 
+is applied for control variables. The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
 
 ##### Geometry and boundary conditions
 
 ---
 
 In this section, the free flow around an obstacle is simulated for the 2D cases in the steady laminar
-regime, as illustrated in @fig-ellipsoid-opti, is investigated.
+regime, as illustrated in @fig-domain-opti, is investigated.
 
-![The domain with material number](/examples/optimization/ellipsoidTopology2d/doc/fig/ellipsoidOpti.jpg){#fig-ellipsoid-opti width="60%"}
+![The domain with material number](/examples/optimization/ellipsoidTopology2d/doc/fig/domain.jpg){#fig-domain-opti width="60%"}
 
 | Parameter | Type | Default | Meaning |
 |---|---|---|---|
-| `RESOLUTION` | `int` | `50` | nodes per Cartesian direction, $N_x$; the elliptic domain is carved out of the square lattice |
-| `DOMAIN_X` | `double` | `1.2` | physical length of the entire domain $\Omega$ |
+| `DOMAIN_X` | `double` | `1.2` | physical length of $\Omega$ |
 | `DOMAIN_Y` | `double` | `0.4` | physical width of $\Omega$, which is equal to `PHYS_CHAR_LENGTH` |
 | `CENTER_X` | `double` | `0.6` | horizonal coordinate of the design domain $\Omega_6$ center |
 | `CENTER_Y` | `double` | `0.2` | vertical coordinate of the $\Omega_6$ center |
@@ -58,9 +56,11 @@ regime, as illustrated in @fig-ellipsoid-opti, is investigated.
 | `OBJECTIVE_DOMAIN_X` | `double` | `0.8` | physical length of the dissipation objective domain $\Omega_5$ |
 | `OBJECTIVE_DOMAIN_Y` | `double` | `0.4` | physical width of $\Omega_5$ |
 
+The flow domain is $\Omega_1$.
 Besides that, $\Omega_7$ represents the pressure-in domain and $\Omega_8$ respresents the pressure-out domain.
-At the inflow, a Dirichlet velocity boundary condition and at the outlet a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied. On 
+At the inflow $\Gamma_3$, a Dirichlet velocity boundary condition and at the outlet $\Gamma_4$ a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied. On 
 the lateral walls, periodic boundary conditions are applied.
+All the aforementioned subdomains and boundaries together constitute the computational domain $\Omega$.
 
 #### Optimization problem setup
 
@@ -71,30 +71,48 @@ It consists of the following key components.
 
 | Components | Setting | Description |
 |---|---|---|
-| physical constraint | HLBM | The homogenized Navier–Stokes equations discretized by LBM |
+| physical constraint | HNSE | The homogenized Navier–Stokes equations discretized by HLBM |
 | control variables | porosity $\boldsymbol{d}$ | $\boldsymbol{d} \in (0,1]^n$, $n \in 	\mathbb{N}^+$ is the total number of lattices |
-| objective 1 | pressure drop $\Delta p$ | $$\mathcal{J}_1 = \sum_{\boldsymbol{x}_i \in \Omega_7} p_i \Delta x^2 - \sum_{\boldsymbol{x}_i \in \Omega_8} p_i \Delta x^2$$ |
-| objective 2 | dissipation $\varepsilon$ | $$\mathcal{J}_2 = \sum_{\boldsymbol{x}_i \in \Omega_5} (\varepsilon^{viscos}_i+\varepsilon^{porous}_i) \Delta x^2$$ |
-| gradient computation | AHLBM | The adjoint homogenized LBM, which is commonly used to compute objective gradients with respect to a large number of control variables. |
+| objective 1 | pressure drop $\Delta p$ | @eq-J1 |
+| objective 2 | dissipation $\varepsilon$ (include viscos dissipation $\varepsilon^\text{viscos}$ and porous dissipation $\varepsilon^\text{porous}$) | @eq-J2 |
+| gradient computation | AHLBM | The adjoint homogenized LBM, which is commonly used to compute objective gradients with respect to a large number of control variables |
 | optimizer | optimizerOC | optimizer based on the optimality criteria (OC) method, which supports only a single linear constraint |
-| control constraint | volume constraint | $$\mathcal{G}_{\text{vol}} = \sum_{\boldsymbol{x}_i \in \Omega_6} (d_i-\bar{d}_{\text{target}}) \Delta x^2$$ |
+| control constraint | volume constraint | @eq-G |
+
+where $\J_1$ is:
+
+$$
+\J_1 = \sum_{\boldsymbol{x}_i \in \Omega_7} p(\boldsymbol{x}_i) \Delta x^2 - \sum_{\boldsymbol{x} \in \Omega_8} p(\boldsymbol{x}_i) \Delta x^2
+$$ {#eq-J1}
+
+$\J_2$ is:
+
+$$
+\J_2 = \sum_{\boldsymbol{x}_i \in \Omega_5} (\varepsilon_\text{viscos}(\boldsymbol{x}_i)+\varepsilon_\text{porous}(\boldsymbol{x}_i)) \Delta x^2
+$$ {#eq-J2}
+
+$\G_{\text{vol}}$ is:
+
+$$
+\G_{\text{vol}} = \sum_{\boldsymbol{x}_i \in \Omega_6} (d(\boldsymbol{x}_i)-\bar{d}_{\text{target}}) \Delta x^2
+$$ {#eq-G}
 
 ##### Gradient computation
 
 ---
 
-The gradient of the original objective gradient $\frac{\mathrm{d} \mathcal{J}}{\mathrm{d} d_i}$ is 
+The gradient of the original objective gradient $\frac{\mathrm{d} \J}{\mathrm{d} d(\boldsymbol{x}_i)}$ is 
 computed using the AHLBM. But pointwise sensitivities computed on a regular lattice are prone to numerical instabilities that manifest as
 checkerboard density patterns [@sigmund1998numerical]. To regularize the problem, we apply the porosity-weighted sensitivity
 filter of Sigmund and Bruns and Tortorelli [@sigmund200199line; @bruns2001topology].
 
 $$
-\widehat{\frac{\mathrm{d} \mathcal{J}}{\mathrm{d} d_i}} =
-\frac{1}{d_i \sum_{j \in \mathcal{N}_i} w_{ij}}
-\sum_{j \in \mathcal{N}_i} w_{ij}\, d_j \,
-\frac{\mathrm{d} \mathcal{J}}{\mathrm{d} d_j},
-\qquad
-w_{ij} = \max\!\left(0,\; r_{\min} - \lVert x_i - x_j\rVert\right)
+  \widehat{\frac{\mathrm{d} \J}{\mathrm{d} d_i}} =
+  \frac{1}{d_i \sum_{j \in \mathcal{N}_i} w_{ij}}
+  \sum_{j \in \mathcal{N}_i} w_{ij}\, d_j \,
+  \frac{\mathrm{d} \J}{\mathrm{d} d_j},
+  \qquad
+  w_{ij} = \max\!\left(0,\; r_{\min} - | x_i - x_j | \right)
 $$
 
 ##### optimizer
@@ -106,9 +124,9 @@ stationarity condition for the
 volume constraint requires, at an optimum:
 
 $$
-  \widehat{\frac{\mathrm{d} \mathcal{J}_k}{\mathrm{d} \mathbf{d}}} = \lambda \cdot
-  \frac{\partial}{\partial \mathbf{d}}\left(\frac{1}{N}\sum_i d_i\right)
-  = \frac{\lambda}{N} \quad \text{with} \quad k = \{1,2 \},
+  \widehat{\frac{\mathrm{d} \J_k}{\mathrm{d} \mathbf{d}}} = \lambda \cdot
+  \frac{\partial}{\partial \mathbf{d}}\left(\frac{1}{N}\sum_i d(\boldsymbol{x}_i)\right)
+  = \frac{\lambda}{N} \quad \text{with} \quad k = \{1,2 \}
 $$
 
 where $\lambda$ is the Lagrange multiplier associated with the volume constraint. 
@@ -118,9 +136,9 @@ $$
   \mathbf{d}^{k+1} =
   \operatorname{clip}\!\left(
     \mathbf{d}^{k} \cdot
-    \left(\frac{-\widehat{\mathrm{d} \mathcal{J}}/\mathrm{d} \mathbf{d}}{\lambda}\right)^{\eta},
+    \left(\frac{-\widehat{\mathrm{d} \J}/\mathrm{d} \mathbf{d}}{\lambda}\right)^{\eta},
     \; \mathbf{d}^{k} - m,\;\mathbf{d}^{k} + m
-  \right),
+  \right)
 $$
 
 Update scheme subsequently clipped to $(0, 1]$. Here $\eta \in (0,1]$ is a damping exponent 
@@ -129,7 +147,7 @@ both standard stabilization devices in the OC [@sigmund200199line; @andreassen20
 method:
 
 $$
-  \overline{d}(\lambda) = \frac{1}{N}\sum_i d_i^{k+1}(\lambda).
+  \overline{d}(\lambda) = \frac{1}{N}\sum_i d(\boldsymbol{x}_i)^{k+1}(\lambda)
 $$
 
 The resulting average porosity is monotonically decreasing in $\lambda$, the constraint
@@ -150,7 +168,7 @@ arithmetic mean.
 |---|---|---|---|
 | `PHYS_CHAR_LENGTH` | `0.4` | $\text{m}$ |  |
 | `REYNOLDS` | `30` |  |  |
-| `RESOLUTION` | `50` |  | resolution over design domain width |
+| `RESOLUTION` | `50` |  |  |
 | `LATTICE_RELAXATION_TIME` | `0.55` | $\text{s}$ |  |
 | `PHYS_CHAR_VELOCITY` | `(0.075, 0.0)` | $\text{m/s}$ | inflow velocity |
 | `PHYS_CHAR_DENSITY` | `1.0` | $\text{kg} / \text{m}^3$ |  |
@@ -161,6 +179,12 @@ arithmetic mean.
 
 ##### Simulation result
 
+The porosity field over optimization steps is shown in @fig-result.
+
 ::: {.content-visible when-format="html"}
-![The optimization result](/examples/optimization/ellipsoidTopology2d/doc/fig/ellipsoid.gif){#gif-ellipsoid width="80%"}
+![The porosity field over the optimization steps](/examples/optimization/ellipsoidTopology2d/doc/fig/result.gif){#fig-result width="80%"}
+:::
+
+::: {.content-visible when-format="pdf"}
+![The porosity field at the optimum](/examples/optimization/ellipsoidTopology2d/doc/fig/result_final.png){#fig-result width="60%"}
 :::
