@@ -1,10 +1,91 @@
 ---
-features: []
-documentation-state: old
+features: [periodic, parallel, vtk]
+recommended-for-beginners: [true]
+documentation-state: todo
 ---
+### minimal3d {#sec-example-minimal3d}
 
-### minimal3d
+This example is the most fundamental three-dimensional sample in OpenLB, illustrating the core workflow required to set up, execute, and write output from a Lattice Boltzmann simulation. It simulates a periodic cubic domain using the D3Q19 velocity set and the Bhatnagar-Gross-Krook (BGK) collision model, performing a single collide-and-stream time step before exporting the resulting macroscopic velocity field in VTK format.
+It serves as a minimal template and learning reference for understanding OpenLB's architectural components, including unit conversion, parallel domain decomposition, load balancing, lattice definition, and data export.
 
-This app is for educational purposes with minimal lines of code to set up a simulation case with OpenLB.
-The basic $\texttt{UnitConverter}$ is used with a single call of $\texttt{collideAndStream}$, using BGKdynamics in a periodic box.
-Finally, the velocity is printed.
+#### Governing equations and Model Setup
+
+The simulation uses the standard Lattice Boltzmann method with a single relaxation time BGK collision operator. The discrete velocity set is `descriptors::D3Q19<>` in three spatial dimensions. 
+The physical space is represented by a cubic domain $\Omega = [0, 1]^3\,\mathrm{m}$. With the lattice spacing $\Delta x = 10^{-2}\,\mathrm{m}$ and time step size $\Delta t = 10^{-3}\,\mathrm{s}$, the unit converter `UnitConverter` scales physical parameters to lattice units.
+
+#### Domain and Discretization
+
+The domain is defined via an indicator cuboid `IndicatorCuboid3D<T>` spanning from $(0,0,0)$ to $(1,1,1)\,\mathrm{m}$. 
+`CuboidDecomposition<T,3>` splits this domain into individual cuboids based on the physical lattice spacing and available MPI parallel processing units (`singleton::mpi().getSize()`), with full periodicity enabled across all boundaries (`cDecomposition.setPeriodicity(true)`). 
+The `HeuristicLoadBalancer` assigns these blocks to available processing cores for parallel execution.
+
+The lattice structure is initialized through `SuperLattice<T,DESCRIPTOR>` using the unit converter, decomposition, and load balancer, as shown in @lst-minimal3d-setup.
+
+::: {#lst-minimal3d-setup}
+```{.cpp}
+IndicatorCuboid3D<T> domainI({1,1,1}, {0,0,0});
+// Decompose periodic domain into cuboids
+CuboidDecomposition<T,3> cDecomposition(domainI, converter.getPhysDeltaX(), singleton::mpi().getSize());
+cDecomposition.setPeriodicity(true);
+
+// Assign cuboids to available parallel processing units
+HeuristicLoadBalancer balancer(cDecomposition);
+
+// Set up lattice structure
+SuperLattice<T,DESCRIPTOR> sLattice(converter, cDecomposition, balancer);
+```
+Domain definition, decomposition, load balancing, and superlattice initialization in `minimal3d.cpp`.
+:::
+
+#### Collision Dynamics and Execution
+
+The simulation applies the standard BGK collision model globally across the lattice using second-order equilibrium. The relaxation frequency parameter $\omega$ (`descriptors::OMEGA`) is retrieved directly from the unit converter. 
+After configuring the dynamics, a single execution cycle (`collideAndStream()`) is performed:
+
+::: {#lst-minimal3d-dynamics}
+```{.cpp}
+// Use BGK collision step everywhere (default second order equilibrium)
+sLattice.defineDynamics<BGKdynamics>();
+sLattice.setParameter<descriptors::OMEGA>(converter.getLatticeRelaxationFrequency());
+
+// Perform a single collide and stream cycle
+sLattice.collideAndStream();
+```
+Dynamics configuration and execution step.
+:::
+
+#### Parameters
+
+The key configuration parameters defined directly in `main()` are summarized in @tbl-minimal3d-params.
+
+| Parameter | Symbol | Value | Description |
+|---|---|---|---|
+| `deltaX` | $\Delta x$ | $10^{-2}\,\mathrm{m}$ | lattice spacing |
+| `deltaT` | $\Delta t$ | $10^{-3}\,\mathrm{s}$ | time step size |
+| Domain size | | $(1, 1, 1)\,\mathrm{m}$ | physical dimensions of the cubic domain |
+| Descriptor | | `D3Q19` | 3D lattice descriptor with 19 velocities |
+| Collision model | | `BGKdynamics` | Bhatnagar-Gross-Krook collision operator |
+
+: Configuration parameters of `minimal3d`. {#tbl-minimal3d-params}
+
+#### Results and Output
+
+Upon completing the single collide-and-stream cycle, `SuperVTMwriter3D` creates a VTK output file named `minimal3d`. The macroscopic velocity field is evaluated using `SuperLatticePhysVelocity3D` and written to disk for visualization in tools like ParaView:
+
+::: {#lst-minimal3d-output}
+```{.cpp}
+// Output macroscopic velocity as VTK
+SuperVTMwriter3D<T> writer("minimal3d");
+SuperLatticePhysVelocity3D velocityF(sLattice, converter);
+writer.write(velocityF);
+```
+VTK writer setup and velocity field export.
+:::
+
+#### Files
+
+```
+minimal3d/
+├── minimal3d.cpp     main(): initialization, unit converter, domain decomposition, lattice setup, single step, VTK output
+└── Makefile          build configuration
+```
