@@ -145,6 +145,7 @@ parameterMap = {
     "ADJOINT_RAMP_UP_UPDATE":  Parameter("", r"\mathrm{s}", "interval at which the inflow of the adjoint problem is updated during the ramp-up"),
     "ADJOINT_RAMP_UP_END_FRACTION": Parameter("", "", "fraction of the simulated time of the adjoint problem after which the inflow is fully developed"),
     "PHYS_BOUNDARY_VALUE_UPDATE_T": Parameter("", r"\mathrm{s}", "interval at which the inflow is updated during the ramp-up"),
+    "START_FACTOR":            Parameter("", "", "fraction of $T$ for the ramp-up of the inflow"),
     "UPDATE_NUMBER":           Parameter("", "", "interval of the inflow updates during the ramp-up in time steps"),
     "UPDATE_TIME":             Parameter("", r"\mathrm{s}", "interval of the boundary value updates"),
     "IT_PERIOD":               Parameter("", r"\mathrm{s}", "interval of the boundary updates and the output"),
@@ -172,6 +173,7 @@ parameterMap = {
     "CONVERGENCE_CHECK_RESIDUUM": Parameter("", "", "bound for the relative standard deviation of the average energy"),
     "CONVERGENCE_PRECISION_ADJOINT": Parameter("", "", "bound for the relative standard deviation of the average energy of the adjoint problem"),
     "CONV_VALUE":              Parameter("", "", "value passed to the convergence check"),
+    "CONVERGED":               Parameter("", "", "set to `true` once the simulation has converged"),
     "CONVERGED_IT":            Parameter("", "", "time step at which the simulation converged, set during the simulation"),
     "DEFORMATION_CONVERGENCE_PRECISION": Parameter("", "", "bound for the residuum of the deformation"),
     "PULSE_DIFF_BOUND":        Parameter("", "", "decay of the pulse at which the simulation stops"),
@@ -247,6 +249,7 @@ parameterMap = {
     "INLET_LENGTH":            Parameter("", r"\mathrm{m}", "length of the inlet"),
     "INLET_LENGTH_F":          Parameter("", "", "length of the inlet as fraction of the total length"),
     "INLET_CYLINDER_SIZE":     Parameter("", "", "length and radius of the inlet cylinder in multiples of the characteristic length"),
+    "INLET_HEIGHT":            Parameter(r"h", r"\mathrm{m}", "height of the inlet slot"),
     "LX_INLET":                Parameter("", r"\mathrm{m}", "length of the inlet channel"),
     "OUTLET_CENTER0":          Parameter("", r"\mathrm{m}", "centre of outlet 0"),
     "OUTLET_CENTER1":          Parameter("", r"\mathrm{m}", "centre of outlet 1"),
@@ -292,6 +295,15 @@ parameterMap = {
     "REFINEMENT_BLOCK_SIZE":   Parameter("", "", "size of the refinement blocks in cells"),
     "BOUZIDI":                 Parameter("", "", "Bouzidi boundary at the wall, otherwise `BounceBack`"),
     "BOUZIDI_ENABLED":         Parameter("", "", "Bouzidi boundary at curved boundaries, otherwise `BounceBack`"),
+    "PARTIAL_SLIP_TUNER":      Parameter("", "", "blending of the partial slip boundary, from $0$ (no-slip) to $1$ (free slip)"),
+    "BOUNDARY_TYPE":           Parameter("", "", "boundary condition at the walls"),
+    "FLOW_TYPE":               Parameter("", "", "inlet and outlet, or periodic with a body force"),
+    "PERIODIC_BC":             Parameter("", "", "periodic channel instead of inlet and outlet"),
+    "VISCOSITY_MODEL":         Parameter("", "", "viscosity model: `NEWTONIAN` (0), `POWER_LAW` (1), `CASSON` (2), `CARREAU_YASUDA` (3)"),
+    "VTK_ENABLED":             Parameter("", "", "write the VTK output"),
+    "GNUPLOT_ENABLED":         Parameter("", "", "write the gnuplot output"),
+    "COMPUTE_ERROR":           Parameter("", "", "compute the error norms at every statistics output"),
+    "EOC":                     Parameter("", "", "run a convergence study over several resolutions"),
     "TUNER_PARAM":             Parameter("", "", "blending of the partial slip boundary, from $0$ (no-slip) to $1$ (free slip)"),
     "DYNAMICS_NAME":           Parameter("", "", "name of the dynamics"),
     "CASE_NUMBER":             Parameter("", "", "number of the benchmark case"),
@@ -345,6 +357,7 @@ parameterMap = {
     "PHYS_THERMAL_EXPANSION":  Parameter(r"\beta", r"\mathrm{1/K}", "thermal expansion coefficient"),
     "T_HOT":                   Parameter(r"T_\text{hot}", r"\mathrm{K}", "temperature of the hot wall"),
     "T_COLD":                  Parameter(r"T_\text{cold}", r"\mathrm{K}", "temperature of the cold wall"),
+    "T_PERTURB":               Parameter("", r"\mathrm{K}", "initial temperature of the perturbation cell"),
     "T_PERTURBATION":          Parameter("", r"\mathrm{K}", "initial temperature of the perturbation cell"),
     "CP_L":                    Parameter(r"c_{p,l}", "", "specific heat capacity of the liquid in lattice units"),
     "CP_S":                    Parameter(r"c_{p,s}", "", "specific heat capacity of the solid in lattice units"),
@@ -372,6 +385,8 @@ parameterMap = {
     "LATTICE_RELAXATION_TIME_PF": Parameter("", "", "relaxation time of the phase field, sets the mobility"),
     "RELAXATION_TIME_PF":      Parameter("", "", "relaxation time of the phase field, sets the mobility"),
     "AC_RELAXATION_TIME":      Parameter("", "", "relaxation time of the Allen–Cahn phase field, sets the mobility"),
+    "INTERFACE_WIDTH":         Parameter(r"W", "", "interface width in cells"),
+    "THETA":                   Parameter(r"\theta", r"\mathrm{rad}", "contact angle at the walls"),
     "THICKNESS":               Parameter(r"W", "", "interface width in cells"),
     "ALPHA":                   Parameter(r"\alpha", "", r"interface width of the free-energy model in lattice units, or NRTL non-randomness parameters $\alpha_{ij}$"),
     "KAPPA1":                  Parameter(r"\kappa_1", "", "surface tension parameter of component 1 in lattice units"),
@@ -409,6 +424,7 @@ parameterMap = {
     "PARTICLE_NUMBER":         Parameter("", "", "number of particles, counted during the setup"),
     "PARTICLE_CONCENTRATION":  Parameter("", "", "concentration of the particles"),
     "WANTED_PARTICLE_VOLUME_FRACTION": Parameter(r"\phi", "", "particle volume fraction"),
+    "FLUID_EXISTS":            Parameter("", "", "use a stored fluid solution, set to `false` if none exists"),
     "PARTICLE_TYPE":           Parameter("", "", "shape of the particles: spheres (0), cubes (1), limestones (2)"),
     "PARTICLE_DYNAMICS_SETUP": Parameter("", "", "setup of the particle dynamics and the wall capture"),
     "PARTICLE_CONTACT_MATERIAL": Parameter("", "", "contact material of the particles"),
@@ -521,11 +537,70 @@ parameterMap = {
 
 
 '''
-Returns the entry for a parameter or None. Parameters of subgroups
+Entries for single examples whose page uses its own notation, e.g. u_lid for
+the characteristic velocity of a cavity, or whose parameter differs in
+meaning, e.g. a surface tension in lattice units. The key is the directory
+of the example below examples/; it applies to its subdirectories as well.
+'''
+exampleParameterMap = {
+    "laminar/cavity2d": {
+        "PHYS_CHAR_LENGTH":    Parameter(r"L", r"\mathrm{m}", "side length of the cavity"),
+        "PHYS_CHAR_VELOCITY":  Parameter(r"u_\text{lid}", r"\mathrm{m/s}", "velocity of the lid"),
+    },
+    "laminar/cavity3d": {
+        "PHYS_CHAR_LENGTH":    Parameter(r"L", r"\mathrm{m}", "side length of the cavity"),
+        "PHYS_CHAR_VELOCITY":  Parameter(r"u_\text{lid}", r"\mathrm{m/s}", "velocity of the lid"),
+    },
+    "laminar/cavity3dBenchmark": {
+        "PHYS_CHAR_LENGTH":    Parameter(r"L", r"\mathrm{m}", "side length of the cavity"),
+    },
+    "laminar/poiseuille2d": {
+        "PHYS_CHAR_VELOCITY":  Parameter(r"u_\text{max}", r"\mathrm{m/s}", "maximum velocity of the Poiseuille profile"),
+        "DOMAIN_EXTENT":       Parameter(r"L \times H", r"\mathrm{m}", "length and height of the channel"),
+    },
+    "laminar/poiseuille3d": {
+        "PHYS_CHAR_VELOCITY":  Parameter(r"u_\text{max}", r"\mathrm{m/s}", "maximum velocity of the Poiseuille profile"),
+    },
+    "laminar/cylinder2d": {
+        "PHYS_CHAR_LENGTH":    Parameter(r"D", r"\mathrm{m}", "diameter of the cylinder"),
+        "DOMAIN_EXTENT":       Parameter(r"L \times H", r"\mathrm{m}", "length and height of the channel"),
+    },
+    "laminar/bstep2d": {
+        "PHYS_CHAR_LENGTH":    Parameter(r"2h", r"\mathrm{m}", "characteristic length $2 (H - S)$"),
+        "DOMAIN_EXTENT":       Parameter(r"L \times H", r"\mathrm{m}", "length and height of the channel"),
+    },
+    "laminar/bstep3d": {
+        "DOMAIN_EXTENT":       Parameter(r"L \times H \times W", r"\mathrm{m}", "size of the channel"),
+    },
+    "laminar/nonNewtonianPoiseuille3d": {
+        "DYNAMIC_VISCOSITY":   Parameter(r"\mu_0", r"\mathrm{Pa\,s}", "viscosity of the Newtonian model"),
+        "PRESSURE_DROP":       Parameter(r"G", r"\mathrm{Pa/m}", "pressure gradient"),
+        "DOMAIN_EXTENT":       Parameter(r"L \times D \times D", r"\mathrm{m}", "size of the pipe"),
+    },
+    "multiComponent/risingBubble2d": {
+        "PHYS_CHAR_LENGTH":    Parameter(r"D", r"\mathrm{m}", "bubble diameter"),
+        "LATTICE_RELAXATION_TIME": Parameter(r"\tau_l", "", "relaxation time of the liquid"),
+        "SURFACE_TENSION":     Parameter(r"\sigma", "", "surface tension in lattice units"),
+    },
+    "particles/bifurcation3d": {
+        "MAX_PHYS_T":          Parameter(r"T_f", r"\mathrm{s}", "simulated time of the fluid"),
+    },
+    "thermal/rayleighBenard2d": {
+        "DOMAIN_EXTENT":       Parameter(r"L_x \times H", r"\mathrm{m}", "size of the domain"),
+    },
+}
+
+
+'''
+Returns the entry for a parameter or None. Entries of the example (its
+directory below examples/) take precedence. Parameters of subgroups
 ("GROUP.PARAMETER") are looked up by their full name first and then by
 their last component.
 '''
-def lookup(name):
+def lookup(name, example=""):
+    for key, entries in exampleParameterMap.items():
+        if (example == key or example.startswith(key + "/")) and name in entries:
+            return entries[name]
     return parameterMap.get(name, parameterMap.get(name.split(".")[-1]))
 
 

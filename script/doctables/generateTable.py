@@ -19,7 +19,7 @@ libraryLattices   = Path(__file__).resolve().parents[2]/"src"/"descriptor"/"defi
 
 reSimple   = r'myCaseParameters\.set<\w+\s*>\(\s*(?:[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?|"(?:[^"\\]|\\.)*"|\{[\s\S]*?\})\s*\)\s*;'
 reSubgroup = r'myCaseParameters\["[^"]*"\]\s*\["[^"]*"\]\s*\.set<\w+\s*>\(\s*(?:[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?|"(?:[^"\\]|\\.)*"|\{[\s\S]*?\})\s*\)\s*;'
-reLambda   = r'myCaseParameters\.set<\w+\s*>\(\[\]\s*\([^)]*\)\s*(?:->\s*[\w:]+\s*)?\{[\s\S]*?\}\s*\)\s*;'
+reLambda   = r'myCaseParametersD?\s*\.\s*(?:template\s+)?set\s*<\s*(?:\w+::)*\w+\s*>\s*\(\s*\[\]\s*\([^)]*\)\s*(?:->\s*[\w:]+\s*)?\{[\s\S]*?\}\s*\)\s*;'
 reSetCall  = r'myCaseParametersD?\s*\.\s*(?:template\s+)?set\s*<\s*(?:\w+::)*(\w+)\s*>\s*\('
 reXmlFile  = r'"([^"]+\.xml)"'
 reXmlName  = r'XMLreader\s+(\w+)'
@@ -37,6 +37,10 @@ physConstants = {
 
 def main():
     filePath = Path(sys.argv[1]).resolve()
+    outPath = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else None
+    # directory of the example below examples/, for its entries in parameterMap.py
+    examplesDir = Path(__file__).resolve().parents[2]/"examples"
+    example = filePath.parent.relative_to(examplesDir).as_posix() if examplesDir in filePath.parents else ""
     content = readSources(filePath)
 
     # Get all simple parameters and their values
@@ -75,7 +79,7 @@ def main():
     # Get lambda calculated and evaluate them with the values found above
     lambdas = {}
     for m in re.findall(reLambda, content):
-        parameter = re.search(r'set<\s*(\w+)', m).group(1)
+        parameter = re.search(r'set\s*<\s*(?:\w+::)*(\w+)', m).group(1)
         lambdas[parameter] = m[m.find("{")+1:m.rfind("}")]
     # Parameters set with other arguments, such as expressions, booleans or enums,
     # are shown with their value as well
@@ -107,19 +111,20 @@ def main():
 
     # warn about parameters without an entry in parameterMap.py
     for row in rows:
-        if parameterMap.lookup(row["Parameter"]) is None:
+        if parameterMap.lookup(row["Parameter"], example) is None:
             print(f"Warning: {row['Parameter']} has no entry in parameterMap.py", file=sys.stderr)
 
     #pprint(rows)
-    table = renderTable(rows, attributeLattices(content))
+    table = renderTable(rows, attributeLattices(content), example)
     print(table)
-    writeToFile(table, filePath)
+    writeToFile(table, filePath, outPath)
 
 '''
-Renders the rows as a markdown table. For coupled problems, latticeOf maps
+Renders the rows as a markdown table, with the symbols, units and descriptions
+of parameterMap.py for the example. For coupled problems, latticeOf maps
 parameters to the lattices they are specific to, shown in a Lattice column
 '''
-def renderTable(rows, latticeOf={}):
+def renderTable(rows, latticeOf={}, example=""):
     withLattice = any(row["Parameter"] in latticeOf for row in rows)
     table = ""
     header = "|Parameter|" + ("Lattice|" if withLattice else "") + "Symbol|Value|Unit|Description|\n"
@@ -127,7 +132,7 @@ def renderTable(rows, latticeOf={}):
     table += header
     table += seperator
     for row in rows:
-        param = parameterMap.lookup(row["Parameter"])
+        param = parameterMap.lookup(row["Parameter"], example)
         symbol = parameterMap.formatSymbol(param)
         unit = parameterMap.formatUnit(param)
         description = param.description if param else ""
@@ -140,15 +145,14 @@ def renderTable(rows, latticeOf={}):
 
 
 '''
-Writes generated table into the doc directory of the example
+Writes generated table into the doc directory of the example, or to outPath
+if given, e.g. for a page that documents the programs of several directories
 '''
-def writeToFile(table, origFilePath: Path):
-    parent = origFilePath.parent
-    # leading underscore keeps quarto from rendering the table as a page
-    filename = "_ParameterTable.qmd"
-    docDir = parent/"doc"
-    docDir.mkdir(parents=True, exist_ok=True)
-    outPath = docDir/filename
+def writeToFile(table, origFilePath: Path, outPath: Path = None):
+    if outPath is None:
+        # leading underscore keeps quarto from rendering the table as a page
+        outPath = origFilePath.parent/"doc"/"_ParameterTable.qmd"
+    outPath.parent.mkdir(parents=True, exist_ok=True)
     with open(outPath, "w", encoding="utf-8") as f:
         f.write(table + "\n")
     print(f"Wrote table to {outPath}")
@@ -168,7 +172,24 @@ def readSources(cppPath: Path, seen=None):
         header = (cppPath.parent/include).resolve()
         if header.is_file() and examplesDir in header.parents and header not in seen:
             headers += readSources(header, seen) + "\n"
-    return headers + content
+    return renameSetupParameters(headers + content)
+
+'''
+Some examples set their parameters in a function such as
+setDefaultParameters(MyCase::ParametersD& params). Its set calls are renamed
+to myCaseParameters.set, so that they are found like those in main(). Other
+functions are left alone, since they write results during the simulation.
+'''
+def renameSetupParameters(content):
+    reSetup = r'\bset\w*Parameters\s*\(\s*(?:\w+::)*ParametersD\s*&\s*(\w+)\s*\)\s*\{'
+    for m in reversed(list(re.finditer(reSetup, content))):
+        depth, i = 1, m.end()
+        while i < len(content) and depth > 0:
+            depth += {"{": 1, "}": -1}.get(content[i], 0)
+            i += 1
+        body = re.sub(r'\b' + m.group(1) + r'\s*\.\s*(?:template\s+)?set\s*<', 'myCaseParameters.set<', content[m.end():i])
+        content = content[:m.end()] + body + content[i:]
+    return content
 
 '''
 Removes comments and line breaks from a value, e.g. of a matrix written over
