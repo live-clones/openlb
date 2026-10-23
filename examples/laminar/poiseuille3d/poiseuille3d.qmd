@@ -70,6 +70,29 @@ Case definition for the `poiseuille3d` example. The `FORCE` field holds the body
 :::
 
 The unit converter `UnitConverterFromResolutionAndRelaxationTime` derives the time step size from the resolution and the lattice relaxation time.
+The parameters are given in @tbl-poiseuille3d-params.
+
+| Parameter | Symbol | Value | Description |
+|---|---|---|---|
+| `FLOW_TYPE` | | `NON_FORCED` | inlet and outlet (`NON_FORCED`) or periodic with body force (`FORCED`) |
+| `BOUNDARY_TYPE` | | `INTERPOLATED` | boundary condition at the wall |
+| `RESOLUTION` | $N$ | $21$ | cells per pipe diameter $D$ |
+| `PHYS_CHAR_VELOCITY` | $u_\text{max}$ | $1\,\mathrm{m/s}$ | maximum velocity of the Poiseuille profile |
+| `PHYS_CHAR_DENSITY` | $\rho$ | $1\,\mathrm{kg/m^3}$ | density |
+| `PHYS_MAX_T` | $T$ | $20\,\mathrm{s}$ | upper limit of the simulated time |
+| `LENGTH` | $L$ | $2\,\mathrm{m}$ | length of the pipe |
+| `DIAMETER` | $D$ | $1\,\mathrm{m}$ | diameter of the pipe |
+| `REYNOLDS` | $Re$ | $10$ | Reynolds number $u_\text{max} D / \nu$ |
+| `LATTICE_RELAXATION_TIME` | $\tau$ | $0.8$ | lattice relaxation time |
+| `RESIDUUM` | | $10^{-5}$ | bound for the relative standard deviation of the average energy |
+| `PARTIAL_SLIP_TUNER` | | $0$ | blending of the partial slip boundary, from $0$ (no-slip) to $1$ (free slip) |
+| `EOC` | | `false` | run a convergence study over several resolutions |
+| `PHYS_CONVERGENCE_CHECK_T` | | $0.0125\,T = 0.25\,\mathrm{s}$ | time window of the convergence check |
+| `PHYS_STAT_ITER_T` | | $T/20 = 1\,\mathrm{s}$ | interval of the console statistics and the error norms |
+| `PHYS_VTK_ITER_T` | | $T/20 = 1\,\mathrm{s}$ | interval of the VTK output |
+| `PHYS_DELTA_X` | $\Delta x$ | $D / N$ | lattice spacing, derived from the resolution |
+
+: Parameters of `poiseuille3d`, as set in `setDefaultParameters()` in `case.h`. {#tbl-poiseuille3d-params}
 
 #### Validation
 
