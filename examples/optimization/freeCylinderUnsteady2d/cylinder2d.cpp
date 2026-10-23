@@ -65,7 +65,6 @@ struct DOMAIN_EXTENT_Y               : public descriptors::FIELD_BASE<1> { };
 struct CENTER_CYLINDER_X             : public descriptors::FIELD_BASE<1> { };
 struct CENTER_CYLINDER_Y             : public descriptors::FIELD_BASE<1> { };
 struct AVERAGING_START_FRACTION      : public descriptors::FIELD_BASE<1> { };
-struct RAMP_UP_UPDATE                : public descriptors::FIELD_BASE<1> { };
 struct RAMP_UP_END_FRACTION          : public descriptors::FIELD_BASE<1> { };
 struct ADJOINT_RAMP_UP_UPDATE        : public descriptors::FIELD_BASE<1> { };
 struct ADJOINT_RAMP_UP_END_FRACTION  : public descriptors::FIELD_BASE<1> { };
@@ -243,13 +242,13 @@ void setTemporalValues(CASE& myCase,
   auto& lattice    = myCase.getLattice(NavierStokes{});
   auto& geometry   = myCase.getGeometry();
 
-  const T maxPhysT   = parameters.template get<parameters::MAX_PHYS_T>();
+  const T maxPhysT   = parameters.template get<parameters::PHYS_MAX_T>();
 
   if (myCase.hasName(Controlled{}) || myCase.hasName(Derivatives{})) {
     std::size_t iTmaxStart = lattice.getUnitConverter().getLatticeTime(
       maxPhysT*parameters.template get<parameters::RAMP_UP_END_FRACTION>());
     std::size_t iTupdate   = lattice.getUnitConverter().getLatticeTime(
-      parameters.template get<parameters::RAMP_UP_UPDATE>());
+      parameters.template get<parameters::RAMP_UP_T>());
     if (iT % iTupdate == 0 && iT <= iTmaxStart) {
       T frac{};
       PolynomialStartScale<T,std::size_t>(iTmaxStart, T(1))(&frac, &iT);
@@ -306,7 +305,7 @@ void getResults(CASE& myCase,
 
   const UnitConverter<T,DESCRIPTOR>& converter = lattice.getUnitConverter();
   const std::size_t statIter = converter.getLatticeTime(parameters.template get<parameters::PHYS_STAT_ITER_T>());
-  const std::size_t iTstartAvg = converter.getLatticeTime(parameters.template get<parameters::MAX_PHYS_T>() *
+  const std::size_t iTstartAvg = converter.getLatticeTime(parameters.template get<parameters::PHYS_MAX_T>() *
                                                           parameters.template get<parameters::AVERAGING_START_FRACTION>());
   if (iT == iTstartAvg) {
     lattice.setProcessingContext(ProcessingContext::Evaluation);
@@ -509,9 +508,9 @@ void simulate(CASE& myCase){
   using T = typename CASE::value_t;
   auto& parameters = myCase.getParameters();
   auto& converter = myCase.getLattice(NavierStokes{}).getUnitConverter();
-  const T physMaxT = parameters.template get<parameters::MAX_PHYS_T>();
+  const T physMaxT = parameters.template get<parameters::PHYS_MAX_T>();
   const std::size_t iTmax = converter.getLatticeTime(physMaxT);
-  const std::size_t iTstartAvg = converter.getLatticeTime(parameters.template get<parameters::MAX_PHYS_T>() *
+  const std::size_t iTstartAvg = converter.getLatticeTime(parameters.template get<parameters::PHYS_MAX_T>() *
                                                           parameters.template get<parameters::AVERAGING_START_FRACTION>());
 
   clout << "starting simulation..." << std::endl;
@@ -878,9 +877,9 @@ void sampleAveragedDerivativesWithADf(MyADfCase& myCase) {
   T porosity = projection::permeabilityToPorosity(permeability, converter);
   fields::set<ControlledField>(lattice, geometry.getMaterialIndicator({5}), porosity);
 
-  const T physMaxT = parameters.template get<parameters::MAX_PHYS_T>();
+  const T physMaxT = parameters.template get<parameters::PHYS_MAX_T>();
   const std::size_t iTmax = converter.getLatticeTime(physMaxT);
-  const std::size_t iTstartAvg = converter.getLatticeTime(parameters.template get<parameters::MAX_PHYS_T>() *
+  const std::size_t iTstartAvg = converter.getLatticeTime(parameters.template get<parameters::PHYS_MAX_T>() *
                                                           parameters.template get<parameters::AVERAGING_START_FRACTION>());
 
   clout << "starting simulation..." << std::endl;
@@ -1017,9 +1016,9 @@ void compareAveragedGradients(MyOptiCase& optiCase) {
   T frac = myCaseParameters.template get<parameters::AVERAGING_START_FRACTION>();
 
   std::cout << "Averaging start fraction: " << std::setprecision(16) << frac << std::endl;
-  const T physMaxT = myCaseParameters.template get<parameters::MAX_PHYS_T>();
+  const T physMaxT = myCaseParameters.template get<parameters::PHYS_MAX_T>();
   const std::size_t iTmax = converter.getLatticeTime(physMaxT);
-  const std::size_t iTstartAvg = converter.getLatticeTime(myCaseParameters.template get<parameters::MAX_PHYS_T>() *
+  const std::size_t iTstartAvg = converter.getLatticeTime(myCaseParameters.template get<parameters::PHYS_MAX_T>() *
                                                           myCaseParameters.template get<parameters::AVERAGING_START_FRACTION>());
   std::cout << "Discrete averaging time steps: " << iTmax - iTstartAvg << std::endl;
 
@@ -1057,33 +1056,33 @@ int main(int argc, char* argv[])
   MyCase::ParametersD myCaseParameters;
   {
     using namespace olb::parameters;
-    myCaseParameters.set<RESOLUTION>(21);
-    myCaseParameters.set<REYNOLDS >(100.);
-    myCaseParameters.set<MAX_PHYS_T>(300.);
-    myCaseParameters.set<DOMAIN_EXTENT_X>(3.6);
-    myCaseParameters.set<DOMAIN_EXTENT_Y>(.81);
-    myCaseParameters.set<PHYS_CHAR_VELOCITY>(0.2);
-    myCaseParameters.set<LATTICE_RELAXATION_TIME>(0.55);
-    myCaseParameters.set<PHYS_CHAR_DENSITY>(1.0);
-    myCaseParameters.set<RADIUS_CYLINDER>(0.05);
-    myCaseParameters.set<CENTER_CYLINDER_X>(1.2);
-    myCaseParameters.set<CENTER_CYLINDER_Y>(0.4);
-    myCaseParameters.set<PHYS_VTK_ITER_T>(10);
-    myCaseParameters.set<PHYS_STAT_ITER_T>(2.5);
-    myCaseParameters.set<AVERAGING_START_FRACTION>(0.8);
-    myCaseParameters.set<RAMP_UP_UPDATE>(0.01);
-    myCaseParameters.set<RAMP_UP_END_FRACTION>(0.4);
-    myCaseParameters.set<ADJOINT_RAMP_UP_UPDATE>(0.01);
+    myCaseParameters.set<RESOLUTION                  >(21);
+    myCaseParameters.set<REYNOLDS                    >(100.);
+    myCaseParameters.set<PHYS_MAX_T                  >(300.);
+    myCaseParameters.set<DOMAIN_EXTENT_X             >(3.6);
+    myCaseParameters.set<DOMAIN_EXTENT_Y             >(.81);
+    myCaseParameters.set<PHYS_CHAR_VELOCITY          >(0.2);
+    myCaseParameters.set<LATTICE_RELAXATION_TIME     >(0.55);
+    myCaseParameters.set<PHYS_CHAR_DENSITY           >(1.0);
+    myCaseParameters.set<RADIUS_CYLINDER             >(0.05);
+    myCaseParameters.set<CENTER_CYLINDER_X           >(1.2);
+    myCaseParameters.set<CENTER_CYLINDER_Y           >(0.4);
+    myCaseParameters.set<PHYS_VTK_ITER_T             >(10);
+    myCaseParameters.set<PHYS_STAT_ITER_T            >(2.5);
+    myCaseParameters.set<AVERAGING_START_FRACTION    >(0.8);
+    myCaseParameters.set<RAMP_UP_T                   >(0.01);
+    myCaseParameters.set<RAMP_UP_END_FRACTION        >(0.4);
+    myCaseParameters.set<ADJOINT_RAMP_UP_UPDATE      >(0.01);
     myCaseParameters.set<ADJOINT_RAMP_UP_END_FRACTION>(0.5);
-    myCaseParameters.set<SAMPLE_POS>({1.2, 0.45});
-    myCaseParameters.set<INITIAL_CONTROL_SCALAR>(1.e-6);
-    myCaseParameters.set<CONTROL_SHIFT>(1.e-10);
-    myCaseParameters.set<NUMBER_SAMPLES>(16);
-    myCaseParameters.set<OBJECTIVE_DOMAIN_X>(2.2);
-    myCaseParameters.set<OBJECTIVE_DOMAIN_Y>(0.8);
-    myCaseParameters.set<VELOCITY_SAMPLING_POS_X>(2.4);
-    myCaseParameters.set<VELOCITY_SAMPLING_POS_Y>(0.4);
-    myCaseParameters.set<OBJECTIVE_TYPE>(ObjectiveType::FAR_FIELD_DRAG);
+    myCaseParameters.set<SAMPLE_POS                  >({1.2, 0.45});
+    myCaseParameters.set<INITIAL_CONTROL_SCALAR      >(1.e-6);
+    myCaseParameters.set<CONTROL_SHIFT               >(1.e-10);
+    myCaseParameters.set<NUMBER_SAMPLES              >(16);
+    myCaseParameters.set<OBJECTIVE_DOMAIN_X          >(2.2);
+    myCaseParameters.set<OBJECTIVE_DOMAIN_Y          >(0.8);
+    myCaseParameters.set<VELOCITY_SAMPLING_POS_X     >(2.4);
+    myCaseParameters.set<VELOCITY_SAMPLING_POS_Y     >(0.4);
+    myCaseParameters.set<OBJECTIVE_TYPE              >(ObjectiveType::FAR_FIELD_DRAG);
   }
   auto myADfCaseParameters = myCaseParameters.copyAs<MyADfCase::value_t>();
 

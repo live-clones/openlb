@@ -42,8 +42,6 @@
 
 #include "case.h"
 
-// simulation method as former main method, runs the simulation for the parameter N
-// decided whether eoc anlysis or not
 int main( int argc, char* argv[] )
 {
   OstreamManager clout(std::cout,"simulatePoiseuille");
@@ -59,7 +57,7 @@ int main( int argc, char* argv[] )
     myCaseParameters.set<PHYS_CHAR_VELOCITY>(1.0);
     myCaseParameters.set<REYNOLDS>(10);
     myCaseParameters.set<LATTICE_RELAXATION_TIME>(0.8);
-    myCaseParameters.set<MAX_PHYS_T>(30.);
+    myCaseParameters.set<PHYS_MAX_T>(30.);
     myCaseParameters.set<PHYS_CHAR_DENSITY>(1.0);
     myCaseParameters.set<TUNER_PARAM>(0.5);
 
@@ -72,32 +70,29 @@ int main( int argc, char* argv[] )
     myCaseParameters.set<VTK_ENABLED>(true);
     myCaseParameters.set<GNUPLOT_ENABLED>(true);
     myCaseParameters.set<COMPUTE_ERROR>(true);
+    myCaseParameters.set<EOC>(false);
 
-    myCaseParameters.set<PHYS_VTK_ITER_T>([](MyCase::ParametersD& p) {
-      return p.get<MAX_PHYS_T>()/20.;
+    myCaseParameters.set<PHYS_VTK_ITER_T>([] (MyCase::ParametersD& p) {
+      return p.get<PHYS_MAX_T>()/20.;
     });
 
-    myCaseParameters.set<PHYS_STAT_ITER_T>([](MyCase::ParametersD& p) {
-      return p.get<MAX_PHYS_T>()/20.;
+    myCaseParameters.set<PHYS_STAT_ITER_T>([] (MyCase::ParametersD& p) {
+      return p.get<PHYS_MAX_T>()/20.;
     });
 
   }
 
-  /// === Step 3: Create Mesh ===
-  Mesh mesh = createMesh(myCaseParameters);
-
-  /// === Step 4: Create Case ===
-  MyCase myCase(myCaseParameters, mesh);
-
-  /// === Step 5: Prepare Geometry ===
-  prepareGeometry(myCase);
-
-  /// === Step 6: Prepare Lattice ===
-  prepareLattice(myCase);
-
-  /// === Step 7: Set Initial Conditions ===
-  setInitialValues(myCase);
-
-  /// === Step 8: Simulate ===
-  simulate(myCase);
+  if (myCaseParameters.get<parameters::EOC>()) {
+    // Convergence study: one simulation per resolution, the error plot
+    // tmp/gnuplotData/error.png collects the errors of all of them
+    myCaseParameters.set<parameters::VTK_ENABLED>(false);
+    for (int resolution : {30, 50, 70, 100}) {
+      myCaseParameters.set<parameters::RESOLUTION>(resolution);
+      myCaseParameters.set<parameters::CONVERGED>(false);
+      run(myCaseParameters);
+    }
+  }
+  else {
+    run(myCaseParameters);
+  }
 }

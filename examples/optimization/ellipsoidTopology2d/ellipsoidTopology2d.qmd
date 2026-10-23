@@ -100,7 +100,11 @@ $$ {#eq-G}
 The gradient of the original objective gradient $\frac{\mathrm{d} \J}{\mathrm{d} d(\boldsymbol{x}_i)}$ is 
 computed using the AHLBM. But pointwise sensitivities computed on a regular lattice are prone to numerical instabilities that manifest as
 checkerboard density patterns [@sigmund1998numerical]. To regularize the problem, we apply the porosity-weighted sensitivity
+<<<<<<< HEAD
 filter of Sigmund and Bruns and Tortorelli [@sigmund200199line] [@bruns2001topology].
+=======
+filter of Sigmund and Bruns and Tortorelli [@sigmund200199line; @bruns2001topology].
+>>>>>>> origin/master
 
 $$
   \widehat{\frac{\mathrm{d} \J}{\mathrm{d} d_i}} =
@@ -139,7 +143,11 @@ $$
 
 Update scheme subsequently clipped to $(0, 1]$. Here $\eta \in (0,1]$ is a damping exponent 
 (commonly $\eta = 1/2$) and $m$ is a move limit bounding the per-iteration change in $d$, 
+<<<<<<< HEAD
 both standard stabilization devices in the OC [@sigmund200199line] [@andreassen201188line]. The $\lambda$ can be determined using the bisection
+=======
+both standard stabilization devices in the OC [@sigmund200199line; @andreassen201188line]. The $\lambda$ can be determined using the bisection
+>>>>>>> origin/master
 method:
 
 $$
@@ -148,7 +156,11 @@ $$
 
 The resulting average porosity is monotonically decreasing in $\lambda$, the constraint
 $\overline{d}(\lambda) = \bar{d}_{\text{target}}$ admits a unique
+<<<<<<< HEAD
 solution that is found by bisection [@sigmund200199line] [@andreassen201188line]. Because $\lambda$ can span several
+=======
+solution that is found by bisection [@sigmund200199line; @andreassen201188line]. Because $\lambda$ can span several
+>>>>>>> origin/master
 orders of magnitude, the bisection is performed on a logarithmic
 scale using the geometric mean $\lambda_{\text{mid}} =
 \sqrt{\lambda_{\text{lo}}\lambda_{\text{hi}}}$ rather than the
@@ -175,6 +187,7 @@ arithmetic mean.
 
 ##### Simulation result
 
+<<<<<<< HEAD
 The porosity field over optimization steps is shown in @fig-result.
 
 ::: {.content-visible when-format="html"}
@@ -184,3 +197,8 @@ The porosity field over optimization steps is shown in @fig-result.
 ::: {.content-visible when-format="pdf"}
 ![The porosity field at the optimum](/examples/optimization/ellipsoidTopology2d/doc/fig/result_final.png){#fig-result width="60%"}
 :::
+=======
+::: {.content-visible when-format="html"}
+![The optimization result](/examples/optimization/ellipsoidTopology2d/doc/fig/ellipsoid.gif){#gif-ellipsoid width="80%"}
+:::
+>>>>>>> origin/master

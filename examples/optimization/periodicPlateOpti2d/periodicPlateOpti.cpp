@@ -44,9 +44,9 @@ int main(int argc, char* argv[])
     myCaseParameters.set<PHYS_CHAR_LENGTH>(1.0);
     myCaseParameters.set<DOMAIN_EXTENT>({1.0, 1.0});
     myCaseParameters.set<ORIGIN>({0.0, 0.0});
-    myCaseParameters.set<MAX_PHYS_T>(10);
-    myCaseParameters.set<IT_LOG_PSEUDO_TIME>(1000);
-    myCaseParameters.set<IT_VTK_PSEUDO_TIME>(1000);
+    myCaseParameters.set<PHYS_MAX_T>(10);
+    myCaseParameters.set<LATTICE_LOG_ITER_T>(1000);
+    myCaseParameters.set<LATTICE_VTK_ITER_T>(1000);
     myCaseParameters.set<CONV_ITER>(10);
     myCaseParameters.set<CONV_VALUE>(1);
     myCaseParameters.set<CONVERGENCE_PRECISION>(1e-7);

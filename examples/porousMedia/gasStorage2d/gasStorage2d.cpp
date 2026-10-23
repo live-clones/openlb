@@ -59,7 +59,6 @@ struct ARRAY_NAME : public descriptors::TYPED_FIELD_BASE<std::string,1> { };
 struct LATTICE_RELAXATION_TIME_PF : public descriptors::FIELD_BASE<1> { };
 struct INLET_LENGTH_F : public descriptors::FIELD_BASE<1> { };
 struct OUTLET_LENGTH_F : public descriptors::FIELD_BASE<1> { };
-struct PRESSURE_DROP : public descriptors::FIELD_BASE<1> { };
 struct SCALE : public descriptors::FIELD_BASE<1> { };
 struct INLET_LENGTH : public descriptors::FIELD_BASE<1> { };
 struct OUTLET_LENGTH : public descriptors::FIELD_BASE<1> { };
@@ -480,7 +479,7 @@ void simulate(MyCase& myCase)
   auto& sLatticeAC = myCase.getLattice(Component1{});
 
   const std::size_t iTmax = myCase.getLattice(NavierStokes{}).getUnitConverter().getLatticeTime(
-    parameters.get<parameters::MAX_PHYS_T>());
+    parameters.get<parameters::PHYS_MAX_T>());
 
   util::Timer<T> timer(iTmax, myCase.getGeometry().getStatistics().getNvoxel());
   timer.start();
@@ -529,28 +528,28 @@ int main(int argc, char* argv[])
   MyCase::ParametersD myCaseParameters;
   {
     using namespace olb::parameters;
-    myCaseParameters.set<RESOLUTION     >(1000);               // resolution inlet [lattice units]
-    myCaseParameters.set<VTI_INPUT      >("gasStorage2d.vti"); // vti file name
-    myCaseParameters.set<ARRAY_NAME     >("Tiff Scalars");     // data array name
+    myCaseParameters.set<RESOLUTION                >(1000);               // resolution inlet [lattice units]
+    myCaseParameters.set<VTI_INPUT                 >("gasStorage2d.vti"); // vti file name
+    myCaseParameters.set<ARRAY_NAME                >("Tiff Scalars");     // data array name
     myCaseParameters.set<LATTICE_RELAXATION_TIME   >(0.52);    // tau liquid [lattice units]
     myCaseParameters.set<LATTICE_RELAXATION_TIME_PF>(0.8);     // tau mobility [lattice units]
-    myCaseParameters.set<INLET_LENGTH_F  >(0.1);     // length of inlet region; % of total length []
-    myCaseParameters.set<OUTLET_LENGTH_F >(0.1);     // length of outlet region; % of total length []
-    myCaseParameters.set<PRESSURE_DROP  >(50000.);  // pressure drop [physical units]
-    myCaseParameters.set<RHO_LIQUID     >(992.);    // liquid density [physical units]
-    myCaseParameters.set<RHO_VAPOR      >(7.1);     // gas density [physical units]
-    myCaseParameters.set<NU_LIQUID      >(5.5e-7);  // liquid kinematic viscosity [physical units]
-    myCaseParameters.set<NU_VAPOR       >(1.34e-6); // gas kinematic viscosity [physical units]
-    myCaseParameters.set<SURFACE_TENSION>(0.072);   // surface tension [physical units]
-    myCaseParameters.set<C_RHO          >(500.);    // conversion factor density [physical units]
+    myCaseParameters.set<INLET_LENGTH_F            >(0.1);     // length of inlet region; % of total length []
+    myCaseParameters.set<OUTLET_LENGTH_F           >(0.1);     // length of outlet region; % of total length []
+    myCaseParameters.set<PRESSURE_DROP             >(50000.);  // pressure drop [physical units]
+    myCaseParameters.set<RHO_LIQUID                >(992.);    // liquid density [physical units]
+    myCaseParameters.set<RHO_VAPOR                 >(7.1);     // gas density [physical units]
+    myCaseParameters.set<NU_LIQUID                 >(5.5e-7);  // liquid kinematic viscosity [physical units]
+    myCaseParameters.set<NU_VAPOR                  >(1.34e-6); // gas kinematic viscosity [physical units]
+    myCaseParameters.set<SURFACE_TENSION           >(0.072);   // surface tension [physical units]
+    myCaseParameters.set<C_RHO                     >(500.);    // conversion factor density [physical units]
     myCaseParameters.set<parameters::THETA>(M_PI*40./180.); // contact angle [radians]
-    myCaseParameters.set<MAX_PHYS_T     >(0.012);   // max simulation time [physical units]
+    myCaseParameters.set<PHYS_MAX_T      >(0.012);   // max simulation time [physical units]
     myCaseParameters.set<PHYS_VTK_ITER_T >(0.012/4000.);   // write simulation output [physical units]
     myCaseParameters.set<PHYS_STAT_ITER_T>(0.012/4000.);   // simulation statistics time [physical units]
     myCaseParameters.set<parameters::INTERFACE_WIDTH>(6.); // resolution inlet [lattice units]
 
     myCaseParameters.set<SCALE>(0.0000004); // scale down of vti to physical size []
-    myCaseParameters.set<DOMAIN_EXTENT>([](MyCase::ParametersD& p) {
+    myCaseParameters.set<DOMAIN_EXTENT>([] (MyCase::ParametersD& p) {
       std::string vtiFile = p.get<VTI_INPUT>();
       std::string arrayName = p.get<ARRAY_NAME>();
       BlockVTIreader2D<T,T> vtiReader( vtiFile, arrayName );
@@ -562,11 +561,11 @@ int main(int argc, char* argv[])
       Vector<T, 2> extentSamplePhys = {deltaRsample * T(extentSample[0]), deltaRsample * T(extentSample[1])};
       return extentSamplePhys;
     });
-    myCaseParameters.set<INLET_LENGTH>([](MyCase::ParametersD& p) {
+    myCaseParameters.set<INLET_LENGTH>([] (MyCase::ParametersD& p) {
       Vector extent = p.get<DOMAIN_EXTENT>();
       return extent[0]*p.get<INLET_LENGTH_F>();
     });
-    myCaseParameters.set<OUTLET_LENGTH>([](MyCase::ParametersD& p) {
+    myCaseParameters.set<OUTLET_LENGTH>([] (MyCase::ParametersD& p) {
       Vector extent = p.get<DOMAIN_EXTENT>();
       return extent[0]*p.get<OUTLET_LENGTH_F>();
     });
