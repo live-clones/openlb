@@ -50,11 +50,13 @@ fi
 # directory. Pages are grouped by the directory of the category they sit in
 # and, within a group, ordered from the shallowest to the deepest, so that an
 # overview page such as linearElasticity/linearElasticity.qmd is emitted before
-# the sub-examples it introduces. Files starting with an underscore, such as
-# doc/_ParameterTable.qmd, are partials included by a page, not pages.
+# the sub-examples it introduces. Partials such as the generated
+# doc/_ParameterTable.qmd are included by their page and are not pages of their
+# own, so files in an example's doc/ directory and files starting with _ are
+# skipped.
 category_docs() {
   local dir="$1" doc
-  find "$dir" -mindepth 2 -name '*.qmd' ! -name '_*' | while IFS= read -r doc; do
+  find "$dir" -mindepth 2 -name '*.qmd' -not -name '_*' -not -path '*/doc/*' | while IFS= read -r doc; do
     printf '%s\n' "${doc#"$dir"}"
   done | awk -F/ '{ printf "%s\t%d\t%s\n", $1, NF, $0 }' \
        | sort -t"$(printf '\t')" -k1,1 -k2,2n -k3,3 \
