@@ -77,3 +77,7 @@ script/meshing/tests/test_outputs/
 *iteration_log.txt
 *.p
 *.matrix
+
+# Quarto output of example pages rendered on their own
+/examples/**/*.html
+/examples/**/*_files/
