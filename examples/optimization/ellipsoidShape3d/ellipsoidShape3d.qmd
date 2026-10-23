@@ -32,7 +32,7 @@ $$
 $$
 
 where $states$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^3$ and pressure $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
-, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^3$ is external force. The radius of the
+, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^3$ is external force, $\nu$ is viscosity. The radius of the
 ellipsoid along the y- and z-axes $(r_y, r_z) \in [0.01,0.19]^{2}$ will be used as control variables, i.e., $\alpha = \alpha(\boldsymbol{x},r_y,r_z)$. 
 Specifically, the porosity $d$ within the ellipsoidal region is set to zero, meaning that the region is treated as solid.
 The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
@@ -41,7 +41,7 @@ The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
 
 ---
 
-In this section, the free flow around an obstacle is simulated for the 3D cases in the steady laminar
+The free flow around an obstacle is simulated for the 3D cases in the steady laminar
 regime, as illustrated in @fig-domain-opti, is investigated.
 
 ![The domain and boundary conditions](/examples/optimization/ellipsoidShape3d/doc/fig/domain.jpg){#fig-domain-opti width="60%"}
@@ -69,10 +69,10 @@ It consists of the following key components.
 
 | Components | Setting | Description |
 |---|---|---|
-| physical constraint | HNSE | The homogenized Navier–Stokes equations discretized by HLBM |
-| control variables | $(r_y, r_z)$ | The radius of the ellipsoid along the y- and z-axes |
+| physical constraint | HNSE | the homogenized Navier–Stokes equations discretized by HLBM |
+| control variables | $(r_y, r_z)$ | the radius of the ellipsoid along the y- and z-axes |
 | objective | dissipation $\varepsilon$ (include viscos dissipation $\varepsilon^\text{viscos}$ and porous dissipation $\varepsilon^\text{porous}$) | @eq-J |
-| gradient computation | AD | Automatic differentiation (AD), a differentiation method based on symbolic computation |
+| gradient computation | AD | automatic differentiation (AD), a differentiation method based on symbolic computation |
 | optimizer | optimizerLBFGS | L-BFGS is a quasi-Newton optimization method that is well suited for high-dimensional, smooth, unconstrained optimization problems |
 
 where $\J$ is:

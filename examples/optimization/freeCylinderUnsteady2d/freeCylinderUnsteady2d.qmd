@@ -4,10 +4,97 @@ documentation-state: todo
 
 ### freeCylinderUnsteady2d
 
-<!-- TODO: describe this example. -->
+The setup follows [freeCylinder2d](/examples/optimization/freeCylinder2d/freeCylinder2d.qmd).
+The main changes involve the use of unsteady flow simulations ($Re = 100$) and the mean-flow adjoint method for gradient computation.
+
+This case is about an cylinder obstacle topology optimization problem with a volume constraint, using gradients computed by
+the adjoint HLBM and the OC optimizer based on the optimality criteria method. The primal flow is computed using HLBM, and permeability
+is used as the control variable.
+For given in- and outlets at the left and at the right side of a free space and periodic boundary
+on the lateral walls, The gradients at the sample positions around cylinder need to be compared.
+The objective functions are whether dissipation, far-field drag, or drag.
+General PDEs-constrained gradient-based optimization problem:
+
+$$
+\min_{\ctr} \J(\f, \ctr) \quad \text{s.t.} \quad \G(\f, \ctr) = 0
+$$
+
+where $\f$ referres to the $states$ and $\ctr$ to the $controls$.
+
+#### Primal flow simulation (physical constraint)
+
+---
+
+The primal flow is governed by homogenized Navier–Stokes equations (HNSE):
+
+$$
+\G(\f,\ctr)=
+\begin{cases}
+\nabla \cdot \vel \quad \text{in} \quad \Omega \times I \\
+\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel + K(\alpha)^{-1} \cdot \vel +\frac{1}{\rho} \nabla p - \boldsymbol{F} \quad \text{in} \quad \Omega \times I \\
+\end{cases}
+$$
+
+where $states$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^2$ and pressure $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
+, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, which is as control variables $K(\alpha) = K$ used. $\boldsymbol{F} \in \mathbb{R}^2$ is external force,
+$\nu$ is viscosity.
+The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
+
+##### Geometry and boundary conditions
+
+---
+
+The flow in pipe is simulated for the 2D cases in the steady laminar
+regime $Re = 100$, as illustrated in @fig-domain-opti, is investigated.
+
+![The domain with material number](/examples/optimization/freeCylinder2d/doc/fig/domain.jpg){#fig-domain-opti width="80%"}
 
 #### Parameters
+
+---
 
 {{< include /examples/optimization/freeCylinderUnsteady2d/_ParameterTable.qmd >}}
 
 : Parameters of `freeCylinderUnsteady2d`. {#tbl-freeCylinderUnsteady2d-params}
+
+The flow domain is $\Omega_1$.
+At the inflow $\Gamma_3$, a Dirichlet velocity boundary condition and at the outlet $\Gamma_4$ a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied. On 
+the lateral walls, periodic boundary conditions are applied.
+Besides that, $\Omega_6$ changes its position when the far-field drag is used as the objective function, i.e.,
+`OBJECTIVE_DOMAIN_X` is $2*\Delta x$, `OBJECTIVE_DOMAIN_Y` stay the same, and its center is shifted $0.5$ to the right in the vertical direction.
+All the aforementioned subdomains and boundaries together constitute the computational domain $\Omega$.
+
+#### Optimization problem setup
+
+---
+
+This topology optimization problem is a classic gradient-based optimization problem constrained by PDEs.
+It consists of the following key components except optimizer.
+
+| Components | Setting | Description |
+|---|---|---|
+| physical constraint | HNSE | The homogenized Navier–Stokes equations discretized by HLBM |
+| control variables | permeability $K$ | $K \in (0, \infty)^n$, $n \in 	\mathbb{N}^+$ is the total number of lattices |
+| objective 1 | dissipation $\varepsilon$ (include viscos dissipation $\varepsilon_\text{viscos}$ and porous dissipation $\varepsilon_\text{porous}$) | @eq-J1 |
+| objective 2 | far-field drag $F_\text{FFA}$ | @eq-J2 |
+| objective 3 | drag $F_\text{Drag}$ | @eq-J3 |
+| gradient computation | Mean-Flow Adjoint | The time averaged adjoint homogenized LBM, which is commonly used to compute objective gradients for unsteady case |
+
+$\J_1$ is:
+
+$$
+\J_1 = \sum_{\boldsymbol{x}_i \in \Omega_{5,6}} (\varepsilon_\text{viscos}(\boldsymbol{x}_i)+\varepsilon_\text{porous}(\boldsymbol{x}_i)+R(\alpha_i)) \Delta x^2
+$$ {#eq-J1}
+
+$\J_2$ is:
+
+$$
+\J_2 = \sum_{\boldsymbol{x}_i \in \Omega_{6}} F_\text{FFA}(\boldsymbol{x}_i) \Delta x^2
+$$ {#eq-J2}
+
+$\J_3$ is:
+
+$$
+\J_3 = \sum_{\boldsymbol{x}_i \in \Omega_{5}} F_\text{Drag}(\boldsymbol{x}_i) \Delta x^2
+$$ {#eq-J3}
+
