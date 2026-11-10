@@ -1,3 +1,89 @@
 ### naturalConvectionOpti2d
 
-<!-- TODO: describe this example. -->
+This case validates the adjoint gradient computation for thermally coupled flows in a differentially heated square cavity.
+
+The parameter identification problem in the current case is formulated as an inverse optimization problem where the deviation
+between a reference velocity field and the velocity field of the numerical model is the target entity of the minimization problem.
+The fluid flow is driven by natural convection, which is modeled by the Boussinesq approximation. The thermal expansion coefficient
+is used as the control variable. Instead of solving the full optimization problem, the gradient of the objective with respect to the
+thermal expansion coefficient is computed once with the adjoint lattice Boltzmann method and compared with the gradient computed
+by a forward difference quotient.
+General PDEs-constrained gradient-based optimization problem:
+
+$$
+\min_{\ctr} \J(\f, \ctr) \quad \text{s.t.} \quad \G(\f, \ctr) = 0
+$$
+
+where $\f$ referres to the $states$ and $\ctr$ to the $controls$.
+
+#### Primal flow simulation (physical constraint)
+
+---
+
+The primal flow is governed by the incompressible Navier–Stokes equations (NSE), which are two-way coupled with an advection–diffusion equation (ADE) for the temperature by the Boussinesq approximation:
+
+$$
+\G(\f,\ctr)=
+\begin{cases}
+\nabla \cdot \vel \quad \text{in} \quad \Omega \times I \\
+\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel +\frac{1}{\rho} \nabla p - g \beta (T - T_{\text{cold}}) \boldsymbol{e}_y \quad \text{in} \quad \Omega \times I \\
+\partial_t T - \kappa \Delta T + (\vel \cdot \nabla) T \quad \text{in} \quad \Omega \times I \\
+\end{cases}
+$$
+
+where $states$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^2$, pressure $p \colon \Omega \times I \rightarrow \mathbb{R}$
+and temperature $T \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$. $\beta$ is the thermal expansion coefficient, which is used as the control variable $\ctr = \beta$.
+$g$ is the gravitational acceleration, $\boldsymbol{e}_y$ is the unit vector in the vertical direction, $\nu$ is viscosity, $\rho$ is density and $\kappa = k / (\rho c_p)$ is the thermal diffusivity with thermal conductivity $k$ and heat capacity $c_p$.
+The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
+
+##### Geometry and boundary conditions
+
+---
+
+@fig-domain-naturalConvection illustrates the differentially heated square cavity.
+
+![The geometry of the square cavity](/examples/optimization/naturalConvectionOpti2d/doc/fig/domain.jpg){#fig-domain-naturalConvection width="60%"}
+
+| Parameter | Type | Default | Meaning |
+|---|---|---|---|
+| `ORIGIN` | `Vector<double,2>` | `{0., 0.}` | lower left corner of the fluid domain $\Omega_1$ |
+| `PHYS_CHAR_LENGTH` | `double` | $L = \left( \frac{\mathrm{Ra} \, \nu^2}{\mathrm{Pr} \, g \, (T_{\text{hot}} - T_{\text{cold}}) \, \beta} \right)^{1/3} \approx 0.0213$ | physical side length of the square cavity, computed from the Rayleigh number |
+| `DOMAIN_EXTENT` | `Vector<double,2>` | `{PHYS_CHAR_LENGTH, PHYS_CHAR_LENGTH}` | physical length and width of $\Omega_1$ |
+| `RESOLUTION` | `int` | `64` | number of lattice cells per side length |
+| `PHYS_DELTA_X` | `double` | `PHYS_CHAR_LENGTH / RESOLUTION` | physical spacing $\Delta x$ of the lattice |
+
+The computational domain $\Omega$ is a square cavity with the side length `PHYS_CHAR_LENGTH`, surrounded by a wall layer with a thickness of $\Delta x$.
+The fluid domain is $\Omega_1$. On all walls, a no-slip condition is imposed by bounce-back for the NSE.
+At the left wall $\Gamma_2$, a Dirichlet temperature boundary condition with $T = T_{\text{hot}}$ is applied.
+At the right wall $\Gamma_3$, a Dirichlet temperature boundary condition with $T = T_{\text{cold}}$ is applied.
+The top and bottom walls $\Gamma_4$ are adiabatic, i.e., a Neumann condition is imposed by bounce-back for the ADE.
+Initially, the fluid is at rest and has the mean temperature $(T_{\text{hot}} + T_{\text{cold}}) / 2$.
+The buoyancy force acts in the positive $y$-direction and is only applied in $\Omega_1$.
+The simulation runs until the average density has converged, i.e., a steady state is reached, or until `PHYS_MAX_T`.
+In the adjoint problem, the same boundary conditions are applied, and the adjoint simulation runs for the same number of time steps as the converged primal simulation.
+All the aforementioned subdomains and boundaries together constitute the computational domain $\Omega$.
+
+#### Optimization problem setup
+
+---
+
+This inverse optimization problem is a classic gradient-based optimization problem constrained by PDEs.
+It consists of the following key components.
+
+| Components | Setting | Description |
+|---|---|---|
+| physical constraint | NSE + ADE | the incompressible Navier–Stokes equations (D2Q9, forced BGK) coupled with the advection–diffusion equation for temperature (D2Q5, BGK) by the Boussinesq approximation, discretized by LBM |
+| control variables | thermal expansion coefficient $\beta$ | $\beta \in (0, \infty)$ |
+| objective | L2-error between simulated and reference velocity $\vel$ | @eq-J-cavity |
+| gradient computation | ALBM, FDQ | the adjoint LBM for the coupled NSE and ADE, including the adjoint Boussinesq coupling, is validated against a forward difference quotient |
+| optimizer | none | only the gradient at the initial control is evaluated, no optimization steps are performed |
+
+where $\J$ is:
+
+$$
+\J = \frac{1}{2} \int_{\Omega_1} \left( \vel^* - \vel(\ctr) \right)^2 \, \mathrm{d}x
+$$ {#eq-J-cavity}
+
+The reference velocity $\vel^*$ is obtained by a reference simulation with $\beta = 3.41 \times 10^{-3}\,\text{K}^{-1}$, and the objective is normalized by the $L^2$ norm of $\vel^*$.
+Since the objective depends on the temperature via the buoyancy force, both the NSE and the ADE contribute to the adjoint source terms.
+The gradient $\mathrm{d}\J / \mathrm{d}\beta$ is obtained by summing the cellwise sensitivities over $\Omega_1$.
