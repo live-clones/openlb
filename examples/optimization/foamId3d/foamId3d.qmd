@@ -41,7 +41,7 @@ The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
 @fig-domain-opti illustrates the presented approach to identify the foam structure in a tube probe from two perspectives. The 
 black outer domain indicates the entire fluid domain $\Omega$ where the CFD simulation computes the flow field during a time interval $I$.
 
-![The domain with side and front view](/examples/optimization/foamId3d/doc/fig/domain.jpg){#fig-domain-opti width="80%"}
+![The domain with side and front view [@ito:26]](/examples/optimization/foamId3d/doc/fig/domain.jpg){#fig-domain-opti width="80%"}
 
 | Parameter | Type | Default | Meaning |
 |---|---|---|---|
@@ -119,4 +119,4 @@ The optimization uses the L-BFGS method. A gird-independent sigmoid function pro
 
 The velocity and porosity error over optimization steps is shown in @fig-result.
 
-![The velocity and porosity error over the optimization steps](/examples/optimization/foamId3d/doc/fig/result.jpg){#fig-result width="80%"}
+![The velocity and porosity error over the optimization steps [@ito:26]](/examples/optimization/foamId3d/doc/fig/result.jpg){#fig-result width="80%"}

@@ -41,7 +41,7 @@ The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
 @fig-domain-micromixer illustrates the investigated micromixer. It consists of two inlets, a T-junction, a meandering channel and one outlet.
 The channel has a cross section of $1.0 \times 10^{-3}\,\text{m} \times 2.0 \times 10^{-3}\,\text{m}$ and a total length of $2.7 \times 10^{-2}\,\text{m}$.
 
-![The geometry of the micromixer](/examples/optimization/microMixer3d/doc/fig/domain.jpg){#fig-domain-micromixer width="80%"}
+![The geometry of the micromixer [@jessberger:22]](/examples/optimization/microMixer3d/doc/fig/domain.jpg){#fig-domain-micromixer width="80%"}
 
 | Parameter | Type | Default | Meaning |
 |---|---|---|---|
