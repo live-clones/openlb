@@ -1,16 +1,9 @@
 ---
-documentation-state: todo
+documentation-state: updated
 ---
 
 ### foamId3d
 
-<!-- TODO: describe this example. -->
-
-#### Parameters
-
-{{< include /examples/optimization/foamId3d/_ParameterTable.qmd >}}
-
-: Parameters of `foamId3d`. {#tbl-foamId3d-params}
 This case corresponds to the work of Shota Ito et al. [@ito:26].
 
 The geometry acquisition problem in the current case is formulated as an inverse optimization problem where the deviation 
@@ -54,16 +47,6 @@ black outer domain indicates the entire fluid domain $\Omega$ where the CFD simu
 
 ![The domain with side and front view [@ito:26]](/examples/optimization/foamId3d/doc/fig/domain.jpg){#fig-domain-opti width="80%"}
 
-| Parameter | Type | Default | Meaning |
-|---|---|---|---|
-| `DOMAIN_CENTER1` | `Vector<double,3>` | `{0.017, 0.0155, -0.02}` | center of the bottom face of the cylindrical domain $\Omega$, where the outlet $\Gamma_4$ is located |
-| `DOMAIN_CENTER2` | `Vector<double,3>` | `{0.017, 0.0155, 0.130}` | center of the top face of the cylindrical domain $\Omega$, where the inlet $\Gamma_3$ is located |
-| `DOMAIN_RADIUS` | `double` | `0.0125` | physical radius of the cylindrical domain $\Omega$; its diameter $2 \cdot 0.0125 = 0.025$ is used as `PHYS_CHAR_LENGTH` |
-| `DESIGN_DOMAIN_CENTER1` | `Vector<double,3>` | `{0.017, 0.0155, 0.00451379}` | center of the bottom face of the cylindrical design domain $\Omega_6$ |
-| `DESIGN_DOMAIN_CENTER2` | `Vector<double,3>` | `{0.017, 0.0155, 0.0285546}` | center of the top face of the cylindrical design domain $\Omega_6$ |
-| `DESIGN_DOMAIN_RADIUS` | `double` | `0.0125` | physical radius of the design domain $\Omega_6$, equal to `DOMAIN_RADIUS` |
-| `RESOLUTION` | `int` | `51` | number of lattice cells per diameter, i.e. $\Delta x = 2 \cdot$ `DOMAIN_RADIUS` $/$ `RESOLUTION` |
-
 The computational domain $\Omega$ is a circular pipe aligned with the $z$-axis. It has a length of $0.15$ and a radius of $0.0125$, and it extends from $z = -0.02$ to $z = 0.13$.
 The fluid domain is $\Omega_1$, and the pipe wall is $\Gamma_2$, where a no-slip condition is imposed by bounce-back.
 At the inflow $\Gamma_3$ on the top face ($z = 0.13$), a Dirichlet velocity boundary condition with a Poiseuille profile is applied. Its maximum velocity is $2 \cdot$ `PHYS_CHAR_VELOCITY`, and it is ramped up smoothly until `PHYS_START_T`.
@@ -102,17 +85,11 @@ $$ {#eq-J}
 
 ##### Simulation setting
 
-| Parameter | Default | Unit | Meaning |
-|---|---|---|---|
-| `RESOLUTION` | `51` |  | number of lattice cells per pipe diameter $2 \cdot$ `DOMAIN_RADIUS` |
-| `LATTICE_RELAXATION_TIME` | `0.51` |  | lattice relaxation time $\tau$ |
-| `PHYS_CHAR_VELOCITY` | `0.0071641` | $\text{m/s}$ | characteristic (mean) inflow velocity; the maximum of the Poiseuille profile at $\Gamma_3$ is $2 \cdot$ `PHYS_CHAR_VELOCITY` |
-| `PHYS_CHAR_DENSITY` | `0.997` | $\text{kg} / \text{m}^3$ | physical density of the fluid |
-| `PHYS_CHAR_VISCOSITY` | `1e-6` | $\text{m}^2 / \text{s}$ | physical kinematic viscosity of the fluid |
-| `PHYS_MAX_T` | `50.0` | $\text{s}$ | simulated physical time of each primal and adjoint simulation |
-| `PHYS_START_T` | `4.0` | $\text{s}$ | physical time over which the inflow velocity is ramped up |
-| `PHYS_BOUNDARY_VALUE_UPDATE_T` | `0.05` | $\text{s}$ | physical time interval for updating the inflow velocity during the ramp-up |
-| `INITIAL_CONTROL_SCALAR` | `1e-7` | $\text{m}^2$ | initial permeability in $\Omega_6$, converted to the initial porosity |
+The parameters of the example are given in @tbl-foamId3d-params.
+
+{{< include /examples/optimization/foamId3d/_ParameterTable.qmd >}}
+
+: Parameters of `foamId3d`. {#tbl-foamId3d-params}
 
 The characteristic length is not set directly; it is the pipe diameter, `PHYS_CHAR_LENGTH` $= 2 \cdot$ `DOMAIN_RADIUS` $= 0.025\,\text{m}$, which gives $\Delta x \approx 4.9 \times 10^{-4}\,\text{m}$ and a Reynolds number of $\mathrm{Re} = u \cdot L / \nu \approx 179$.
 

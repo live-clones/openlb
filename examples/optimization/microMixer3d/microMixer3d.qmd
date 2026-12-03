@@ -1,16 +1,9 @@
 ---
-documentation-state: todo
+documentation-state: updated
 ---
 
 ### microMixer3d
 
-<!-- TODO: describe this example. -->
-
-#### Parameters
-
-{{< include /examples/optimization/microMixer3d/_ParameterTable.qmd >}}
-
-: Parameters of `microMixer3d`. {#tbl-optimization-microMixer3d-params}
 This case corresponds to the work of Jeßberger et al. [@jessberger:22].
 
 In this case, the operation of a micromixer with a T-junction and a meandering channel is optimized. The mixing performance
@@ -54,11 +47,12 @@ The channel has a cross section of $1.0 \times 10^{-3}\,\text{m} \times 2.0 \tim
 
 ![The geometry of the micromixer [@jessberger:22]](/examples/optimization/microMixer3d/doc/fig/domain.jpg){#fig-domain-micromixer width="80%"}
 
-| Parameter | Type | Default | Meaning |
-|---|---|---|---|
-| `PHYS_CHAR_LENGTH` | `double` | `0.00133` | hydraulic diameter of the channel |
-| `RESOLUTION` | `int` | `7` | number of lattice cells per hydraulic diameter |
-| `DX` | `double` | `PHYS_CHAR_LENGTH / RESOLUTION` | physical spacing $\Delta x$ of the lattice |
+The hydraulic diameter of the channel is `PHYS_CHAR_LENGTH`, and the lattice spacing is `DX` $=$ `PHYS_CHAR_LENGTH` $/$ `RESOLUTION`.
+The parameters of the example are given in @tbl-optimization-microMixer3d-params.
+
+{{< include /examples/optimization/microMixer3d/_ParameterTable.qmd >}}
+
+: Parameters of `microMixer3d`. {#tbl-optimization-microMixer3d-params}
 
 The geometry is read from the STL file `microMixer3d.stl`.
 The fluid domain is $\Omega_1$, and the channel wall is $\Gamma_2$, where bounce-back is applied for both the NSE and the ADE, i.e., a no-slip condition for the fluid and an impermeability condition for the adsorptive.

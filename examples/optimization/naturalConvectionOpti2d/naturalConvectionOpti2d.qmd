@@ -1,16 +1,9 @@
 ---
-documentation-state: todo
+documentation-state: updated
 ---
 
 ### naturalConvectionOpti2d
 
-<!-- TODO: describe this example. -->
-
-#### Parameters
-
-{{< include /examples/optimization/naturalConvectionOpti2d/_ParameterTable.qmd >}}
-
-: Parameters of `naturalConvectionOpti2d`. {#tbl-naturalConvectionOpti2d-params}
 This case validates the adjoint gradient computation for thermally coupled flows in a differentially heated square cavity.
 
 The parameter identification problem in the current case is formulated as an inverse optimization problem where the deviation
@@ -55,13 +48,12 @@ The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
 
 ![The geometry of the square cavity](/examples/optimization/naturalConvectionOpti2d/doc/fig/domain.jpg){#fig-domain-naturalConvection width="60%"}
 
-| Parameter | Type | Default | Meaning |
-|---|---|---|---|
-| `ORIGIN` | `Vector<double,2>` | `{0., 0.}` | lower left corner of the fluid domain $\Omega_1$ |
-| `PHYS_CHAR_LENGTH` | `double` | $L = \left( \frac{\mathrm{Ra} \, \nu^2}{\mathrm{Pr} \, g \, (T_{\text{hot}} - T_{\text{cold}}) \, \beta} \right)^{1/3} \approx 0.0213$ | physical side length of the square cavity, computed from the Rayleigh number |
-| `DOMAIN_EXTENT` | `Vector<double,2>` | `{PHYS_CHAR_LENGTH, PHYS_CHAR_LENGTH}` | physical length and width of $\Omega_1$ |
-| `RESOLUTION` | `int` | `64` | number of lattice cells per side length |
-| `PHYS_DELTA_X` | `double` | `PHYS_CHAR_LENGTH / RESOLUTION` | physical spacing $\Delta x$ of the lattice |
+The side length of the cavity, `PHYS_CHAR_LENGTH`, is computed from the Rayleigh number as $L = \left( \frac{\mathrm{Ra} \, \nu^2}{\mathrm{Pr} \, g \, (T_{\text{hot}} - T_{\text{cold}}) \, \beta} \right)^{1/3} \approx 0.0213$, and the lattice spacing is `PHYS_DELTA_X` $=$ `PHYS_CHAR_LENGTH` $/$ `RESOLUTION`.
+The parameters of the example are given in @tbl-naturalConvectionOpti2d-params.
+
+{{< include /examples/optimization/naturalConvectionOpti2d/_ParameterTable.qmd >}}
+
+: Parameters of `naturalConvectionOpti2d`. {#tbl-naturalConvectionOpti2d-params}
 
 The computational domain $\Omega$ is a square cavity with the side length `PHYS_CHAR_LENGTH`, surrounded by a wall layer with a thickness of $\Delta x$.
 The fluid domain is $\Omega_1$. On all walls, a no-slip condition is imposed by bounce-back for the NSE.

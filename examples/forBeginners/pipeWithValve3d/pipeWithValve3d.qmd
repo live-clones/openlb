@@ -97,27 +97,10 @@ using MyCase = Case<
 Case definition for the `pipeWithValve3d` example.
 :::
 
-The example defines its own parameter fields `ROTATION_POINT`, `ROTATION_AXIS`, `ANGLE`, `START_TIME`, `UPDATE_TIME`, `VTK_TIME`, `STAT_TIME` and `PHYS_LENGTH` in the namespace `olb::parameters`.
+The example defines its own parameter fields `ROTATION_POINT` and `ROTATION_AXIS` in the namespace `olb::parameters`.
 The parameters are set in `main()` and given in @tbl-pipeWithValve3d-params.
 
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `STL_PATH` | | `pipe.stl` | path to the STL file of the pipe |
-| `STL_SCALING` | | $0.001$ | scaling of the STL coordinates, mm to m |
-| `PHYS_DELTA_X` | $\Delta x$ | $1.25\cdot 10^{-3}\,\mathrm{m}$ | lattice spacing |
-| `PHYS_DELTA_T` | $\Delta t$ | $3.125\cdot 10^{-4}\,\mathrm{s}$ | time step size |
-| `PHYS_LENGTH` | $L$ | $0.5\,\mathrm{m}$ | characteristic length |
-| `PHYS_CHAR_VELOCITY` | $U$ | $0.2\,\mathrm{m/s}$ | characteristic velocity |
-| `PHYS_CHAR_VISCOSITY` | $\nu$ | $5\cdot 10^{-4}\,\mathrm{m^2/s}$ | kinematic viscosity |
-| `PHYS_CHAR_DENSITY` | $\rho$ | $1000\,\mathrm{kg/m^3}$ | density |
-| `MAX_PHYS_T` | $T$ | $16\,\mathrm{s}$ | simulated time |
-| `ROTATION_POINT` | | $(0.15, 0, 0)\,\mathrm{m}$ | pivot point of the valve rotation |
-| `ROTATION_AXIS` | | $(0, 0, 1)$ | axis of the valve rotation |
-| `ANGLE` | | $75^{\circ}$ | rotation angle of the valve |
-| `START_TIME` | $T_\text{start}$ | $6.4\,\mathrm{s}$ | duration of the inflow ramp-up |
-| `UPDATE_TIME` | | $9.375\cdot 10^{-3}\,\mathrm{s}$ | interval of the inflow updates during the ramp-up, 30 time steps |
-| `VTK_TIME` | | $0.3\,\mathrm{s}$ | interval of the VTK output |
-| `STAT_TIME` | | $0.1\,\mathrm{s}$ | interval of the console statistics and the timer |
+{{< include /examples/forBeginners/pipeWithValve3d/_ParameterTable.qmd >}}
 
 : Parameters of `pipeWithValve3d`, as set in `main()`. {#tbl-pipeWithValve3d-params}
 
@@ -144,9 +127,3 @@ pipeWithValve3d/
 The simulation results in a flow around the valve with the velocity field visualized in the following @fig-pipeWithValve.
     
 ![Middle slice of the pipe with rotated valve.](/examples/forBeginners/pipeWithValve3d/doc/fig/pipeWithValve.png){width="100%" #fig-pipeWithValve .lightbox}
-
-#### Parameters
-
-{{< include /examples/forBeginners/pipeWithValve3d/_ParameterTable.qmd >}}
-
-: Parameters of `pipeWithValve3d`. {#tbl-pipeWithValve3d-params}

@@ -1,16 +1,9 @@
 ---
-documentation-state: todo
+documentation-state: updated
 ---
 
 ### reactionKineticsId3d
 
-<!-- TODO: describe this example. -->
-
-#### Parameters
-
-{{< include /examples/optimization/reactionKineticsId3d/_ParameterTable.qmd >}}
-
-: Parameters of `reactionKineticsId3d`. {#tbl-reactionKineticsId3d-params}
 This case corresponds to the work of Shota Ito et al. [@ito:24].
 
 The parameter identification problem in the current case is formulated as an inverse optimization problem where the deviation
@@ -54,12 +47,12 @@ The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
 
 ![The geometry of the channel](/examples/optimization/reactionKineticsId3d/doc/fig/domain.jpg){#fig-domain-plate width="80%"}
 
-| Parameter | Type | Default | Meaning |
-|---|---|---|---|
-| `HEIGHT` | `double` | `160` | physical height $H$ of the channel, which is used as `PHYS_CHAR_LENGTH` |
-| `RESOLUTION` | `int` | `40` | number of lattice cells per height |
-| `PHYS_DELTA_X` | `double` | `HEIGHT / RESOLUTION` | physical spacing $\Delta x$ of the lattice |
-| `DOMAIN_EXTENT` | `Vector<double,3>` | `{10 * HEIGHT, PHYS_DELTA_X, HEIGHT}` | physical length, width and height of $\Omega$; the length is in the $x$-direction, the height in the $y$-direction and the width in the $z$-direction |
+The channel height `HEIGHT` is used as `PHYS_CHAR_LENGTH`, and the lattice spacing is `PHYS_DELTA_X` $=$ `HEIGHT` $/$ `RESOLUTION`.
+The parameters of the example are given in @tbl-reactionKineticsId3d-params.
+
+{{< include /examples/optimization/reactionKineticsId3d/_ParameterTable.qmd >}}
+
+: Parameters of `reactionKineticsId3d`. {#tbl-reactionKineticsId3d-params}
 
 The computational domain $\Omega$ is a channel with the length $10 H$ in the $x$-direction and the height $H$ in the $y$-direction.
 In the $z$-direction, the channel has a width of only one lattice cell and is periodic, so that the problem is quasi two-dimensional.

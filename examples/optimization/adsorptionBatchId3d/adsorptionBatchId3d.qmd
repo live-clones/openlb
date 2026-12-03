@@ -1,16 +1,9 @@
 ---
-documentation-state: todo
+documentation-state: updated
 ---
 
 ### adsorptionBatchId3d
 
-<!-- TODO: describe this example. -->
-
-#### Parameters
-
-{{< include /examples/optimization/adsorptionBatchId3d/_ParameterTable.qmd >}}
-
-: Parameters of `adsorptionBatchId3d`. {#tbl-adsorptionBatchId3d-params}
 This case corresponds to the work of Shota Ito et al. [@ito:25].
 
 This work proposes a parameter identification framework for determining adsorption model parameters from 
@@ -53,6 +46,12 @@ The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
 ---
 
 The batch reactor is realized as a cube $0.1 \times 0.1 \times 0.1m$ as the side lengths resolved by 20 numerical cells each. 
+
+The parameters of the example are given in @tbl-adsorptionBatchId3d-params.
+
+{{< include /examples/optimization/adsorptionBatchId3d/_ParameterTable.qmd >}}
+
+: Parameters of `adsorptionBatchId3d`. {#tbl-adsorptionBatchId3d-params}
 
 #### Optimization problem setup
 

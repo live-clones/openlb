@@ -1,6 +1,6 @@
 ---
 features: [particles, transient, benchmark, showcase, primitives]
-documentation-state: old
+documentation-state: updated
 ---
 
 ### settlingCube3d
@@ -8,13 +8,6 @@ documentation-state: old
 This example illustrates the three-dimensional sedimentation of two cubical silica particles in a vertical water column under the influence of gravity. The calculation of hydrodynamic forces on the resolved particles and the back-coupling to the surrounding fluid are modeled using the **Homogenised Lattice Boltzmann Method (HLBM)**.
 For the calculation of forces, a DNS approach is chosen which also leads to a back-coupling of the particle on the fluid, inducing a flow.
 The example demonstrates the usage of HLBM in the $\OpenLB$ framework, the use of the particle decomposition scheme [@marquardt:24a], as well as the utilization of the `gnuplot`-writer to print simulation results (cf. `dkt2d`).
-
-#### Parameters
-
-{{< include /examples/particles/settlingCube3d/_ParameterTable.qmd >}}
-
-: Parameters of `settlingCube3d`. {#tbl-settlingCube3d-params}
-The example demonstrates the usage of HLBM in the OpenLB framework, the use of the particle decomposition scheme [@marquardt:24a], as well as the utilization of the `gnuplot`-writer to print simulation results (cf. `dkt2d`).
 
 ### Governing Equations
 
@@ -49,7 +42,7 @@ In `prepareGeometry()`, the domain outer boundary $\Gamma_{\text{no-slip}}$ is a
 
 The fluid fills a vertical rectangular duct of dimensions $L_x \times L_y \times L_z = 0.01\,\text{m} \times 0.01\,\text{m} \times 0.05\,\text{m}$. Two identical cubes with edge length $d = 0.0025\,\text{m}$ and density $\rho_p = 2500\,\text{kg/m}^3$ settle along the vertical $z$-axis.
 
-![Domain of `settlingCube3d`.](doc/fig/settlingSphere3d_domain.jpg){width="60%" #fig-cavity2d-domain .lightbox}
+<!-- ![Domain of `settlingCube3d`.](doc/fig/settlingSphere3d_domain.jpg){width="60%" #fig-cavity2d-domain .lightbox} -->
 
 * Cube 1 (trailing): Positioned near the top at $(0.5 L_x,\, 0.5 L_y,\, 0.9 L_z) = (5\,\text{mm},\, 5\,\text{mm},\, 45\,\text{mm})$ with an initial orientation of $(0^\circ, 15^\circ, 0^\circ)$.
 * Cube 2 (leading): Positioned downstream at $(0.5 L_x,\, 0.51 L_y,\, 0.7 L_z) = (5\,\text{mm},\, 5.1\,\text{mm},\, 35\,\text{mm})$ with an initial orientation of $(0^\circ, 0^\circ, 15^\circ)$. A slight lateral asymmetry ($y = 0.51 L_y$) is introduced to trigger realistic wake interactions.
@@ -75,26 +68,14 @@ lattice.setUnitConverter<UnitConverterFromResolutionAndLatticeVelocity<T, DESCRI
 );
 ```
 
-### Simulation Paramters   
+### Simulation Parameters
 
-| Parameter | Symbol | Value | Unit | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `RESOLUTION` | $N$ | 30 | — | Discretization cells along $L_x$ |
-| `LATTICE_CHAR_VELOCITY` | $u_{\text{lat}}$ | 0.01 | — | Characteristic lattice velocity |
-| `DOMAIN_EXTENT` | $(L_x, L_y, L_z)$ | $(0.01, 0.01, 0.05)$ | $\text{m}$ | Physical dimensions of fluid column |
-| `PHYS_DENSITY` | $\rho_f$ | 1000 | $\text{kg/m}^3$ | Fluid density (water) |
-| `PHYS_VISCOSITY` | $\nu$ | $10^{-5}$ | $\text{m}^2/\text{s}$ | Fluid kinematic viscosity |
-| `PHYS_CHAR_LENGTH` | $L$ | 0.01 | $\text{m}$ | Characteristic length scale ($L_x$) |
-| `PHYS_CHAR_VELOCITY` | $U$ | 0.15 | $\text{m/s}$ | Expected settling velocity scale |
-| `CUBE_DENSITY` | $\rho_p$ | 2500 | $\text{kg/m}^3$ | Density of solid particle (silica) |
-| `CUBE_1_EDGE_LENGTH` | $d_1$ | 0.0025 | $\text{m}$ | Edge length of cube 1 |
-| `CUBE_2_EDGE_LENGTH` | $d_2$ | 0.0025 | $\text{m}$ | Edge length of cube 2 |
-| `EXTERNAL_ACCELERATION` | $\mathbf{g}_{\text{eff}}$ | $(0, 0, -5.886)$ | $\text{m/s}^2$ | Reduced gravity: $-9.81 \cdot (1 - \rho_f/\rho_p)\hat{\mathbf{z}}$ |
-| `MAX_PHYS_T` | $T_{\max}$ | 0.5 | $\text{s}$ | Total simulated physical time |
-| `PHYS_VTK_ITER_T` | $\Delta t_{\text{vtk}}$ | 0.02 | $\text{s}$ | VTK export interval |
+The parameters are set in `main()` and given in @tbl-settlingCube3d-params.
+In addition, the external acceleration `EXTERNAL_ACCELERATION` is set to the reduced gravity $\mathbf{g}_{\text{eff}} = -9.81 \cdot (1 - \rho_f/\rho_p)\,\hat{\mathbf{z}} = (0, 0, -5.886)\,\text{m/s}^2$, and the initial positions of the cubes `CUBE_1_POSITION` and `CUBE_2_POSITION` are computed from `DOMAIN_EXTENT`.
 
-: Simulation parameters for settlingCube3d. {#tbl-settlingCube3d}
+{{< include /examples/particles/settlingCube3d/_ParameterTable.qmd >}}
 
+: Parameters of `settlingCube3d`, as set in `main()`. {#tbl-settlingCube3d-params}
 
 ### Validation
 
@@ -172,7 +153,7 @@ $$ {#eq-vt-re}
 
 The settling behavior of the cubical particles is validated through trajectory kinematics, wake interaction, and terminal drag characteristics. The velocity and porosity fields are exported to ParaView every 0.02 s (Figure 2).
 
-![Animation of `settlingCube3d` with velocity contour.](doc/fig/animation.gif){width="100%" #fig-cavity2d-domain .lightbox }
+<!-- ![Animation of `settlingCube3d` with velocity contour.](doc/fig/animation.gif){width="100%" #fig-cavity2d-domain .lightbox } -->
 
 
 #### Analytical Force Balance & Terminal Velocity Formulation
@@ -231,7 +212,7 @@ Solving the force balance on the equivalent sphere area $A_v = \frac{\pi}{4} d_v
 
 Sensitivity analysis of the settling cube simulation is performed by varying the lattice resolution $N$ (20,30,40,50 and 60) and observing its effect on the terminal settling velocity $v_t$ and drag coefficient $C_D$. The results are compared against the theoretical predictions derived from the Archimedes number and empirical correlations.
 
-![Sensitivity analysis of `settlingCube3d` with the lattice resolution $N$ varied.](doc/fig/leading_particle_vz.png){width="100%" #fig-cavity2d-domain .lightbox }
+<!-- ![Sensitivity analysis of `settlingCube3d` with the lattice resolution $N$ varied.](doc/fig/leading_particle_vz.png){width="100%" #fig-cavity2d-domain .lightbox } -->
 
 By taking N=60, the simulation results converge to the theoretical terminal settling velocity and drag coefficient, demonstrating the accuracy of the HLBM approach in capturing the dynamics of settling cubical particles.
 
