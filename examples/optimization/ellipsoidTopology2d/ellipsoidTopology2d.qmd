@@ -1,5 +1,6 @@
 ---
-documentation-state: old
+features: [showcase, primitives]
+documentation-state: updated
 ---
 
 ### ellipsoidTopology2d
@@ -164,18 +165,19 @@ arithmetic mean.
 
 ##### Simulation setting
 
+The parameters of the example are set in `main()` and given in @tbl-ellipsoidTopology2d-params.
+
+{{< include /examples/optimization/ellipsoidTopology2d/_ParameterTable.qmd >}}
+
+: Parameters of `ellipsoidTopology2d`, as set in `main()`. {#tbl-ellipsoidTopology2d-params}
+
+The objective is the pressure drop (`OBJECTIVE_TYPE` $=$ `PRESSUREDROP`).
+The settings of the OC optimizer are:
+
 | Parameter | Default | Unit | Meaning |
 |---|---|---|---|
-| `PHYS_CHAR_LENGTH` | `0.4` | $\text{m}$ |  |
-| `REYNOLDS` | `30` |  |  |
-| `RESOLUTION` | `50` |  |  |
-| `LATTICE_RELAXATION_TIME` | `0.55` | $\text{s}$ |  |
-| `PHYS_CHAR_VELOCITY` | `(0.075, 0.0)` | $\text{m/s}$ | inflow velocity |
-| `PHYS_CHAR_DENSITY` | `1.0` | $\text{kg} / \text{m}^3$ |  |
-| `PHYS_CHAR_VISCOSITY` | `0.001` | $\text{m}^2 / \text{s}$ |  |
 | `TARGET_FLUID_FRACTION` | `0.85` |  | target volume fraction $\bar{d}_\text{target}$ |
 | `FILTER_RADIUS` | `0.01` | m | $r_\text{min}$ |
-| `OBJECTIVE_TYPE` | `PRESSURE_DROP` |  | pressure drop as the objective function |
 
 ##### Simulation result
 

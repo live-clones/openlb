@@ -1,5 +1,6 @@
 ---
-documentation-state: todo
+features: [transient, benchmark, primitives]
+documentation-state: updated
 ---
 
 ### airfoilOpti2d
@@ -53,13 +54,6 @@ regime, as illustrated in @fig-airfoil-opti, is investigated.
 
 ![The domain with material number](/examples/optimization/airfoilOpti2d/doc/fig/domain.jpg){#fig-airfoil-opti width="80%"}
 
-| Parameter | Type | Default | Meaning |
-|---|---|---|---|
-| `DOMAIN_EXTENT` | `double` | `{16.0, 4.0}` | physical length of $\Omega$ in x and y direction |
-| `CHORD_LENGTH` | `double` | `1.0` | length of airfoil chord |
-| `CENTER_AIRFOI` | `double` | `{6.0, 2.0}` | posotion of airfoil chord center in x and y direction |
-| `CST_COEFFICIENTS_TOP` | `double` | consists of eight coefficients |  |
-| `CST_COEFFICIENTS_BOTTOM` | `double` | - `CST_COEFFICIENTS_BOTTOM` |  |
 
 The flow domain is $\Omega_1$. At the inflow $\Gamma_3$, a Dirichlet velocity boundary condition with smooth start up and at the outlet $\Gamma_4$ a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied.
 On the lateral walls $\Gamma_2$, full slip boundary conditions are applied. Within the airfoil domain $\Omega_5$, the Bouzidi boundary condition is applied.
@@ -108,22 +102,15 @@ where $N \in \mathbb{Z}_{>0}$ is sum of time steps.
 
 ##### Simulation setting
 
-| Parameter | Default | Unit | Meaning |
-|---|---|---|---|
-| `PHYS_CHAR_LENGTH` | `0.5` | $\text{m}$ |  |
-| `REYNOLDS` | `1000` |  |  |
-| `MACH` | `0.069` |  |  |
-| `RESOLUTION` | `60` |  |  |
-| `MAX_PHYS_T` | `200` | $\text{s}$ | primal simulation final time $t_\text{end}$ |
-| `PHYS_START_PERIOD` | `MAX_PHYS_T` * 0.4 | $\text{s}$ | the end time of the smooth inflow period |
-| `PHYS_START_AVERAGE_T` | `MAX_PHYS_T` * 0.5 | $\text{s}$ | the starting time for temporal averaging of the objective function. $t_\text{startAverage}$ |
-| `PHYS_CHAR_VELOCITY` | `0.2` | $\text{m/s}$ | inflow velocity |
-| `PHYS_CHAR_DENSITY` | `1.0` | $\text{kg} / \text{m}^3$ |  |
-| `PHYS_CHAR_VISCOSITY` | `0.0002` | $\text{m}^2 / \text{s}$ |  |
-| `ANGLE_OF_ATTACK` | $\frac{5 \pi}{36}$ |  | initial AOA |
-| `MAX_CAMBER` | `0.0` |  | initial camber |
-| `CONTROL_TYPE` | `AOA_WITH_CHAMBER` |  | AOA and camber as control variables |
-| `OBJECTIVE_TYPE` | `LIFT_DRAG_RATIO` |  | lift to drag objective |
+The parameters of the example are set in `main()` and given in @tbl-airfoilOpti2d-params.
+
+{{< include /examples/optimization/airfoilOpti2d/_ParameterTable.qmd >}}
+
+: Parameters of `airfoilOpti2d`, as set in `main()`. {#tbl-airfoilOpti2d-params}
+
+The characteristic length is the chord length `CHORD_LENGTH`, and the kinematic viscosity is derived from the Reynolds number as $\nu =$ `PHYS_CHAR_VELOCITY` $\cdot$ `CHORD_LENGTH` $/$ `REYNOLDS` $= 2 \cdot 10^{-4}\,\text{m}^2/\text{s}$.
+The upper surface of the airfoil is described by the eight coefficients `CST_COEFFICIENTS_TOP` of the class-shape transformation (CST), and the lower surface by `CST_COEFFICIENTS_BOTTOM` $= -$`CST_COEFFICIENTS_TOP`, which gives the symmetric NACA0012 profile.
+The initial angle of attack `ANGLE_OF_ATTACK` and the camber `MAX_CAMBER` are the control variables (`CONTROL_TYPE` $=$ `AOA_WITH_CHAMBER`), and the lift-to-drag ratio is the objective (`OBJECTIVE_TYPE` $=$ `LIFT_DRAG_RATIO`).
 
 ##### Simulation result
 

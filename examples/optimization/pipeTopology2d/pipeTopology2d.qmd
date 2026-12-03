@@ -1,5 +1,6 @@
 ---
-documentation-state: old
+features: [benchmark, primitives]
+documentation-state: updated
 ---
 
 ### pipeTopology2d
@@ -57,9 +58,7 @@ regime, as illustrated in @fig-pipe-opti, is investigated.
 
 ![The domain with material number](/examples/optimization/pipeTopology2d/doc/fig/domain.jpg){#fig-pipe-opti width="60%"}
 
-| Parameter | Type | Default | Meaning |
-|---|---|---|---|
-| `PHYS_CHAR_LENGTH` | `double` | `0.5` | half the physical length of $\Omega_6$ |
+`PHYS_CHAR_LENGTH` is half the physical length of $\Omega_6$.
 
 The flow domain is $\Omega_1$, the wall $\Gamma_2$ is around it.
 Besides that, $\Omega_7$ represents the pressure-in domain and $\Omega_8$ respresents the pressure-out domain. $\Omega_6$ represents design domain and dissipation domain.
@@ -103,18 +102,15 @@ $$ {#eq-J2}
 
 ##### Simulation setting
 
-| Parameter | Default | Unit | Meaning |
-|---|---|---|---|
-| `PHYS_CHAR_LENGTH` | `0.5` | $\text{m}$ |  |
-| `REYNOLDS` | `50` |  |  |
-| `RESOLUTION` | `25` |  |  |
-| `LATTICE_RELAXATION_TIME` | `0.51` | $\text{s}$ |  |
-| `PHYS_CHAR_VELOCITY` | `0.1` | $\text{m/s}$ | Poiseuille inflow max velocity |
-| `PHYS_CHAR_DENSITY` | `1.0` | $\text{kg} / \text{m}^3$ |  |
-| `PHYS_CHAR_VISCOSITY` | `0.001` | $\text{m}^2 / \text{s}$ |  |
-| `INITIAL_CONTROL_SCALAR` | `1.5e-5` |  | initial permeability |
-| `ALPHA_REG` | `0.003` |  | regularization factor |
-| `OBJECTIVE_TYPE` | `DISSIPATION` |  | pressure drop as the objective function |
+The parameters of the example are set in `main()` and given in @tbl-pipeTopology2d-params.
+
+{{< include /examples/optimization/pipeTopology2d/_ParameterTable.qmd >}}
+
+: Parameters of `pipeTopology2d`, as set in `main()`. {#tbl-pipeTopology2d-params}
+
+`PHYS_CHAR_VELOCITY` is the maximum velocity of the Poiseuille inflow, and `INITIAL_CONTROL_SCALAR` is the initial permeability.
+The Reynolds number follows as $\mathrm{Re} =$ `PHYS_CHAR_VELOCITY` $\cdot$ `PHYS_CHAR_LENGTH` $/$ `PHYS_CHAR_VISCOSITY` $= 50$.
+The regularization factor $\alpha_\text{reg}$ is `REGULARIZATION_FACTOR`, and the objective is the dissipation.
 
 ##### Simulation result
 
