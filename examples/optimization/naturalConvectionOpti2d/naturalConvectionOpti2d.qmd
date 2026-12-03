@@ -1,4 +1,5 @@
 ---
+features: [thermal, benchmark, primitives]
 documentation-state: updated
 ---
 

@@ -1,7 +1,7 @@
 ---
-features: [transient, benchmark, stl, primitives]
+features: [transient, stl, primitives]
 recommended-for-beginners: [stl]
-documentation-state: old
+documentation-state: updated
 ---
 ### pipeWithValve3d {#sec-example-turbulence-pipeWithValve3d}
 

@@ -1,4 +1,5 @@
 ---
+features: [multiComponent, transient, benchmark, primitives]
 documentation-state: updated
 ---
 

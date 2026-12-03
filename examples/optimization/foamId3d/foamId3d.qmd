@@ -1,4 +1,5 @@
 ---
+features: [porousMedia, benchmark, showcase, stl, primitives]
 documentation-state: updated
 ---
 

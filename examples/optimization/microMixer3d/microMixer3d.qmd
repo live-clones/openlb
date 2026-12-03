@@ -1,4 +1,5 @@
 ---
+features: [multiComponent, transient, showcase, stl, primitives]
 documentation-state: updated
 ---
 
