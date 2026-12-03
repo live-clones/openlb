@@ -16,13 +16,14 @@
      The PDF ignores the wrapper and lays the panels out as a grid. Quarto
      drops custom classes on the figure itself, hence the wrapper.
 
-     Panels are at most 600px wide. For wide panels, such as heat maps of a
-     long channel, add the class image-slider-wide to the wrapper,
-     ::: {.image-slider .image-slider-wide}, to use the full text width. -->
+     Panels are at most 600px wide (--figure-max-width in styles.css). For
+     wide panels, such as heat maps of a long channel, add the class
+     image-slider-wide to the wrapper, ::: {.image-slider .image-slider-wide},
+     to use the full text width. -->
 
 <style>
   .image-slider .quarto-layout-row { justify-content: center; }
-  .image-slider .quarto-layout-cell.image-slider-panel { flex-basis: 100% !important; max-width: 600px; }
+  .image-slider .quarto-layout-cell.image-slider-panel { flex-basis: 100% !important; max-width: var(--figure-max-width, 600px); }
   .image-slider-wide .quarto-layout-cell.image-slider-panel { max-width: 100%; }
   .image-slider .quarto-layout-cell.image-slider-hidden { display: none !important; }
   .image-slider-controls {

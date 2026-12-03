@@ -8,6 +8,7 @@
   --max-content-width: 100%; 
   --left-sidebar-width: 220px;
   --right-sidebar-width: 200px;
+  --figure-max-width: 600px;
 }
 
 /* --- 1. Layout & Grid Setup --- */
@@ -198,6 +199,16 @@ a:hover {
   background-color: #f8f9fa;
   padding: 2px 4px;
   border-radius: 4px;
+}
+
+/* --- Figures --- */
+main.content .quarto-float img.figure-img {
+  max-width: min(100%, var(--figure-max-width));
+}
+
+main.content .figure-wide .quarto-float img.figure-img,
+main.content .image-slider-wide .quarto-float img.figure-img {
+  max-width: 100%;
 }
 
 /* --- Contributor list (contributors.qmd) --- */
