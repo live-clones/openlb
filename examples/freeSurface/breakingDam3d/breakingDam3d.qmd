@@ -1,8 +1,15 @@
 ---
 features: [multiComponent, multiPhase, transient, primitives]
+documentation-state: old
 ---
 
 ### breakingDam3d
 
 The example `breakingDam3d` extends the `breakingDam2d` example to 3D.
 A full simulation run of the `breakingDam3d` example, visualized in ParaView, can be found on the $\OpenLB$ YouTube page (<https://youtu.be/X8yeLCkUldQ>).
+
+#### Parameters
+
+{{< include /examples/freeSurface/breakingDam3d/_ParameterTable.qmd >}}
+
+: Parameters of `breakingDam3d`. {#tbl-breakingDam3d-params}

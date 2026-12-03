@@ -1,3 +1,7 @@
+---
+documentation-state: old
+---
+
 #### combinedEllipse (quasistationary)
 
 The ellipse geometry of `quasistationary/dirichletEllipse` with both boundary
@@ -10,3 +14,9 @@ curved boundaries within one simulation.
 
 The `run.sh` script performs the same resolution sweep and order of convergence
 study as `quasistationary/periodicPlate`.
+
+#### Parameters
+
+{{< include /examples/structuralmechanics/linearElasticity/quasistationary/combinedEllipse/_ParameterTable.qmd >}}
+
+: Parameters of `combinedEllipse`. {#tbl-combinedEllipse-params}

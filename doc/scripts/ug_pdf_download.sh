@@ -22,7 +22,7 @@
 
 set -euo pipefail
 
-quarto_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+quarto_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 site_config="$quarto_dir/_quarto.yml"
 book_config="$quarto_dir/_quarto-book.yml"
 include="$quarto_dir/include/pdf_download.html"

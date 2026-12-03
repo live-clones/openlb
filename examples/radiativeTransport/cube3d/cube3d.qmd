@@ -1,3 +1,13 @@
+---
+documentation-state: todo
+---
+
 ### cube3d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/radiativeTransport/cube3d/_ParameterTable.qmd >}}
+
+: Parameters of `cube3d`. {#tbl-cube3d-params}

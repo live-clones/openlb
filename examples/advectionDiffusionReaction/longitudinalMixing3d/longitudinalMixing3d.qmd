@@ -1,5 +1,6 @@
 ---
 features: [thermal, transient, benchmark, primitives]
+documentation-state: old
 ---
 
 ### longitudinalMixing3d
@@ -38,3 +39,13 @@ $$
 $$
 
 This is an asymptotic solution that holds for small $t$. It is considered valid for $t<5$ [@zhang18].
+
+#### Parameters
+
+{{< include /examples/advectionDiffusionReaction/longitudinalMixing3d/_ParameterTable.qmd >}}
+
+: Parameters of `longitudinalMixing3d.cpp`. {#tbl-longitudinalMixing3d-params}
+
+{{< include /examples/advectionDiffusionReaction/longitudinalMixing3d/_ParameterTableEoc.qmd >}}
+
+: Parameters of `eoc/longitudinalMixing3d.cpp`. {#tbl-longitudinalMixing3d-params-eoc}

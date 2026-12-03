@@ -1,8 +1,9 @@
 project:
   type: book 
   pre-render:
-    - ./link_examples.sh
-    - ./example_table.py
+    - ./scripts/link_examples.sh
+    - ./scripts/example_table.py
+    - ./scripts/parameter_tables.py
   output-dir: ug_pdf
 
 book:
@@ -82,7 +83,9 @@ format:
     cite-method: biblatex
     link-citations: true
     link-bibliography: true
-    syntax-highlighting: printing
+    # Colours of the code blocks, as on the website (_quarto.yml). Size and
+    # line breaks are set in include/latex_includes.tex.
+    syntax-highlighting: arrow
     #highlight-style: monokai.theme
     #syntax-definition: iso_c++.xml
     
@@ -94,6 +97,7 @@ latex-max-runs: 5
 filters:
   - pseudocode
   - include/example_labels.lua
+  - include/parameter_tables.lua
 
 pseudocode:
   caption-prefix: "Algorithm"

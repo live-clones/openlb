@@ -1,5 +1,6 @@
 ---
 features: [benchmark, primitives]
+documentation-state: old
 ---
 
 ### gausspulse3d
@@ -50,3 +51,9 @@ do
 done
 python ./l2plot.py
 ```
+
+#### Parameters
+
+{{< include /examples/noise/gausspulse3d/_ParameterTable.qmd >}}
+
+: Parameters of `gausspulse3d`. {#tbl-gausspulse3d-params}

@@ -1,3 +1,13 @@
+---
+documentation-state: todo
+---
+
 ### verticalGasLiquidPipe2d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/multiComponent/verticalGasLiquidPipe2d/_ParameterTable.qmd >}}
+
+: Parameters of `verticalGasLiquidPipe2d`. {#tbl-verticalGasLiquidPipe2d-params}

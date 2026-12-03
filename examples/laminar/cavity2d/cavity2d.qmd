@@ -1,6 +1,7 @@
 ---
 features: [benchmark, primitives]
 recommended-for-beginners: [benchmark, primitives]
+documentation-state: updated
 ---
 
 ### cavity2d {#sec-example-laminar-cavity2d}
@@ -52,26 +53,12 @@ using MyCase = Case<
 Case definition for the `cavity2d` example.
 :::
 
-The parameters for the simulation are read from `cavity2d.xml` and given in @tbl-cavity2d-params.
+The parameters for the simulation are read from `cavity2d.xml`.
 The unit converter `UnitConverterFromResolutionAndRelaxationTime` derives the time step size from the resolution and the lattice relaxation time.
 
-| XML element | Symbol | Value | Description |
-|---|---|---|---|
-| `Discretization/Resolution` | $N$ | $128$ | cells per side length $L$ |
-| `Discretization/LatticeRelaxationTime` | $\tau$ | $0.5384$ | lattice relaxation time |
-| `PhysParameters/CharPhysLength` | $L$ | $1\,\mathrm{m}$ | side length of the cavity |
-| `PhysParameters/CharPhysVelocity` | $u_\text{lid}$ | $1\,\mathrm{m/s}$ | velocity of the lid |
-| `PhysParameters/PhysViscosity` | $\nu$ | $10^{-3}\,\mathrm{m^2/s}$ | kinematic viscosity |
-| `PhysParameters/PhysDensity` | $\rho$ | $1\,\mathrm{kg/m^3}$ | density |
-| `PhysParameters/PhysMaxTime` | $T$ | $100\,\mathrm{s}$ | upper limit of the simulated time |
-| `ConvergenceCheck/Interval` | | $1\,\mathrm{s}$ | time window of the convergence check |
-| `ConvergenceCheck/Residuum` | | $10^{-3}$ | bound for the relative standard deviation of the average energy |
-| `Log/SaveTime` | | $1\,\mathrm{s}$ | interval of the console statistics |
-| `VisualizationVTK/SaveTime` | | $1\,\mathrm{s}$ | interval of the VTK output |
-| `VisualizationImages/SaveTime` | | $5\,\mathrm{s}$ | interval of the velocity heat maps |
-| `VisualizationGnuplot/SaveTime` | | $5\,\mathrm{s}$ | interval of the comparison with Ghia et al. |
+{{< include /examples/laminar/cavity2d/_ParameterTable.qmd >}}
 
-: Parameters of `cavity2d`, read from `cavity2d.xml` in `main()`. The first seven elements are found below `Param/Application`, the others below `Param/Output`. {#tbl-cavity2d-params}
+: Parameters of `cavity2d`. {#tbl-laminar-cavity2d-params}
 
 #### Validation
 

@@ -1,5 +1,6 @@
 ---
 features: [multiComponent, benchmark, primitives]
+documentation-state: old
 ---
 
 ### contactAngle3d
@@ -8,3 +9,9 @@ In this example, a semi-spherical droplet of fluid is initialized within a diffe
 The contact angle is measured as the droplet comes to equilibrium.
 This is compared with the analytical angle predicted by the parameters set for the boundary (100 degrees for preset values).
 This example demonstrates how to use the solid wetting boundaries for the free-energy model with two fluid components.
+
+#### Parameters
+
+{{< include /examples/multiComponent/contactAngle3d/_ParameterTable.qmd >}}
+
+: Parameters of `contactAngle3d`. {#tbl-contactAngle3d-params}

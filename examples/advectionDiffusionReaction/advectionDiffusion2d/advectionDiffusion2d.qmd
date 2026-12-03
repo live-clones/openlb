@@ -1,5 +1,6 @@
 ---
 features: [transient, benchmark, primitives]
+documentation-state: old
 ---
 
 ### advectionDiffusion2d
@@ -28,3 +29,13 @@ python3 advectionDiffusion2dPlot.py
 ```
 
 an error plot can be produced, which numerically validates the second-order convergence in space.
+
+#### Parameters
+
+{{< include /examples/advectionDiffusionReaction/advectionDiffusion2d/_ParameterTable.qmd >}}
+
+: Parameters of `advectionDiffusion2d.cpp`. {#tbl-advectionDiffusion2d-params}
+
+{{< include /examples/advectionDiffusionReaction/advectionDiffusion2d/_ParameterTableEoc.qmd >}}
+
+: Parameters of `eoc/advectionDiffusion2d.cpp`. {#tbl-advectionDiffusion2d-params-eoc}

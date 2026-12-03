@@ -1,0 +1,358 @@
+---
+# Template and guide for the documentation page of an example.
+#
+# Copy this file to examples/<category>/<name>/<name>.qmd in the source tree,
+# next to the code of the example, and replace its contents. Figures go into
+# examples/<category>/<name>/doc/fig/. Nothing has to be
+# registered anywhere: link_examples.sh finds the page and its doc/ directory,
+# adds them to the user guide, the PDF and the sidebar, and example_table.py
+# adds a row for the example to the overview table on the Examples page.
+#
+# The features the example covers, one column each in that table. Keep the
+# ones that apply and delete the others; write `features: []` if none of them
+# do. Without a features key the example is listed as not classified yet. The
+# keys are defined in doc/example_table.py, which warns about unknown ones.
+# The finished examples write the list in one line, e.g.
+#   features: [benchmark, primitives]
+features:
+  - turbulent       # turbulence modelling, e.g. LES or wall functions
+  - thermal         # heat transfer, temperature coupled to the flow
+  - multiComponent  # several fluid components or species
+  - multiPhase      # several phases, e.g. liquid and gas, free surfaces
+  - particles       # resolved or subgrid particles
+  - porousMedia     # flow through porous media
+  - transient       # time dependent flow
+  - benchmark       # compared against an analytical or reference solution
+  - showcase        # application oriented case beyond a test problem
+  - stl             # geometry read from an STL file
+  - primitives      # geometry built from indicator primitives
+  - checkpointing   # saves and loads the simulation state
+# The subset of the features above for which the example is a good starting
+# point for beginners; they are highlighted in green in the table. Mostly left
+# out.
+recommended-for-beginners: [primitives]
+# The state of the documentation, shown in the first column of the table:
+#   updated  written along this template (green)
+#   old      the documentation from before, still to be rewritten (dark yellow)
+#   todo     not documented yet, only a TODO note (black)
+# Set it to updated once the page has the sections below. Without the key the
+# state is listed as not classified yet; example_table.py warns about missing
+# and unknown values.
+documentation-state: updated
+---
+
+### myExample {#sec-example-laminar-myExample}
+
+This page is a template: it shows how the documentation of an example is
+written, and every section below explains what belongs in it while using the
+markup it describes. Read it next to its source, `doc/examples/template.qmd`.
+The reference implementation of these guidelines is
+[`laminar/cavity2d`](/examples/laminar/cavity2d/cavity2d.qmd); its source,
+`examples/laminar/cavity2d/cavity2d.qmd`, is the best starting point for a new
+page. [`turbulence/aorta3d`](/examples/turbulence/aorta3d/aorta3d.qmd) shows
+the same structure for an STL geometry and a transient flow.
+
+The first paragraph says in a few sentences what the example simulates and what
+it demonstrates, so that a reader can decide whether it is the one they are
+looking for. Name the methods it showcases, e.g. a boundary condition or the
+XML parameter interface, and cite the literature it is based on.
+
+The page starts with a level three heading that carries the name of the
+example, which is also the name of its directory and its `.qmd` file, followed
+by the label `{#sec-example-<category>-<name>}`, here
+`{#sec-example-laminar-myExample}`. All examples are collected into a single
+document for the PDF, in which the chapter (`#`) is *Examples* and the section
+(`##`) is the category, so an example only uses `###` for its title and `####`
+and `#####` below it. Do not give the page a `title` in the front matter; the
+heading is the title.
+
+The sections below come in this order and with these names on every page:
+*Governing equations*, *Boundary conditions*, *Domain*,
+*Discretization \& Descriptor*, *Results* or *Validation*, and *Files*. Write
+in full sentences and give every physical quantity with its symbol, value and
+unit, e.g. $L = 1\,\mathrm{m}$ or $\nu = 10^{-3}\,\mathrm{m^2/s}$.
+
+#### Governing equations
+
+State the domain, the unknowns and the equations that are solved, together
+with the material parameters and the dimensionless numbers that characterise
+the flow. Inline math is written between single dollar signs,
+$Re = u_\text{lid} L / \nu$, systems of equations in an `align` environment:
+
+```latex
+\begin{align}
+    \nabla \cdot \vel &= 0 \quad \text{in} \quad \Omega \times \I, \\
+    \partial_t \vel + (\vel \cdot \nabla) \vel &= -\frac{1}{\rho} \nabla p + \nu \Delta \vel \quad \text{in} \quad \Omega \times \I.
+\end{align}
+```
+
+\begin{align}
+    \nabla \cdot \vel &= 0 \quad \text{in} \quad \Omega \times \I, \\
+    \partial_t \vel + (\vel \cdot \nabla) \vel &= -\frac{1}{\rho} \nabla p + \nu \Delta \vel \quad \text{in} \quad \Omega \times \I.
+\end{align}
+
+The examples share a notation: the domain $\Omega$, the time interval $\I$,
+the velocity $\vel \in \R^d$, the pressure $p$, the density $\rho$ and the
+kinematic viscosity $\nu$. The macros `\vel`, `\I` and `\R` are defined in
+`doc/include/macros.tex`, which the website and the PDF share; add new math
+macros there. Text macros such as `\OpenLB` only work on the website.
+
+A single equation that is referred to gets a label after the closing `$$`:
+
+```markdown
+$$
+    u(y) = 4 u_\text{max} \frac{y}{H} \left( 1 - \frac{y}{H} \right)
+$$ {#eq-myExample-profile}
+```
+
+$$
+    u(y) = 4 u_\text{max} \frac{y}{H} \left( 1 - \frac{y}{H} \right)
+$$ {#eq-myExample-profile}
+
+and @eq-myExample-profile, written `@eq-myExample-profile`, refers to it.
+Every example ends up in the same PDF, so a label has to be unique across the
+whole user guide, not only on its page. Use the pattern
+`<type>-<name>-<what>`, as in `fig-cavity2d-domain` or `tbl-aorta3d-params`,
+and add the dimension where a 2D and a 3D variant share the text.
+
+Literature is cited by its key in `doc/literature.bib`, as @GHIA1982387
+(written `@GHIA1982387`) or [@GHIA1982387] (written `[@GHIA1982387]`). Add
+missing entries to that file; the bibliography is shared by the whole user
+guide.
+
+#### Boundary conditions
+
+Split the boundary $\partial \Omega$ into its parts, give the condition on each
+of them as an equation and state the initial condition. Name the material
+number (MN) that `prepareGeometry()` assigns to each part, so that the reader
+finds it in the code:
+
+```latex
+The boundary $\partial \Omega = \Gamma_D \cup \Gamma_{\mathrm{no\text{-}slip}}$
+consists of the moving lid $\Gamma_D$ (MN 3) and the walls at rest
+$\Gamma_{\mathrm{no\text{-}slip}}$ (MN 2) (@fig-cavity2d-domain),
+\begin{align}
+    \vel &= (u_\text{lid}, 0)^\top \quad \text{on} \quad \Gamma_D \times \I, \\
+    \vel &= \mathbf{0} \quad \text{on} \quad \Gamma_{\mathrm{no\text{-}slip}} \times \I.
+\end{align}
+```
+
+#### Domain
+
+Describe the geometry with its dimensions and how it is built, from indicator
+primitives or from an STL file with `Mesh::fromSTL()`, and show it in a sketch
+with the boundary parts and their material numbers. Figures live in the
+`doc/fig/` directory of the example and are referenced with an absolute path,
+because the page is rendered both on its own and as part of the PDF. Give them
+a caption, a width, a label and the class `.lightbox`, which lets the reader
+enlarge them on the website:
+
+```markdown
+![Domain and boundary conditions of `cavity2d`, with the material numbers (MN) assigned in `prepareGeometry()`.](/examples/laminar/cavity2d/doc/fig/cavity2dDomain.svg){width="60%" #fig-myExample-domain .lightbox}
+```
+
+![Domain and boundary conditions of `cavity2d`, with the material numbers (MN) assigned in `prepareGeometry()`.](/examples/laminar/cavity2d/doc/fig/cavity2dDomain.svg){width="60%" #fig-myExample-domain .lightbox}
+
+@fig-myExample-domain, written `@fig-myExample-domain`, refers to it. Prefer
+SVG for sketches and plots and PNG for renderings. Keep the sources of a
+figure, e.g. the TikZ file of a sketch, next to it, but not the auxiliary
+files LaTeX writes.
+
+#### Discretization \& Descriptor
+
+Give the resolution $N$, the lattice spacing $\Delta x$ and, where it matters,
+the time step size, and say how the unit converter derives them. Name the
+collision operator, the velocity set and the boundary methods by the names used
+in the code, and link the sections of the user guide that explain them:
+
+```markdown
+The LBM collision operator is the BGK operator, used as `ConstRhoBGKdynamics`
+([Collision Operators](/content/02_core.qmd#collision-operators)), together with
+the D2Q9 velocity set ([Lattice Structures](/content/01_introduction.qmd#sec-lattice-structures)).
+The walls are treated with `InterpolatedVelocity`
+([Define Boundary Method](/content/06_initial_boundary.qmd#sec-defineBoundaryMethod)).
+```
+
+Then show the case definition of the example as a listing. Code is quoted
+inline as `SuperLattice`, or in a block with its language, which enables
+syntax highlighting; a div with a label and a caption below the block makes it
+a numbered listing:
+
+````markdown
+::: {#lst-myExample-case}
+```{.cpp}
+using MyCase = Case<
+  NavierStokes, Lattice<double, descriptors::D2Q9<>>
+>;
+```
+Case definition for the `myExample` example.
+:::
+````
+
+::: {#lst-myExample-case}
+```{.cpp}
+using MyCase = Case<
+  NavierStokes, Lattice<double, descriptors::D2Q9<>>
+>;
+```
+Case definition for the `myExample` example.
+:::
+
+The case definition is referred to as @lst-myExample-case. Further listings,
+e.g. of a coupling or of the evaluation in `getResults()`, follow the same
+pattern.
+
+The parameters of the example close this section. They are kept in a table of
+their own, `doc/_ParameterTable.qmd`, which the page includes and captions:
+
+```markdown
+The parameters are set in `main()` and given in @tbl-myExample-params.
+
+{{{< include doc/_ParameterTable.qmd >}}}
+
+: Parameters of `myExample`, as set in `main()`. {#tbl-myExample-params}
+```
+
+The table has the columns below and lists the parameters by the names used in
+the code, in alphabetical order. The caption says where the values are set,
+e.g. in `main()` or read from an XML file, and how they can be overridden:
+
+| Parameter | Symbol | Value | Unit | Description |
+|-----|-----|-----|-----|-----|
+| MAX_PHYS_T | $T$ | 100 | $\mathrm{s}$ | upper limit of the simulated time |
+| PHYS_CHAR_LENGTH | $L$ | 1 | $\mathrm{m}$ | side length of the cavity |
+| PHYS_CHAR_VELOCITY | $u_\text{lid}$ | 1 | $\mathrm{m/s}$ | velocity of the lid |
+| PHYS_VTK_ITER_T | | 1 | $\mathrm{s}$ | interval of the VTK output |
+| RESOLUTION | $N$ | 128 | | number of cells per characteristic length |
+
+: Parameters of `myExample`, as set in `main()`. Each of them can be overridden on the command line, e.g. `./myExample --RESOLUTION 64`. {#tbl-myExample-params}
+
+#### Validation
+
+Benchmark examples have a section *Validation*, all others a section
+*Results*. Show what the example produces and discuss it with numbers: when
+the flow reaches its steady state, how large the error with respect to the
+analytical or reference solution is and how it changes with the resolution.
+Name the functions and functors that compute the output, e.g. `getResults()`,
+and what they print to the console.
+
+Several images form one figure with subcaptions when they are wrapped in a
+labelled div. Wrapped once more in a div of class `.image-slider`, the figure
+becomes a slider on the website, e.g. for a time series, while the PDF shows
+all panels side by side; `.image-slider-wide` uses the full text width:
+
+```markdown
+::: {.image-slider}
+::: {#fig-myExample-ghia layout-ncol="3"}
+![$t = 5\,\mathrm{s}$](/examples/laminar/cavity2d/doc/fig/ghia/centerVelocityX_iT6400.svg)
+
+![$t = 15\,\mathrm{s}$](/examples/laminar/cavity2d/doc/fig/ghia/centerVelocityX_iT19200.svg)
+
+![$t = 28.9\,\mathrm{s}$, converged](/examples/laminar/cavity2d/doc/fig/ghia/centerVelocityX_iT37004.svg)
+
+Horizontal velocity $u_x$ on the vertical centreline, compared with @GHIA1982387.
+:::
+:::
+```
+
+::: {.image-slider}
+::: {#fig-myExample-ghia layout-ncol="3"}
+![$t = 5\,\mathrm{s}$](/examples/laminar/cavity2d/doc/fig/ghia/centerVelocityX_iT6400.svg)
+
+![$t = 15\,\mathrm{s}$](/examples/laminar/cavity2d/doc/fig/ghia/centerVelocityX_iT19200.svg)
+
+![$t = 28.9\,\mathrm{s}$, converged](/examples/laminar/cavity2d/doc/fig/ghia/centerVelocityX_iT37004.svg)
+
+Horizontal velocity $u_x$ on the vertical centreline, compared with @GHIA1982387.
+:::
+:::
+
+@fig-myExample-ghia refers to the whole figure. Content that only works in one
+format, such as an animated GIF, gets a still image for the PDF. Both variants
+carry the same label, so references work in either format:
+
+```markdown
+::: {.content-visible when-format="html"}
+![Velocity magnitude until convergence.](/examples/laminar/cavity2d/doc/fig/cavity2d_velocity.gif){width="100%" #fig-myExample-velocity .lightbox}
+:::
+
+::: {.content-visible when-format="pdf"}
+![Velocity magnitude at convergence.](/examples/laminar/cavity2d/doc/fig/cavity2d_velocity_converged.png){width="100%" #fig-myExample-velocity .lightbox}
+:::
+```
+
+Larger GIFs and videos are not committed to the repository. Upload them to
+the [OpenLB YouTube channel](https://www.youtube.com/@openlb) instead and embed
+them with the `video` shortcode. Inside a labelled div with a caption, the
+video becomes a figure that can be referred to like any other. The PDF cannot
+play it, so it gets a still image and the link to the video:
+
+```markdown
+::: {.content-visible when-format="html"}
+::: {#fig-myExample-video}
+{{{< video https://www.youtube.com/watch?v=0YE1e_CJXfw >}}}
+
+Wake of a blade-resolved wall-modelled LES of a model wind turbine rotor.
+:::
+:::
+
+::: {.content-visible when-format="pdf"}
+![Wake of a blade-resolved wall-modelled LES of a model wind turbine rotor, see the [video](https://www.youtube.com/watch?v=0YE1e_CJXfw).](/examples/<category>/<name>/doc/fig/rotorWake.png){width="100%" #fig-myExample-video}
+:::
+```
+
+::: {.content-visible when-format="html"}
+::: {#fig-myExample-video}
+{{< video https://www.youtube.com/watch?v=0YE1e_CJXfw >}}
+
+Wake of a blade-resolved wall-modelled LES of a model wind turbine rotor.
+:::
+:::
+
+@fig-myExample-video, written `@fig-myExample-video`, refers to the video.
+The embedded video only plays when the page is served over HTTP, see
+*Checking the page* below.
+
+Links to another example need the same treatment, since a link to a page means
+nothing in the PDF, where the label of the example takes its place:
+
+```markdown
+[[`laminar/cavity2d`](/examples/laminar/cavity2d/cavity2d.qmd)]{.content-visible when-format="html"}[`laminar/cavity2d` (@sec-example-laminar-cavity2d)]{.content-visible when-format="pdf"}
+```
+
+Notes that the reader must not miss go into a callout, which is rendered as a
+box on the website and in the PDF:
+
+::: {.callout-note}
+Callouts come as `callout-note`, `callout-tip`, `callout-important`,
+`callout-warning` and `callout-caution`. Use them sparingly.
+:::
+
+#### Files
+
+The page ends with the files of the example, each with a short note, so that
+a reader knows where to look, followed by the output the example writes:
+
+```
+myExample/
+├── myExample.cpp      main(): parameters, geometry, lattice, time loop and output
+├── myExample.xml      parameters of the simulation and of the output
+└── Makefile
+```
+
+The results are written to `tmp/` in the directory the example is run from.
+`vtkData/` holds the VTK output for ParaView, `imageData/` the heat maps and
+`gnuplotData/` the plots and data of the comparison with the reference.
+
+#### Checking the page
+
+This section belongs to the template only. Run `make website` in `doc/` and
+serve the result with `python3 -m http.server --directory ug`, then open
+<http://localhost:8000>: the example appears in the sidebar under its
+category and in the table on the Examples page. Opening `doc/ug/index.html`
+directly from disk works for most of the page, but embedded YouTube videos
+then fail with error 153, because the browser sends no referrer to YouTube
+from a `file://` page. The build reports examples
+without a `features` list and unknown feature keys. Build the PDF with
+`make pdf` as well when you add figures, equations or labels, because
+duplicate labels and LaTeX-only problems only show up there.

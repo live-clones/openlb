@@ -1,49 +1,127 @@
 ---
-features: [transient, benchmark, stl, primitives]
+features: [transient, stl, primitives]
 recommended-for-beginners: [stl]
+documentation-state: updated
 ---
+### pipeWithValve3d {#sec-example-turbulence-pipeWithValve3d}
 
-### pipeWithValve3d
+This example simulates the flow through a pipe with a valve inside: fluid enters the pipe through the left cross-section, is forced through the gap left by the valve disc, which is rotated by $75^{\circ}$ about the $z$-axis, and leaves through the right cross-section.
+The pipe and the valve geometries are read from STL files, which makes the example a template for simulations on imported surface geometries, for instance from CAD or measurements.
+It is a learning example with a compact code, meant for trying out other valve angles and positions, collision operators and boundary conditions, for instance a turbulence model in the bulk.
+A two-dimensional learning example with geometry from primitive indicators is simulated in [`forBeginners/pipeWithValve3d`](/examples/forBeginners/pipeWithValve3d/pipeWithValve3d.qmd).
 
-This example shows how to use STL files for the channel geometry and for an obstacle in it. It describes the flow in a pipe with a valve under a predefined angle. The pipe geometry is included via `STLreader<T> pipe( "pipe.stl", converter.getPhysDeltaX(), 0.001)` and the valve geometry via `STLreader<T> valve( "valve.stl", converter.getPhysDeltaX(), 0.001)`. Both geometries were created in FreeCAD and exported in STL format with mm units. The case is discretized with a D3Q19 lattice and `BGKdynamics`. On the inlet and outlet planes of the pipe, the `boundary::set<boundary::InterpolatedVelocity>(sLattice, superGeometry, 3)` and `boundary::set<boundary::InterpolatedPressure>(sLattice, superGeometry, 4)` boundaries are set. On the walls of the pipe and of the valve `BounceBack` dynamics are used as no-slip boundary conditions. For the definition of inlet and outlet material numbers, the maximal and minimal coordinates of the pipe STL surrounding cells are used:
+#### Governing equations
 
+The domain $\Omega \times \I$, where $\Omega \subset \R^3$ in metres is the interior of the pipe read from `pipe.stl` and $\I = \R_{\geq 0}$ in seconds, is considered with the following governing equations with the velocity field $\vel \in \R^3$ and the pressure $p \in \R$ for the incompressible flow of a Newtonian fluid with kinematic viscosity $\nu \in \R_{> 0}$ and constant density $\rho \in \R_{> 0}$,
+\begin{align}
+    \nabla \cdot \vel &= 0 \quad \text{in} \quad \Omega \times \I, \\
+    \partial_t \vel + (\vel \cdot \nabla) \vel &= -\frac{1}{\rho} \nabla p + \nu \Delta \vel \quad \text{in} \quad \Omega \times \I.
+\end{align}
+With the characteristic length $L = 0.5\,\mathrm{m}$, the characteristic velocity $U = 0.2\,\mathrm{m/s}$ and $\nu = 5 \cdot 10^{-4}\,\mathrm{m^2/s}$, the Reynolds number $Re = U L / \nu = 200$.
+
+#### Boundary conditions
+
+The boundary $\partial \Omega = \Gamma_\text{in} \cup \Gamma_\text{out} \cup \Gamma_\text{wall} \cup \Gamma_\text{valve}$ consists of the inlet $\Gamma_\text{in}$ (MN 3) at the left end of the pipe, the outlet $\Gamma_\text{out}$ (MN 4) at the whole right end, the pipe walls $\Gamma_\text{wall}$ (MN 2) and the valve surface $\Gamma_\text{valve}$ (MN 5),
+\begin{align}
+    \vel &= (u_\text{in}(r, t), 0, 0)^\top \quad \text{on} \quad \Gamma_\text{in} \times \I, \\
+    p &= 0 \quad \text{on} \quad \Gamma_\text{out} \times \I, \\
+    \vel &= 0 \quad \text{on} \quad (\Gamma_\text{wall} \cup \Gamma_\text{valve}) \times \I.
+\end{align}
+The walls and the valve are no-slip walls: the fluid can neither pass them nor slide along them.
+The inflow profile is a Poiseuille parabola across the inlet cross-section with radius $R$, evaluated with a half-cell wall offset, whose maximum velocity is smoothly ramped up from zero,
+$$
+    u_\text{in}(r, t) = 2.25\, s(t)\, U \left( 1 - \left( \frac{r}{R} \right)^2 \right), \qquad s(t) = \tau^3 \left( 10 - 15 \tau + 6 \tau^2 \right), \quad \tau = \min\left( \frac{t}{T_\text{start}}, 1 \right),
+$$
+with the distance $r$ from the axis of the inlet cross-section and the ramp-up time $T_\text{start} = 6.4\,\mathrm{s}$; fully ramped, the profile peaks at $2.25\, U = 0.45\,\mathrm{m/s}$ at the axis.
+`setTemporalValues()` sets it with `CirclePoiseuille3D` (wall offset $\Delta x / 2$) every $30$ time steps, that is every `UPDATE_TIME` $= 9.375 \cdot 10^{-3}\,\mathrm{s}$, during the ramp-up over the first $40\,\%$ of the simulated time $T$; afterwards, the last profile stays in place.
+For the GPU run, the fixed velocity field is updated with `setProcessingContext` after every change of the profile.
+The fluid is initially at rest.
+
+#### Domain
+
+The pipe geometry is read from the STL file `pipe.stl`, whose coordinates are scaled by `STL_SCALING` $= 0.001$ from millimetres to metres, and `createMesh()` builds the voxel mesh from its surface with `Mesh::fromSTL()`.
+`prepareGeometry()` marks one layer of cells around the pipe, added by `IndicatorLayer3D`, as wall (MN 2) and the inside as fluid (MN 1), and renames the wall cells at the left end to the inlet (MN 3) and those at the right end to the outlet (MN 4).
+The valve is read from the STL file `valve.stl` by `STLreader`, rotated by `ANGLE` $= 75^{\circ}$ about the $z$-axis through `ROTATION_POINT` $= (0.15, 0, 0)\,\mathrm{m}$ with `IndicatorRotate`, and its cells inside the fluid are renamed to MN 5, as in @lst-pipeWithValve3d-geometry; the valve is placed once before the run and does not move during the simulation.
+Finally, `geometry.clean()` removes all not needed boundary voxels outside the surface and `geometry.checkForErrors()` checks the geometry.
+
+::: {#lst-pipeWithValve3d-geometry}
 ```{.cpp}
-superGeometry.rename( 0,2,indicator );
-superGeometry.rename( 2,1,pipe );
-superGeometry.clean();
+auto pipeI = myCase.getMesh().getIndicator("pipe.stl");
+IndicatorLayer3D<T> extendedDomain(pipeI, physDeltaX);
 
-Vector<T,3> origin = superGeometry.getStatistics().getMinPhysR(2);
-origin[1] += converter.getPhysDeltaX()/2.;
-origin[2] += converter.getPhysDeltaX()/2.;
-
-Vector<T,3> extend = superGeometry.getStatistics().getMaxPhysR(2);
-extend[1] = extend[1]-origin[1]-converter.getPhysDeltaX()/2.;
-extend[2] = extend[2]-origin[2]-converter.getPhysDeltaX()/2.;
+geometry.rename(0, 2, extendedDomain);
+geometry.rename(2, 1, pipeI);
+geometry.clean();
 
 // Set material number for inflow
-origin[0] = superGeometry.getStatistics().getMinPhysR(2)[0]
-    -converter.getPhysDeltaX();
-extend[0] = 2*converter.getPhysDeltaX();
-IndicatorCuboid3D<T> inflow( extend,origin );
-superGeometry.rename( 2,3,inflow );
+origin[0] = geometry.getStatistics().getMinPhysR(2)[0] - physDeltaX;
+extend[0] = 2 * physDeltaX;
+IndicatorCuboid3D<T> inflow(extend, origin);
+geometry.rename(2, 3, inflow);
+
+// Set material number for outflow
+origin[0] = geometry.getStatistics().getMaxPhysR(2)[0] - physDeltaX;
+extend[0] = 2 * physDeltaX;
+IndicatorCuboid3D<T> outflow(extend, origin);
+geometry.rename(2, 4, outflow);
+
+// Rotate the valve and set material number for it
+STLreader<T> valveI("valve.stl", physDeltaX, 0.001);
+const auto rotationPoint = parameters.get<parameters::ROTATION_POINT>();
+const auto rotationAxis = parameters.get<parameters::ROTATION_AXIS>();
+const T angle = parameters.get<parameters::ANGLE>();
+T rotationAngle = std::numbers::pi_v<T> / T(180) * angle;
+IndicatorRotate<T,3> valveRot(rotationPoint, rotationAxis, rotationAngle, valveI);
+geometry.rename(1, 5, valveRot);
 ```
+Assignment of the material numbers in `prepareGeometry()`.
+:::
 
-The valve inside the pipe is rotated using the rotation indicator `IndicatorRotate<T,3> valveRot(rotationPoint, rotationAxis, rotationAngle, valve)`.
+#### Discretization \& Descriptor
 
-To get a stable simulation, a velocity ramp is used at the beginning of the simulation:
+In this example, the domain is discretized with a uniform voxel grid with the lattice spacing $\Delta x = 1.25\,\mathrm{mm}$, set directly in `main()`; the voxelisation of the STL surfaces and the number of fluid voxels are printed by `geometry.getStatistics().print()`.
+The unit converter `UnitConverter` takes the time step size $\Delta t = 3.125 \cdot 10^{-4}\,\mathrm{s}$ also directly: the lattice velocity of the characteristic velocity is $U\, \Delta t / \Delta x = 0.05$, so the simulated $16\,\mathrm{s}$ take $51\,200$ time steps, and the relaxation time is $\tau = 0.8$ ($\omega = 1.25$).
 
+The LBM collision operator is the BGK operator with a single relaxation time ([Collision Operators](/content/02_core.qmd#collision-operators)), used as `BGKdynamics`, together with the D3Q19 velocity set ([Lattice Structures](/content/01_introduction.qmd#sec-lattice-structures)). The lattice uses the floating point type `FLOATING_POINT_TYPE` set by the build.
+The pipe walls (MN 2) and the valve (MN 5) are treated with `BounceBack`, the inlet (MN 3) with `InterpolatedVelocity` and the outlet (MN 4) with `InterpolatedPressure` ([Define Boundary Method](/content/06_initial_boundary.qmd#sec-defineBoundaryMethod)).
+These are the lines to change for experiments with the example: `SmagorinskyBGKdynamics` instead of `BGKdynamics`, together with the Smagorinsky constant `collision::LES::SMAGORINSKY`, gives a large eddy simulation, and `ANGLE`, `ROTATION_POINT` and `ROTATION_AXIS` set how far the valve is closed and where it is pivoted.
+
+The corresponding lattice is defined inside the case definition in `pipeWithValve3d.cpp` as in @lst-pipeWithValve3d-case.
+
+::: {#lst-pipeWithValve3d-case}
 ```{.cpp}
-PolynomialStartScale<T,int> StartScale( iTmaxStart, T( 1 ) );
-// Creates and sets the Poiseuille inflow profile using functors
-int iTvec[1] = {iT};
-T frac[1] = {};
-StartScale( frac,iTvec );
-std::vector<T> maxVelocity(3,0);
-maxVelocity[0] = 2.25*frac[0]*converter.getCharLatticeVelocity();
-T distance2Wall = converter.getPhysDeltaX()/2.;
-CirclePoiseuille3D<T> poiseuilleU(superGeometry, 3, 
-    maxVelocity[0], distance2Wall);
-sLattice.defineU( superGeometry, 3, poiseuilleU );
+using MyCase = Case<
+  NavierStokes, Lattice<FLOATING_POINT_TYPE, descriptors::D3Q19<>>
+>;
+```
+Case definition for the `pipeWithValve3d` example.
+:::
+
+The example defines its own parameter fields `ROTATION_POINT` and `ROTATION_AXIS` in the namespace `olb::parameters`.
+The parameters are set in `main()` and given in @tbl-pipeWithValve3d-params.
+
+{{< include /examples/forBeginners/pipeWithValve3d/_ParameterTable.qmd >}}
+
+: Parameters of `pipeWithValve3d`, as set in `main()`. {#tbl-pipeWithValve3d-params}
+
+#### Results
+
+Every $0.3\,\mathrm{s}$, `getResults()` writes the velocity and the pressure to `tmp/vtkData/pipeWithValve3d.pvd`, and every $0.1\,\mathrm{s}$, it prints the lattice statistics and the timer.
+Before every VTK output, the field data is copied from the GPU to the CPU by `lattice.setProcessingContext(ProcessingContext::Evaluation)`.
+
+During the ramp-up, the Poiseuille inflow accelerates the fluid at rest through the pipe.
+Because the valve disc blocks most of the cross-section, the flow accelerates through the gap between the valve and the pipe wall, separates behind the disc and fills the wake with vortices, so the flow behind the valve stays unsteady for the rest of the run.
+In ParaView, the pressure functor shows the pressure rise upstream of the valve and the pressure drop across it, which grows with the valve angle, and the velocity functor shows the jet through the gap and the recirculation zones downstream.
+Which flow structures develop depends sensitively on the valve angle `ANGLE`.
+
+#### Files
+
+```
+pipeWithValve3d/
+├── pipeWithValve3d.cpp   main(): parameters; mesh from STL, geometry, lattice, inflow ramp-up, time loop and output
+├── pipe.stl              surface of the pipe, coordinates in mm
+├── valve.stl             surface of the valve, coordinates in mm
+└── Makefile
 ```
 
 The simulation results in a flow around the valve with the velocity field visualized in the following @fig-pipeWithValve.

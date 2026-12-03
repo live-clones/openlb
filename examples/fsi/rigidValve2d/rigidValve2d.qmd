@@ -1,5 +1,6 @@
 ---
 features: [transient, benchmark, primitives]
+documentation-state: old
 ---
 
 ### rigidValve2d
@@ -7,3 +8,9 @@ features: [transient, benchmark, primitives]
 This example implements the model for predicting the dynamic response of a mechanical heart valve as described by Stijnen *et al.* [@stijnen2004].
 
 ![Exemplary time step portraying the physical velocity in the example `rigidValve2d`.](/examples/fsi/rigidValve2d/doc/fig/rigidValve2d.png){#fig-rigidValve2D width="90%"}
+
+#### Parameters
+
+{{< include /examples/fsi/rigidValve2d/_ParameterTable.qmd >}}
+
+: Parameters of `rigidValve2d`. {#tbl-rigidValve2d-params}

@@ -1,5 +1,6 @@
 ---
 features: [particles, transient, benchmark, showcase, primitives]
+documentation-state: old
 ---
 
 ### dkt2d
@@ -55,3 +56,9 @@ After that, results are written, and the fluid lattice is processed by calling `
 
 To get data for writing particle results, it is sufficient to call the `particleSystem.get()` function with the `iD` of the required particle and then extract data from the particle element.
 Note this is not possible when using a `SuperParticleSystem`.
+
+#### Parameters
+
+{{< include /examples/particles/dkt2d/_ParameterTable.qmd >}}
+
+: Parameters of `dkt2d`. {#tbl-dkt2d-params}

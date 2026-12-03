@@ -1,3 +1,7 @@
+---
+documentation-state: old
+---
+
 #### periodicPlate (quasistationary)
 
 Quasistationary deformation of a periodic square plate under a static body
@@ -10,3 +14,9 @@ without any boundary condition.
 The `run.sh` script sweeps the resolution from 30 to 120 and averages the
 experimental order of convergence of displacement and stress into
 `tmp/gnuplotData/data/eoc.csv`.
+
+#### Parameters
+
+{{< include /examples/structuralmechanics/linearElasticity/quasistationary/periodicPlate/_ParameterTable.qmd >}}
+
+: Parameters of `periodicPlate`. {#tbl-structuralmechanics-linearElasticity-quasistationary-periodicPlate-params}

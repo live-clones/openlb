@@ -1,3 +1,13 @@
+---
+documentation-state: todo
+---
+
 ### electroChemicalSaturationInPorousRock3d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/showCase/electroChemicalSaturationInPorousRock3d/_ParameterTable.qmd >}}
+
+: Parameters of `electroChemicalSaturationInPorousRock3d`. {#tbl-electroChemicalSaturationInPorousRock3d-params}

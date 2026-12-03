@@ -1,3 +1,7 @@
+---
+documentation-state: old
+---
+
 ### testFlow3dEoc
 
 This app implements a Navier--Stokes flow with an analytical solution [@krause:10b].
@@ -17,3 +21,9 @@ The class structure is as follows: `TestFlowBase` implements the basic simulatio
 Since it shall later be used for adjoint optimization, it inherits from `AdjointLbSolverBase`.
 The specification `TestFlowSolver` then implements the standard simulation.
 The distinction between `TestFlowBase` and `TestFlowSolver` is solely because `TestFlowBase` will also be used for optimization.
+
+#### Parameters
+
+{{< include /examples/pdeSolverEoc/testFlow3dEoc/_ParameterTable.qmd >}}
+
+: Parameters of `testFlow3dEoc`. {#tbl-testFlow3dEoc-params}

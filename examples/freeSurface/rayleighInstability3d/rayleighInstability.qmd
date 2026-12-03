@@ -1,5 +1,6 @@
 ---
 features: [multiComponent, multiPhase, transient, primitives]
+documentation-state: old
 ---
 
 ### RayleighInstability3d
@@ -19,3 +20,9 @@ This initial sine wave can be seen in the setup step: Red cells are full, blue c
 Test two figures
 
 :::
+
+#### Parameters
+
+{{< include /examples/freeSurface/rayleighInstability3d/_ParameterTable.qmd >}}
+
+: Parameters of `rayleighInstability`. {#tbl-rayleighInstability-params}

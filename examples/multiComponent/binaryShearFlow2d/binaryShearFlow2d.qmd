@@ -1,5 +1,6 @@
 ---
 features: [multiComponent, transient, benchmark, showcase, primitives]
+documentation-state: old
 ---
 
 ### binaryShearFlow2d
@@ -9,3 +10,9 @@ The top and bottom walls are moving in opposite directions, such that the drople
 The default parameter setting is taken from [@komrakova:2014] and injected into the more general ternary free energy model from [@semprebon:16].
 Both scenarios, breakup and steady state of the initial droplet, are implemented and visualized as `.vtk` output.
 Reference simulations are provided in [@simonis:23a].
+
+#### Parameters
+
+{{< include /examples/multiComponent/binaryShearFlow2d/_ParameterTable.qmd >}}
+
+: Parameters of `binaryShearFlow2d`. {#tbl-binaryShearFlow2d-params}

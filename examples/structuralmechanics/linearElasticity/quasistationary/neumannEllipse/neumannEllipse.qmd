@@ -1,3 +1,7 @@
+---
+documentation-state: old
+---
+
 #### neumannEllipse (quasistationary)
 
 The ellipse geometry of `quasistationary/dirichletEllipse` with traction
@@ -8,3 +12,9 @@ inner ones as holes, so the normals point the right way on each of them.
 
 The `run.sh` script performs the same resolution sweep and order of convergence
 study as `quasistationary/periodicPlate`.
+
+#### Parameters
+
+{{< include /examples/structuralmechanics/linearElasticity/quasistationary/neumannEllipse/_ParameterTable.qmd >}}
+
+: Parameters of `neumannEllipse`. {#tbl-neumannEllipse-params}

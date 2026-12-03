@@ -1,5 +1,6 @@
 ---
 features: [turbulent, thermal, transient, benchmark, showcase, primitives]
+documentation-state: old
 ---
 
 ### rayleighBenard3d
@@ -46,3 +47,9 @@ The cosine term introduces a disturbance in the system, which enhances the appea
 Computations are run for a range of different Rayleigh ($3\cdot 10^3$, $6\cdot 10^5$) and Prandtl numbers ($0.3$, $1$).
 The spatial resolution was fixed to $100$ cells in the $y$-direction, and the time discretization was switched between $10^{-3}$ and $10^{-4}$, which give lattice velocities of $0.1$ and $0.01$ respectively.
 The convergence criterion is applied to the average energy, and it is set to a precision of $10^{-5}$.
+
+#### Parameters
+
+{{< include /examples/thermal/rayleighBenard3d/_ParameterTable.qmd >}}
+
+: Parameters of `rayleighBenard3d`. {#tbl-rayleighBenard3d-params}

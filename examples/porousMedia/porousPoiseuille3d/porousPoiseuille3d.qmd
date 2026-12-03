@@ -1,5 +1,6 @@
 ---
 features: [porousMedia, benchmark, primitives]
+documentation-state: old
 ---
 
 ### porousPoiseuille3d
@@ -7,3 +8,9 @@ features: [porousMedia, benchmark, primitives]
 These examples simulate Poiseuille flows through porous media.
 The implementation reproduces the benchmark *Example A* by Guo and Zhao [@guo2002lattice].
 The theoretical maximum velocity is calculated as in [@guo2002lattice, Equation (21)], and the velocity profile as in [@guo2002lattice, Equation (23)].
+
+#### Parameters
+
+{{< include /examples/porousMedia/porousPoiseuille3d/_ParameterTable.qmd >}}
+
+: Parameters of `porousPoiseuille3d`. {#tbl-porousPoiseuille3d-params}

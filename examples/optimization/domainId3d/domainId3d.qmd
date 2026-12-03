@@ -1,5 +1,6 @@
 ---
 features: [porousMedia, benchmark, showcase, primitives]
+documentation-state: old
 ---
 
 ### domainId3d
@@ -41,3 +42,9 @@ The following optimization parameters are specified in the context of domain ide
 - `StartValueType`: select between Control, Permeability and Porosity.
 
 This app design omits the implementation of a solver class and uses operator-based functors for optimization-related operations.
+
+#### Parameters
+
+{{< include /examples/optimization/domainId3d/_ParameterTable.qmd >}}
+
+: Parameters of `domainId3d`. {#tbl-domainId3d-params}

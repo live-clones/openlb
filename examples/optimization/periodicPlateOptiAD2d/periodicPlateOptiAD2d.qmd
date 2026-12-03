@@ -1,3 +1,7 @@
+---
+documentation-state: old
+---
+
 ### periodicPlateOptiAD2d
 
 Identification of the two amplitudes of a body force field on a periodic plate,
@@ -133,7 +137,7 @@ on the command line updates them too.
 
 | Parameter | Type | Default | Meaning |
 |---|---|---|---|
-| `PHYS_MAX_T` | double | `30` | pseudo-time budget; the step cap is `PHYS_MAX_T`$/\Delta t = $ `PHYS_MAX_T`$\cdot N_x^2$. The benchmark uses `100` |
+| `PHYS_MAX_T` | double | `30` | pseudo-time budget; the step cap is `PHYS_MAX_T`$/\Delta t =$ `PHYS_MAX_T`$\cdot N_x^2$. The benchmark uses `100` |
 | `CONVERGENCE_PRECISION` | double | `1e-7` | relative tolerance of the steady-state check; `0` disables the check and runs the full budget |
 | `CONV_ITER` | double | `10` | window length of the `ValueTracer` that watches the monitored value |
 | `CONV_VALUE` | double | `1` | slot the case writes the monitored value into (the mean squared displacement); not a user knob |

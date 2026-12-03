@@ -1,3 +1,7 @@
+---
+documentation-state: old
+---
+
 #### neumannPlate (elastodynamics)
 
 The manufactured elastodynamics problem of
@@ -8,3 +12,9 @@ the boundary coordinates and the outward normal as additional fields.
 
 The `run.sh` script performs the same resolution sweep and order of convergence
 study as `elastodynamics/vectorLBM/periodicPlate`.
+
+#### Parameters
+
+{{< include /examples/structuralmechanics/linearElasticity/elastodynamics/vectorLBM/neumannPlate/_ParameterTable.qmd >}}
+
+: Parameters of `neumannPlate`. {#tbl-neumannPlate-params}

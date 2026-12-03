@@ -1,7 +1,14 @@
 ---
 features: [benchmark, primitives]
+documentation-state: old
 ---
 
 ### poiseuille2dEoc
 
 The examples `poiseuille2dEoc` and `poiseuille3dEoc` are extensions of the `poiseuille2d` and `poiseuille3d` examples, respectively, focusing on the experimental order of convergence (EOC) of the simulation.
+
+#### Parameters
+
+{{< include /examples/pdeSolverEoc/poiseuille2dEoc/_ParameterTable.qmd >}}
+
+: Parameters of `poiseuille2dEoc`. {#tbl-poiseuille2dEoc-params}

@@ -453,8 +453,8 @@
               tikzfill pdfcol fontawesome5 algorithms algorithmicx placeins spath3
               siunitx algpseudocodex fifo-stack varwidth tabto-ltx totcount tikzmark
               tocloft
-              # required by doc/include/latex_includes.tex
-              scrhack setspaceenhanced lscapeenhanced floatbytocbasic;
+              scrhack setspaceenhanced lscapeenhanced floatbytocbasic
+              fvextra upquote lineno;
           };
 
         in [

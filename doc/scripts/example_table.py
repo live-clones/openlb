@@ -3,9 +3,10 @@
 # Pre-render helper for the OpenLB user guide.
 #
 # Builds the tabular overview of the examples -- one row per example, one
-# column per feature -- in two forms: as HTML for the Examples page of the
-# website (examples/index_web.qmd), and as LaTeX for the A3 pages that open
-# the examples chapter of the PDF (examples/index_pdf.qmd).
+# column for the state of its documentation and one per feature -- in two
+# forms: as HTML for the Examples page of the website (examples/index_web.qmd),
+# and as LaTeX for the A3 pages that open the examples chapter of the PDF
+# (examples/index_pdf.qmd).
 #
 # The table is assembled from two sources:
 #
@@ -14,11 +15,13 @@
 #     guide, grouped by category, so rows, categories and the links to the
 #     example pages all follow the source tree without further maintenance.
 #   * the front matter of each example's own .qmd file, which says which
-#     features the example covers, using the keys of FEATURES below:
+#     features the example covers, using the keys of FEATURES below, and how
+#     far its documentation is, using the values of DOC_STATES:
 #
 #         ---
 #         features: [transient, benchmark, primitives]
 #         recommended-for-beginners: [primitives]
+#         documentation-state: updated
 #         ---
 #
 #     Features listed under recommended-for-beginners are shown in green and
@@ -39,11 +42,12 @@
 # also be run by hand.
 
 import html
+import os
 import re
 import sys
 from pathlib import Path
 
-doc_dir = Path(__file__).resolve().parent
+doc_dir = Path(__file__).resolve().parent.parent
 examples_dir = doc_dir / "examples"
 includes = examples_dir / "_includes.qmd"
 web_table = examples_dir / "_table.qmd"
@@ -71,6 +75,16 @@ FEATURES = [
     ("checkpointing", "check-pointing"),
 ]
 
+# The column in front of the features gives the state of the documentation of
+# each example, from the documentation-state key in its front matter: the
+# value, the class of the cell on the website (include/table_style.html) and
+# the text colour in the PDF (defined in write_pdf()). An example without the
+# key, or with another value, is shown as not classified yet ("?").
+DOC_STATES = {
+    "updated": ("doc-updated", "olbDocUpdated"),
+    "old": ("doc-old", "olbDocOld"),
+    "todo": ("doc-todo", "black"),
+}
 
 def log(msg):
     print(f"example_table: {msg}", file=sys.stderr)
@@ -93,12 +107,12 @@ def read_examples():
     return [(c, exs) for c, exs in categories if exs]
 
 
-def front_matter_lists(path):
-    """Return the list valued keys of the YAML front matter of a .qmd file.
+def front_matter(path):
+    """Return the keys of the YAML front matter of a .qmd file.
 
-    Only the two forms used for the feature lists are understood -- a flow
-    list, key: [a, b], and a block list of "- a" lines -- which keeps the
-    script free of a YAML library. Other keys are skipped.
+    Only the forms used by the table are understood -- a flow list,
+    key: [a, b], a block list of "- a" lines, and a plain string value,
+    key: value -- which keeps the script free of a YAML library.
     """
     lines = path.read_text().splitlines()
     if not lines or lines[0].strip() != "---":
@@ -124,6 +138,8 @@ def front_matter_lists(path):
         elif value == "":
             key = name
             lists[name] = []
+        else:
+            lists[name] = value.strip("'\"")
     return lists
 
 
@@ -134,7 +150,7 @@ def read_features(examples):
     todo = []
     for _, exs in examples:
         for ex in exs:
-            meta = front_matter_lists(examples_dir / f"{ex}.qmd")
+            meta = front_matter(examples_dir / f"{ex}.qmd")
             if "features" not in meta:
                 todo.append(ex)
                 features[ex] = ["?"] * len(keys)
@@ -152,6 +168,27 @@ def read_features(examples):
         log(f"{len(todo)} example(s) without a features list in their front "
             "matter: " + ", ".join(todo))
     return features
+
+
+def read_doc_states(examples):
+    """Return {example: value in DOC_STATES, or None if not set}."""
+    states = {}
+    todo = []
+    for _, exs in examples:
+        for ex in exs:
+            state = front_matter(examples_dir / f"{ex}.qmd").get(
+                "documentation-state")
+            if state not in DOC_STATES:
+                todo.append(ex)
+                if state is not None:
+                    log(f"{ex}: unknown documentation-state '{state}' "
+                        f"(known: {', '.join(DOC_STATES)})")
+                state = None
+            states[ex] = state
+    if todo:
+        log(f"{len(todo)} example(s) without a valid documentation-state in "
+            "their front matter: " + ", ".join(todo))
+    return states
 
 
 def split_path(example):
@@ -179,7 +216,7 @@ def web_cell(mark, dark):
     return f'<td class="{cls}"{title}>{text}</td>'
 
 
-def write_web(examples, features):
+def write_web(examples, features, states):
     e = html.escape
     out = []
     out.append("<!-- Generated by example_table.py -- do not edit. -->")
@@ -204,6 +241,7 @@ def write_web(examples, features):
     out.append('<tr class="thick-bottom">')
     out.append("<th>folder</th>")
     out.append('<th class="left" style="min-width: 240px;">example</th>')
+    out.append("<th>documentation</th>")
     for _, label in FEATURES:
         out.append(f"<th>{e(label)}</th>")
     out.append("</tr>")
@@ -224,6 +262,12 @@ def write_web(examples, features):
             # example pages, so the link is relative to examples/.
             out.append(f'<td class="left {bg}"><a href="{e(ex)}.html">'
                        f"{prefix}{e(name)}</a></td>")
+            state = states[ex]
+            if state:
+                out.append(f'<td class="{bg} {DOC_STATES[state][0]}">'
+                           f"{e(state)}</td>")
+            else:
+                out.append(web_cell("?", dark))
             for mark in features[ex]:
                 out.append(web_cell(mark, dark))
             out.append("</tr>")
@@ -309,12 +353,13 @@ def pdf_cell(mark, dark):
     return rf"\cellcolor{{{color}}}" + ("?" if mark == "?" else "")
 
 
-def pdf_page(examples, features):
+def pdf_page(examples, features, states):
     cols = len(FEATURES)
     out = []
-    out.append(r"\begin{tabularx}{\textwidth}{|l|l|*{%d}{>{\centering\arraybackslash}X|}}" % cols)
+    out.append(r"\begin{tabularx}{\textwidth}{|l|l|l|*{%d}{>{\centering\arraybackslash}X|}}" % cols)
     out.append(r"\noalign{\hrule height 1pt}")
-    heads = [tex_head("folder (section)"), tex_head("example")]
+    heads = [tex_head("folder (section)"), tex_head("example"),
+             tex_head("docu-mentation")]
     heads += [tex_head(label) for _, label in FEATURES]
     out.append(" & ".join(heads) + r" \\")
     out.append(r"\noalign{\hrule height 1pt}")
@@ -334,7 +379,12 @@ def pdf_page(examples, features):
                 prefix = rf"{{\color{{gray}}{prefix}}}\allowbreak "
             example = (rf"\cellcolor{{{'darkgray' if dark else 'lightgray'}}}"
                        rf"\hyperref[ex:{ex}]{{{prefix}{tex(name)}}}")
-            cells = [folder, example] + [pdf_cell(m, dark) for m in features[ex]]
+            state = states[ex]
+            doc = (rf"\cellcolor{{{'darkgray' if dark else 'lightgray'}}}"
+                   rf"\textcolor{{{DOC_STATES[state][1]}}}{{{tex(state)}}}"
+                   if state else pdf_cell("?", dark))
+            cells = ([folder, example, doc]
+                     + [pdf_cell(m, dark) for m in features[ex]])
             out.append(" & ".join(cells) + r" \\")
         out.append(r"\noalign{\hrule height 1pt}")
     out.append(r"\end{tabularx}")
@@ -345,7 +395,7 @@ def pdf_page(examples, features):
     return out
 
 
-def write_pdf(examples, features):
+def write_pdf(examples, features, states):
     pages = paginate(examples)
     out = []
     out.append("<!-- Generated by example_table.py -- do not edit. -->")
@@ -354,9 +404,14 @@ def write_pdf(examples, features):
     out.append(r"\begingroup")
     out.append(r"\definecolor{olbBeginner}{RGB}{0,160,0}")
     out.append(r"\definecolor{olbUnknown}{RGB}{255,233,168}")
+    out.append(r"\definecolor{olbDocUpdated}{RGB}{0,160,0}")
+    out.append(r"\definecolor{olbDocOld}{RGB}{166,124,0}")
     out.append(r"\hypersetup{linkcolor=black}")
     out.append(r"\singlespacing\footnotesize")
     out.append(r"\renewcommand{\arraystretch}{1.25}")
+    # A little less than the default 6pt, so that the widest page, with the
+    # longest example names, still fits the documentation column.
+    out.append(r"\setlength{\tabcolsep}{5pt}")
     out.append(r"\newlength{\olbRow}")
     out.append(r"\setlength{\olbRow}{\dimexpr\ht\strutbox+\dp\strutbox\relax}")
     out.append(r"\setlength{\olbRow}{1.25\olbRow}")
@@ -368,7 +423,7 @@ def write_pdf(examples, features):
             out.append(r"\clearpage")
         out.append(r"\thispagestyle{empty}")
         out.append(r"\noindent")
-        out.extend(pdf_page(page, features))
+        out.extend(pdf_page(page, features, states))
     out.append(r"\clearpage")
     out.append(r"\endgroup")
     out.append("```")
@@ -377,10 +432,16 @@ def write_pdf(examples, features):
 
 
 def main():
+    # `make` runs this script in its prepare target before Quarto; the variable
+    # tells the pre-render step of that same build not to run it again.
+    if os.environ.get("OLB_DOC_PREPARED"):
+        log("already run by make prepare")
+        return
     examples = read_examples()
     features = read_features(examples)
-    write_web(examples, features)
-    pages = write_pdf(examples, features)
+    states = read_doc_states(examples)
+    write_web(examples, features, states)
+    pages = write_pdf(examples, features, states)
     rows = sum(len(exs) for _, exs in examples)
     print(f"example_table: wrote {web_table.name} and {pdf_table.name} "
           f"({rows} examples, {len(pages)} A3 pages: "

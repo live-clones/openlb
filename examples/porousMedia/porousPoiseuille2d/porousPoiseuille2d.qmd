@@ -1,5 +1,6 @@
 ---
 features: [porousMedia, benchmark, primitives]
+documentation-state: old
 ---
 
 ### porousPoiseuille2d
@@ -11,3 +12,9 @@ The theoretical maximum velocity is calculated as in [@guo2002lattice, Equation 
 For a schematic simulation setup, see @fig-porousPoiseuille2dCAD.
 
 ![Geometry used in the example `porousPoiseuille2d` with boundary patches and velocity profile.](/examples/porousMedia/porousPoiseuille2d/doc/fig/porousPoiseuille2d.png){#fig-porousPoiseuille2dCAD width="80%"}
+
+#### Parameters
+
+{{< include /examples/porousMedia/porousPoiseuille2d/_ParameterTable.qmd >}}
+
+: Parameters of `porousPoiseuille2d`. {#tbl-porousPoiseuille2d-params}

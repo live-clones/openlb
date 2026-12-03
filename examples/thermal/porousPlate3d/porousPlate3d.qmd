@@ -1,5 +1,6 @@
 ---
 features: [thermal, benchmark, primitives]
+documentation-state: old
 ---
 
 ### porousPlate3d
@@ -31,3 +32,9 @@ $$
 
 where the summation is over the entire system and $T_a$ is the analytical solution @eq-porousPlateAnalytical-3d.
 The `porousPlate3dSolver` variant implements the same simulation, but additionally illustrates the application of the solver class concept.
+
+#### Parameters
+
+{{< include /examples/thermal/porousPlate3d/_ParameterTable.qmd >}}
+
+: Parameters of `porousPlate3d`. {#tbl-porousPlate3d-params}

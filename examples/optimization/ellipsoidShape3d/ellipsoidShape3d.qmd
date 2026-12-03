@@ -1,3 +1,84 @@
+---
+features: [showcase, primitives]
+documentation-state: updated
+---
+
 ### ellipsoidShape3d
 
-<!-- TODO: describe this example. -->
+This example examines a steady flow past an ellipsoid placed inside a rectangular channel.
+The half-axes are alligned along the x, y and z coordinate directions and periodic boundary treatment
+is applied in y and z directions.
+For given in- and outlets at the left and at the right side of a free space in x direction, the shape
+of an optimal ellipsoid has to be found, s.t. dissipation is minimized.
+General PDEs-constrained gradient-based optimization problem:
+
+$$
+\min_{\ctr} \J(\f, \ctr) \quad \text{s.t.} \quad \G(\f, \ctr) = 0
+$$
+
+where $\f$ referres to the $states$ and $\ctr$ to the $controls$.
+
+#### Primal flow simulation (physical constraint)
+
+---
+
+The primal flow is governed by homogenized Navier–Stokes equations (HNSE):
+
+$$
+\G(\f,\ctr)=
+\begin{cases}
+\nabla \cdot \vel \quad \text{in} \quad \Omega \times I \\
+\partial_t \vel -\nu \Delta \vel + (\vel \cdot \nabla) \vel + K(\alpha)^{-1} \cdot \vel +\frac{1}{\rho} \nabla p - \boldsymbol{F} \quad \text{in} \quad \Omega \times I \\
+\end{cases}
+$$
+
+where $states$ consists of velocity $\vel \colon \Omega \times I \rightarrow \mathbb{R}^3$ and pressure $p \colon \Omega \times I \rightarrow \mathbb{R}_{>0}$
+, $K \colon \Omega \rightarrow \mathbb{R}_{>0}$ is the local isotropic permeability, $\boldsymbol{F} \in \mathbb{R}^3$ is external force, $\nu$ is viscosity. The radius of the
+ellipsoid along the y- and z-axes $(r_y, r_z) \in [0.01,0.19]^{2}$ will be used as control variables, i.e., $\alpha = \alpha(\boldsymbol{x},r_y,r_z)$. 
+Specifically, the porosity $d$ within the ellipsoidal region is set to zero, meaning that the region is treated as solid.
+The physical constraint should fulfill the equation $\G(\f,\ctr) = 0$.
+
+##### Geometry and boundary conditions
+
+---
+
+The free flow around an obstacle is simulated for the 3D cases in the steady laminar
+regime, as illustrated in @fig-domain-opti, is investigated.
+
+![The domain and boundary conditions](/examples/optimization/ellipsoidShape3d/doc/fig/domain.jpg){#fig-domain-opti width="60%"}
+
+The parameters of the example are set in `main()` and given in @tbl-ellipsoidShape3d-params.
+
+{{< include /examples/optimization/ellipsoidShape3d/_ParameterTable.qmd >}}
+
+: Parameters of `ellipsoidShape3d`, as set in `main()`. {#tbl-ellipsoidShape3d-params}
+
+The objective domain $\Omega_5$ has the fixed extent $1.0 \times 0.4 \times 0.4$ in the $x$-, $y$- and $z$-direction.
+The centre of the ellipsoid, `ELLIPSOID_POS`, is at $(0.5, 0.2, 0.2)$, i.e. in the middle of the channel cross-section, and its initial radii along the $y$- and $z$-axis are given by `CONTROLS`.
+Outside the ellipsoid, a smooth transition layer prevents abrupt changes of the porosity field at its boundary; its thickness is `SMOOTH_LAYER_THICKNESS` times $\Delta x$, added to each of the radii of the ellipsoid.
+
+The radius of the ellipsoid along the x-axis can be calculated from its volume and the control variables.
+The flow domain is $\Omega_1$. At the inflow $\Gamma_3$, a Dirichlet velocity boundary condition and at the outlet $\Gamma_4$ a Dirichlet pressure boundary condition with $p_{\text{out}} = 0$ is applied. 
+In y and z directions, periodic boundary conditions are applied.
+All the aforementioned subdomains and boundaries together constitute the computational domain $\Omega$.
+
+#### Optimization problem setup
+
+---
+
+This shape optimization problem is a classic gradient-based optimization problem constrained by PDEs.
+It consists of the following key components.
+
+| Components | Setting | Description |
+|---|---|---|
+| physical constraint | HNSE | the homogenized Navier–Stokes equations discretized by HLBM |
+| control variables | $(r_y, r_z)$ | the radius of the ellipsoid along the y- and z-axes |
+| objective | dissipation $\varepsilon$ (include viscos dissipation $\varepsilon^\text{viscos}$ and porous dissipation $\varepsilon^\text{porous}$) | @eq-J |
+| gradient computation | AD | automatic differentiation (AD), a differentiation method based on symbolic computation |
+| optimizer | optimizerLBFGS | L-BFGS is a quasi-Newton optimization method that is well suited for high-dimensional, smooth, unconstrained optimization problems |
+
+where $\J$ is:
+
+$$
+\J = \sum_{\boldsymbol{x}_i \in \Omega_5} (\varepsilon_\text{viscos}(\boldsymbol{x}_i)+\varepsilon_\text{porous}(\boldsymbol{x}_i)) \Delta x^2
+$$ {#eq-J}

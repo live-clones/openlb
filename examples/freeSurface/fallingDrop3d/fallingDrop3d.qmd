@@ -1,7 +1,14 @@
 ---
 features: [multiComponent, multiPhase, transient, primitives]
+documentation-state: old
 ---
 
 ### fallingDrop3d
 
 This example is the three-dimensional variant of `fallingDrop2d`: a drop falls into a pool of the same liquid, forming a crown on impact.
+
+#### Parameters
+
+{{< include /examples/freeSurface/fallingDrop3d/_ParameterTable.qmd >}}
+
+: Parameters of `fallingDrop3d`. {#tbl-fallingDrop3d-params}

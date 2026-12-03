@@ -6,6 +6,9 @@
   --text-color: #333333;
   --bg-color: #ffffff;
   --max-content-width: 100%; 
+  --left-sidebar-width: 220px;
+  --right-sidebar-width: 200px;
+  --figure-max-width: 600px;
 }
 
 /* --- 1. Layout & Grid Setup --- */
@@ -21,17 +24,26 @@
   #quarto-content.page-columns {
     display: grid !important;
     gap: 30px;
-    /* Locks columns: 200px | Flexible Center | 200px */
+    /* Locks columns: left sidebar | Flexible Center | right sidebar */
     /* minmax(0,...) rather than 1fr: a bare 1fr track keeps an implicit
        min-width:auto, so one wide table or figure pushes the centre column
        past the viewport and scrolls the whole page sideways. */
-    grid-template-columns: 200px minmax(0, 1fr) 200px !important;
+    grid-template-columns: var(--left-sidebar-width) minmax(0, 1fr) var(--right-sidebar-width) !important;
     --quarto-body-columns: 1 !important;
     --quarto-footer-offset: 0 !important;
   }
 
+  /* Quarto places its other grid children (e.g. the previous/next page links,
+     nav.page-navigation) on named lines such as body-content-start, which the
+     template above does not define. The browser then adds implicit columns
+     for them, sized by the link text, so the centre column changed width from
+     page to page. Pin everything except the two sidebars to the centre. */
+  #quarto-content.page-columns > :not(#quarto-sidebar):not(#quarto-margin-sidebar) {
+    grid-column: 2 !important;
+  }
+
   main.content {
-    grid-column: 2 !important; 
+    grid-column: 2 !important;
     display: block !important;
     max-width: 100% !important;
     width: 100% !important;
@@ -40,14 +52,14 @@
   #quarto-margin-sidebar {
     grid-column: 3 !important;
     display: block !important;
-    width: 200px !important;
+    width: var(--right-sidebar-width) !important;
     min-height: 1px;
   }
 
   #quarto-sidebar {
     grid-column: 1 !important;
     display: block !important;
-    width: 200px !important;
+    width: var(--left-sidebar-width) !important;
   }
 }
 
@@ -57,11 +69,36 @@
    to fix a symptom. */
 @media (min-width: 992px) {
   #quarto-sidebar, #quarto-margin-sidebar {
-    width: 200px !important;
-    min-width: 200px !important;
-    max-width: 200px !important;
     overflow-x: hidden;
     word-wrap: break-word;
+  }
+
+  #quarto-sidebar {
+    width: var(--left-sidebar-width) !important;
+    min-width: var(--left-sidebar-width) !important;
+    max-width: var(--left-sidebar-width) !important;
+  }
+
+  #quarto-margin-sidebar {
+    width: var(--right-sidebar-width) !important;
+    min-width: var(--right-sidebar-width) !important;
+    max-width: var(--right-sidebar-width) !important;
+  }
+
+  /* Leave more room for long example names in the left menu, so they fit on
+     one line. Quarto's defaults are 20px left padding, 1em right padding and
+     0.5em indent per nesting level, which left only ~130px for the text. */
+  #quarto-sidebar.sidebar-navigation {
+    padding-left: 8px;
+    scrollbar-width: thin;
+  }
+
+  #quarto-sidebar > * {
+    padding-right: 4px;
+  }
+
+  #quarto-sidebar .sidebar-section {
+    padding-left: 0.25em;
   }
 }
 
@@ -162,6 +199,16 @@ a:hover {
   background-color: #f8f9fa;
   padding: 2px 4px;
   border-radius: 4px;
+}
+
+/* --- Figures --- */
+main.content .quarto-float img.figure-img {
+  max-width: min(100%, var(--figure-max-width));
+}
+
+main.content .figure-wide .quarto-float img.figure-img,
+main.content .image-slider-wide .quarto-float img.figure-img {
+  max-width: 100%;
 }
 
 /* --- Contributor list (contributors.qmd) --- */

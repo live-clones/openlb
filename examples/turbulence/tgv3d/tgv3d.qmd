@@ -1,5 +1,6 @@
 ---
 features: [turbulent, transient, benchmark, primitives]
+documentation-state: old
 ---
 
 ### tgv3d
@@ -13,3 +14,9 @@ In consequence, the TGV is a common benchmark case for direct numerical simulati
 This example demonstrates the usage of different sub-grid models and visualizes their effects on global turbulence quantities.
 The molecular dissipation rate, the eddy dissipation rate, and the effective dissipation rate are calculated and plotted over the simulation time.
 The results can be compared with a DNS solution published by Brachet *et al.* [@brachet:83].
+
+#### Parameters
+
+{{< include /examples/turbulence/tgv3d/_ParameterTable.qmd >}}
+
+: Parameters of `tgv3d`. {#tbl-tgv3d-params}

@@ -36,7 +36,14 @@
 
 set -euo pipefail
 
-doc_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# `make` runs this script in its prepare target before Quarto; the variable
+# tells the pre-render step of that same build not to run it again.
+if [ -n "${OLB_DOC_PREPARED:-}" ]; then
+  echo "link_examples: already run by make prepare" >&2
+  exit 0
+fi
+
+doc_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 examples_dir="$doc_dir/examples"
 src_dir="$(cd "$doc_dir/.." && pwd)/examples"
 includes="$examples_dir/_includes.qmd"
@@ -50,10 +57,13 @@ fi
 # directory. Pages are grouped by the directory of the category they sit in
 # and, within a group, ordered from the shallowest to the deepest, so that an
 # overview page such as linearElasticity/linearElasticity.qmd is emitted before
-# the sub-examples it introduces.
+# the sub-examples it introduces. Partials such as the generated
+# doc/_ParameterTable.qmd are included by their page and are not pages of their
+# own, so files in an example's doc/ directory and files starting with _ are
+# skipped.
 category_docs() {
   local dir="$1" doc
-  find "$dir" -mindepth 2 -name '*.qmd' | while IFS= read -r doc; do
+  find "$dir" -mindepth 2 -name '*.qmd' -not -name '_*' -not -path '*/doc/*' | while IFS= read -r doc; do
     printf '%s\n' "${doc#"$dir"}"
   done | awk -F/ '{ printf "%s\t%d\t%s\n", $1, NF, $0 }' \
        | sort -t"$(printf '\t')" -k1,1 -k2,2n -k3,3 \

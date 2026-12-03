@@ -1,5 +1,6 @@
 ---
 features: [thermal, transient, benchmark, primitives]
+documentation-state: old
 ---
 
 ### convectedPlate3d
@@ -13,3 +14,9 @@ C(x,y) = C_p \mathrm{erfc}\left(\frac{y}{\sqrt{4Dx/u_0}}\right),
 $$
 
 where $x$ is the coordinate along the plate, $y$ the coordinate perpendicular to the plate, $C_p$ the species concentration on the plate surface, $\mathrm{erfc}(x)$ the complementary error function, $D$ the diffusivity constant, and $u_0$ the convective velocity.
+
+#### Parameters
+
+{{< include /examples/advectionDiffusionReaction/convectedPlate3d/_ParameterTable.qmd >}}
+
+: Parameters of `convectedPlate3d`. {#tbl-convectedPlate3d-params}

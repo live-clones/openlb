@@ -1,5 +1,6 @@
 ---
 features: [transient, benchmark, primitives]
+documentation-state: old
 ---
 
 ### advectionDiffusion1d
@@ -53,3 +54,13 @@ python3 -m pip install -U matplotlib
 
 The script generates basic error plots for every file with the file extension `.dat` in `./tmp`.
 Finally, a global log-log error plot with reference curves is extracted from the data contained in `averageSimL2RelErr.dat`.
+
+#### Parameters
+
+{{< include /examples/advectionDiffusionReaction/advectionDiffusion1d/_ParameterTable.qmd >}}
+
+: Parameters of `advectionDiffusion1d.cpp`. {#tbl-advectionDiffusion1d-params}
+
+{{< include /examples/advectionDiffusionReaction/advectionDiffusion1d/_ParameterTableEoc.qmd >}}
+
+: Parameters of `eoc/advectionDiffusion1d.cpp`. {#tbl-advectionDiffusion1d-params-eoc}

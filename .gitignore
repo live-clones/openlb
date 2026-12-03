@@ -77,3 +77,11 @@ script/meshing/tests/test_outputs/
 *iteration_log.txt
 *.p
 *.matrix
+
+# Quarto output of example pages rendered on their own
+/examples/**/*.html
+/examples/**/*_files/
+
+# Parameter tables written by script/doctables/generateTable.py when run by
+# hand; the user guide generates its own into doc/examples/ when rendering
+/examples/**/_ParameterTable*.qmd

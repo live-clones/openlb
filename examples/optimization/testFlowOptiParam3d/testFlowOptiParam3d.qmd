@@ -1,3 +1,13 @@
+---
+documentation-state: todo
+---
+
 ### testFlowOptiParam3d
 
 <!-- TODO: describe this example. -->
+
+#### Parameters
+
+{{< include /examples/optimization/testFlowOptiParam3d/_ParameterTable.qmd >}}
+
+: Parameters of `testFlowOptiParam3d`. {#tbl-testFlowOptiParam3d-params}

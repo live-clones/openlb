@@ -1,3 +1,7 @@
+---
+documentation-state: old
+---
+
 #### periodicPlate (elastodynamics)
 
 Wave propagation in a fully periodic square plate, solved with the vectorial
@@ -10,3 +14,9 @@ which makes this the reference case for the bulk collision alone.
 The `run.sh` script sweeps the resolution from 30 to 120 and averages the
 experimental order of convergence of all three quantities into
 `tmp/gnuplotData/data/eoc.csv`.
+
+#### Parameters
+
+{{< include /examples/structuralmechanics/linearElasticity/elastodynamics/vectorLBM/periodicPlate/_ParameterTable.qmd >}}
+
+: Parameters of `periodicPlate`. {#tbl-structuralmechanics-linearElasticity-elastodynamics-vectorLBM-periodicPlate-params}

@@ -1,5 +1,6 @@
 ---
 features: [benchmark, primitives]
+documentation-state: updated
 ---
 
 ### cavity3d {#sec-example-laminar-cavity3d}
@@ -47,21 +48,10 @@ using MyCase = Case<NavierStokes, Lattice<double, descriptors::D3Q19<>>>;
 Case definition for the `cavity3d` example.
 :::
 
-The parameters for the simulation are set in `main()` and given in @tbl-cavity3d-params.
+The parameters for the simulation are set in `main()`.
 The unit converter `UnitConverterFromResolutionAndRelaxationTime` derives the time step size from the resolution and the lattice relaxation time.
 
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `RESOLUTION` | $N$ | $30$ | cells per side length $L$ |
-| `LATTICE_RELAXATION_TIME` | $\tau$ | $0.509$ | lattice relaxation time |
-| `PHYS_CHAR_LENGTH` | $L$ | $1\,\mathrm{m}$ | side length of the cavity |
-| `PHYS_CHAR_VELOCITY` | $u_\text{lid}$ | $1\,\mathrm{m/s}$ | velocity of the lid |
-| `PHYS_CHAR_VISCOSITY` | $\nu$ | $10^{-3}\,\mathrm{m^2/s}$ | kinematic viscosity |
-| `PHYS_CHAR_DENSITY` | $\rho$ | $1\,\mathrm{kg/m^3}$ | density |
-| `PHYS_MAX_T` | $T$ | $100\,\mathrm{s}$ | upper limit of the simulated time, $30\,000$ time steps |
-| `TIME_INTERVAL` | | $1\,\mathrm{s}$ | time window of the convergence check |
-| `RESIDUUM` | | $10^{-3}$ | bound for the relative standard deviation of the average energy |
-| `PHYS_DELTA_X` | $\Delta x$ | $L / N$ | lattice spacing, derived from the resolution |
+{{< include /examples/laminar/cavity3d/_ParameterTable.qmd >}}
 
 : Parameters of `cavity3d`, as set in `main()`. {#tbl-cavity3d-params}
 

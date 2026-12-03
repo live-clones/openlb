@@ -1,5 +1,6 @@
 ---
 features: [multiComponent, benchmark, primitives]
+documentation-state: old
 ---
 
 ### youngLaplace2d
@@ -17,3 +18,9 @@ $$
 
 The parameters $\alpha$ and $\kappa_i$ are input parameters to the simulation that define the interfacial width and surface tension, $\gamma$, respectively.
 The pressure difference is calculated between a point in the middle of the circular domain and a point furthest away from it in the computational domain.
+
+#### Parameters
+
+{{< include /examples/multiComponent/youngLaplace2d/_ParameterTable.qmd >}}
+
+: Parameters of `youngLaplace2d`. {#tbl-youngLaplace2d-params}

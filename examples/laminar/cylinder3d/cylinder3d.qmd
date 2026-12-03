@@ -1,5 +1,6 @@
 ---
 features: [transient, benchmark, stl, primitives]
+documentation-state: updated
 ---
 
 ### cylinder3d {#sec-example-laminar-cylinder3d}
@@ -68,21 +69,7 @@ Case definition for the `cylinder3d` example.
 The unit converter `UnitConverterFromResolutionAndRelaxationTime` derives the time step size from the resolution and the lattice relaxation time.
 The parameters are given in @tbl-cylinder3d-params.
 
-| Parameter | Symbol | Value | Description |
-|---|---|---|---|
-| `RESOLUTION` | $N$ | $10$ | cells per cylinder diameter $D$ |
-| `REYNOLDS` | $Re$ | $20$ | Reynolds number $U D / \nu$, which sets $\nu = 10^{-3}\,\mathrm{m^2/s}$ |
-| `PHYS_MAX_T` | $T$ | $16\,\mathrm{s}$ | simulated time, $16\,000$ time steps |
-| `PHYS_CHAR_VELOCITY` | $U$ | $0.2\,\mathrm{m/s}$ | mean velocity of the fully developed inflow |
-| `LATTICE_RELAXATION_TIME` | $\tau$ | $0.53$ | lattice relaxation time |
-| `PHYS_CHAR_DENSITY` | $\rho$ | $1\,\mathrm{kg/m^3}$ | density |
-| `RADIUS_CYLINDER` | $D/2$ | $0.05\,\mathrm{m}$ | radius of the cylinder |
-| `PHYS_VTK_ITER_T` | | $0.3\,\mathrm{s}$ | interval of the VTK output, the heat maps and the drag plot |
-| `PHYS_STAT_ITER_T` | | $0.1\,\mathrm{s}$ | interval of the console statistics and the drag evaluation |
-| `RAMP_UP_UPDATE` | | $0.03\,\mathrm{s}$ | interval at which the inflow is updated during the ramp-up |
-| `RAMP_UP_END_FRACTION` | | $0.4$ | fraction of $T$ after which the inflow is fully developed |
-| `VTK_ENABLED` | | `true` | write VTK output and heat maps |
-| `GNUPLOT_ENABLED` | | `true` | write the drag over time |
+{{< include /examples/laminar/cylinder3d/_ParameterTable.qmd >}}
 
 : Parameters of `cylinder3d`, as set in `main()`. {#tbl-cylinder3d-params}
 

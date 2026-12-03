@@ -1,5 +1,6 @@
 ---
 features: [transient, benchmark, primitives]
+documentation-state: old
 ---
 
 ### laminarReactiveTmixer
@@ -96,3 +97,9 @@ void apply(CELLS& cells, PARAMETERS& parameters) any_platform
 ```
 
 By evaluations of simulation results in the `getResultsNS` and `getResultsCRAD` sections, the carrier fluid velocity, pressure, instantaneous and time-averaged concentration, as well as local diffusion values are written out, including plots of concentrations and diffusivities along the T-mixer central axis.
+
+#### Parameters
+
+{{< include /examples/advectionDiffusionReaction/laminarReactiveTmixer/_ParameterTable.qmd >}}
+
+: Parameters of `laminarReactiveTmixer`. {#tbl-laminarReactiveTmixer-params}

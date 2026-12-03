@@ -1,7 +1,14 @@
 ---
 features: [turbulent, transient, benchmark, showcase, primitives]
+documentation-state: old
 ---
 
 ### taylorCouette3d
 
 This example implements a Taylor--Couette flow with a rotating inner cylinder and a static outer cylinder.
+
+#### Parameters
+
+{{< include /examples/fsi/taylorCouette3d/_ParameterTable.qmd >}}
+
+: Parameters of `taylorCouette3d`. {#tbl-taylorCouette3d-params}

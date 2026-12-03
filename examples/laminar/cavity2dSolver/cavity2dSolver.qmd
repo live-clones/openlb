@@ -1,5 +1,6 @@
 ---
 features: [benchmark, primitives]
+documentation-state: updated
 ---
 
 ### cavity2dSolver {#sec-example-laminar-cavity2dSolver}

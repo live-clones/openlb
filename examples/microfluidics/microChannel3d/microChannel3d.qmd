@@ -1,5 +1,6 @@
 ---
 features: [thermal, benchmark, primitives]
+documentation-state: old
 ---
 
 ### microChannel3d
@@ -14,3 +15,13 @@ u(r) = \frac{R^2}{4\mu} \frac{\partial P}{\partial x} \left( 1 - \frac{r^2}{R^2}
 $$
 
 The example leads to a convergence order of 2.17 by $Kn=0.45$ and a relaxation time of 1.4.
+
+#### Parameters
+
+{{< include /examples/microfluidics/microChannel3d/_ParameterTable.qmd >}}
+
+: Parameters of `microChannel3d.cpp`. {#tbl-microChannel3d-params}
+
+{{< include /examples/microfluidics/microChannel3d/_ParameterTableEOC.qmd >}}
+
+: Parameters of `EOC/microChannel3dEOC.cpp`. {#tbl-microChannel3d-params-eOC}

@@ -1,5 +1,6 @@
 ---
 features: [benchmark, primitives]
+documentation-state: old
 ---
 
 ### poisson
@@ -41,3 +42,9 @@ The simulation runs until convergence of the average $\psi$ value in the calcula
 The convergence order is shown in @fig-poisson-convergence.
 
 ![EOC study for Poisson simulations (`poisson`).](/examples/pdeSolverEoc/poisson/doc/fig/poisson_convergence.png){#fig-poisson-convergence width="60%"}
+
+#### Parameters
+
+{{< include /examples/pdeSolverEoc/poisson/_ParameterTable.qmd >}}
+
+: Parameters of `poisson`. {#tbl-poisson-params}
