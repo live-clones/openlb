@@ -244,6 +244,36 @@
 
 \usepackage{tocloft} %% control spacing in table of contents
 
+%% Room for two-digit section numbers, such as 11.10 and 11.12.10 in the
+%% examples chapter. With the default widths of tocloft (2.3em and 3.2em)
+%% the number ran into the title.
+\setlength{\cftsecnumwidth}{3em}
+\setlength{\cftsubsecindent}{4.5em}      %% \cftsecindent + \cftsecnumwidth
+\setlength{\cftsubsecnumwidth}{4em}
+\setlength{\cftsubsubsecindent}{8.5em}   %% \cftsubsecindent + \cftsubsecnumwidth
+\setlength{\cftsubsubsecnumwidth}{4.8em}
+
+%% Code blocks. Pandoc typesets highlighted code in the Highlighting
+%% environment (fancyvrb), defined before these includes without line breaks
+%% and in the normal text size, so long lines ran past the margin. Redefine it
+%% smaller, single spaced and, with fvextra, with line breaks: at spaces, and
+%% after . , < ( also inside the \...Tok{} groups of the highlighter. The
+%% colours come from syntax-highlighting in _quarto-book.yml. fvextra is part
+%% of the docs shell (flake.nix); without it, code blocks do not wrap.
+%% Pandoc defines Highlighting only for documents with highlighted code.
+\ifcsname Highlighting\endcsname
+\IfFileExists{fvextra.sty}{%
+  \usepackage{fvextra}
+  \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{%
+    commandchars=\\\{\},fontsize=\small,baselinestretch=1,%
+    breaklines,breaknonspaceingroup,breakafter={.,<(},breakaftersymbolpre={},%
+    breaksymbolleft={\tiny\ensuremath{\hookrightarrow}}}
+}{%
+  \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{%
+    commandchars=\\\{\},fontsize=\small,baselinestretch=1}
+}
+\fi
+
 \setcounter{secnumdepth}{3} %% set numbering of sections:
 \setcounter{tocdepth}{2} %% set appearance in table of contents
 %% -1 part
